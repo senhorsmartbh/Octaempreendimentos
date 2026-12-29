@@ -59,28 +59,28 @@
       main { max-width: 1320px; margin: 24px auto 60px; padding: 0 18px; }
       .hero {
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
       .hero h2 { margin: 0; font-size: 1.45rem; color: var(--white); }
       .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
       .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
       .card {
         background: var(--bg-1); border: 1px solid var(--border);
         border-radius: 14px; padding: 18px; margin-bottom: 14px;
       }
-      .card h3 { margin: 0 0 8px; color: var(--orange); font-size: 1.05rem; }
+      .card h3 { margin: 0 0 6px; color: var(--orange); font-size: 1.05rem; }
+      .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
       .muted { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .ok { color: var(--ok); }
+      .bad { color: var(--bad); }
       .tag {
         display: inline-block; padding: 3px 9px; border-radius: 999px;
         font-size: 0.76rem; font-weight: 700; margin-bottom: 10px;
         background: rgba(24, 182, 230, 0.16); color: #bae6fd;
       }
-      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-      .ok { color: var(--ok); }
-      .bad { color: var(--bad); }
 
-      /* Modal senha funcionário */
       .modal-bg {
         position: fixed; inset: 0; z-index: 80;
         background: rgba(3, 10, 20, 0.86);
@@ -97,7 +97,6 @@
         text-align: center; font-size: 1.2rem; letter-spacing: 0.25em;
       }
 
-      /* Tabelas e Kanban interno */
       table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
       th, td { text-align: left; padding: 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
       .kanban { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
@@ -109,10 +108,15 @@
   <body>
     <header>
       <div class="brand" id="brandHome" title="Voltar para Reparos">
-        <img src="./Octa/logo.jpg" alt="Grupo Octa — Unidade Senhor Smart BH" />
+        <img
+          class="octa-logo"
+          src="./Octa/logo.jpg"
+          data-candidates="./Octa/logo.jpg,./Octa/logo.jpeg,./Octa/logo.png,./octa/logo.jpg,./logo.jpg,./logo.png"
+          alt="Grupo Octa — Unidade Senhor Smart BH"
+        />
         <div>
-          <h1>Grupo Octa</h1>
-          <p>Unidade Senhor Smart BH</p>
+          <h1 id="brandTitle">Grupo Octa</h1>
+          <p id="brandSubtitle">Unidade Senhor Smart BH</p>
         </div>
       </div>
       <div class="top-actions">
@@ -121,7 +125,6 @@
       </div>
     </header>
 
-    <!-- MODAL DE SENHA DO FUNCIONÁRIO -->
     <div class="modal-bg hidden" id="staffModal">
       <div class="modal">
         <h3 style="margin:0;color:var(--orange)">Acesso Funcionário</h3>
@@ -136,27 +139,23 @@
     </div>
 
     <main>
-      <!-- 1. ABERTURA DIRETA: REPAROS & ACESSÓRIOS -->
+      <!-- 1. ABERTURA DIRETA: CATÁLOGO VINDO DE ./catalogo.json -->
       <section id="view-reparos">
         <div class="hero">
           <div>
             <h2>Reparos e Acessórios</h2>
-            <p>Garantia de 2 anos · Até 12x sem juros · Coleta e entrega com motoboy em BH</p>
+            <p id="catalogoDestaques">Carregando catálogo...</p>
           </div>
-          <a href="https://wa.me/5531989048219?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20na%20Unidade%20Senhor%20Smart%20BH." target="_blank" rel="noopener noreferrer">
+          <a id="btnWhatsCatalogo" href="https://wa.me/5531989048219" target="_blank" rel="noopener noreferrer">
             <button type="button" class="primary">Orçamento no WhatsApp</button>
           </a>
         </div>
 
-        <div class="cat-bar" id="catBar">
-          <button type="button" class="active" data-cat="ALL">Todos</button>
-          <button type="button" data-cat="Notebooks">Notebooks</button>
-          <button type="button" data-cat="Celulares">Celulares</button>
-          <button type="button" data-cat="Apple">Apple</button>
-          <button type="button" data-cat="Acessórios">Acessórios</button>
+        <div class="row" style="margin-bottom:12px">
+          <input id="buscaCatalogo" placeholder="Buscar serviço, marca ou acessório (ex: Blue Laser, SSD, Face ID)..." style="flex:1;min-width:240px" />
         </div>
-
-        <div class="grid" id="catalogGrid"></div>
+        <div class="cat-bar" id="catFiltroBar"></div>
+        <div class="grid" id="catalogoGrid"></div>
       </section>
 
       <!-- 2. ÁREA DO CLIENTE (SOMENTE A OS DO CLIENTE) -->
@@ -244,7 +243,7 @@
     </main>
 
     <script>
-      const STORE = "grupo_octa_vitrine_v1";
+      const STORE = "grupo_octa_vitrine_v2";
       const PINS = { "1111": "tecnico", "2222": "gestor", "3333": "dono" };
       const STAFF_PANES = {
         tecnico: [{ id: "bancada", label: "Bancada & URAs" }],
@@ -263,13 +262,6 @@
         "Pronto para motoboy buscar","Aguardando pagamento","Aguardando retirada sem conserto",
         "Finalizadas","Sem reparo","Canceladas"
       ];
-      const CATALOG = [
-        { cat: "Notebooks", title: "Reparo de Notebooks", desc: "Limpeza, pasta térmica, reparo de carcaça, dobradiças, telas, baterias e placas." },
-        { cat: "Celulares", title: "Reparo de Celulares", desc: "Troca de tela, baterias, conectores de carga, câmeras e vidro traseiro a laser." },
-        { cat: "Apple", title: "Linha Apple Especializada", desc: "iPhone, iPad e MacBook: microsolda, diagnóstico avançado, baterias e revisões." },
-        { cat: "Acessórios", title: "Acessórios & Proteção", desc: "Capas anti-impacto, películas 3D/hidrogel, carregadores turbo, cabos e plotagens." }
-      ];
-
       const seed = {
         caixaInicial: 2500,
         osList: [
@@ -295,7 +287,8 @@
       };
 
       let db = loadDb();
-      let activeCat = "ALL";
+      let catalogoData = null;
+      let filtroCat = "ALL";
       let staffRole = null;
       let activePane = null;
 
@@ -312,15 +305,59 @@
         });
       }
 
-      function renderCatalog() {
-        const items = activeCat === "ALL" ? CATALOG : CATALOG.filter(c => c.cat === activeCat);
-        document.getElementById("catalogGrid").innerHTML = items.map(c => `
+      function renderCatalogo() {
+        if (!catalogoData) return;
+        if (catalogoData.marca) document.getElementById("brandTitle").textContent = catalogoData.marca;
+        if (catalogoData.unidade) document.getElementById("brandSubtitle").textContent = catalogoData.unidade;
+
+        const q = (document.getElementById("buscaCatalogo").value || "").trim().toLowerCase();
+        document.getElementById("catalogoDestaques").textContent = (catalogoData.destaques || []).join(" · ");
+
+        const wa = catalogoData.whatsapp || "5531989048219";
+        document.getElementById("btnWhatsCatalogo").href =
+          `https://wa.me/${wa}?text=${encodeURIComponent("Olá, gostaria de um orçamento na Unidade Senhor Smart BH.")}`;
+
+        const cats = [{ id: "ALL", titulo: "Todos" }, ...(catalogoData.categorias || [])];
+        const bar = document.getElementById("catFiltroBar");
+        bar.innerHTML = cats
+          .map(c => `<button type="button" class="${c.id === filtroCat ? "active" : ""}" data-cid="${c.id}">${c.titulo}</button>`)
+          .join("");
+        bar.querySelectorAll("button").forEach(b => {
+          b.addEventListener("click", () => { filtroCat = b.dataset.cid; renderCatalogo(); });
+        });
+
+        const lista = (catalogoData.categorias || [])
+          .filter(c => filtroCat === "ALL" || c.id === filtroCat)
+          .map(c => ({
+            ...c,
+            itens: (c.itens || []).filter(i => !q || i.toLowerCase().includes(q) || c.titulo.toLowerCase().includes(q))
+          }))
+          .filter(c => c.itens.length > 0 || !q);
+
+        document.getElementById("catalogoGrid").innerHTML = lista.map(c => `
           <div class="card" style="margin:0">
-            <span class="tag">${c.cat}</span>
-            <h3>${c.title}</h3>
-            <div class="muted">${c.desc}</div>
+            <h3>${c.titulo}</h3>
+            <div class="muted">${c.resumo || ""}</div>
+            <ul>${c.itens.map(i => `<li>${i}</li>`).join("")}</ul>
           </div>
         `).join("");
+      }
+
+      async function carregarCatalogoExterno() {
+        try {
+          const res = await fetch(`./catalogo.json?v=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          catalogoData = await res.json();
+        } catch {
+          catalogoData = {
+            marca: "Grupo Octa",
+            unidade: "Unidade Senhor Smart BH",
+            whatsapp: "5531989048219",
+            destaques: ["Não foi possível ler ./catalogo.json — verifique o arquivo na raiz do repositório."],
+            categorias: []
+          };
+        }
+        renderCatalogo();
       }
 
       function renderStaff() {
@@ -389,13 +426,7 @@
       });
       document.getElementById("btnLogout").addEventListener("click", () => { staffRole = null; showView("reparos"); });
 
-      document.querySelectorAll("#catBar button").forEach(b => {
-        b.addEventListener("click", () => {
-          activeCat = b.dataset.cat;
-          document.querySelectorAll("#catBar button").forEach(x => x.classList.toggle("active", x === b));
-          renderCatalog();
-        });
-      });
+      document.getElementById("buscaCatalogo").addEventListener("input", renderCatalogo);
 
       document.getElementById("btnFindOs").addEventListener("click", () => {
         const q = document.getElementById("osInput").value.trim().toLowerCase();
@@ -444,7 +475,29 @@
         save();
       });
 
-      renderCatalog();
+      (function fixOctaLogos() {
+        const fallbackSvg =
+          "data:image/svg+xml;utf8," +
+          encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+              <rect width="160" height="160" rx="80" fill="#07192f"/>
+              <circle cx="80" cy="80" r="64" fill="none" stroke="#ff7a00" stroke-width="6"/>
+              <text x="80" y="74" text-anchor="middle" fill="#ff7a00" font-family="Arial,sans-serif" font-size="24" font-weight="700">OCTA</text>
+              <text x="80" y="102" text-anchor="middle" fill="#f4f7fb" font-family="Arial,sans-serif" font-size="14">BH</text>
+            </svg>`
+          );
+        document.querySelectorAll("img.octa-logo").forEach(img => {
+          const list = (img.dataset.candidates || "").split(",").map(s => s.trim()).filter(Boolean);
+          let idx = 0;
+          img.addEventListener("error", () => {
+            idx += 1;
+            if (idx < list.length) img.src = list[idx];
+            else if (img.src !== fallbackSvg) img.src = fallbackSvg;
+          });
+        });
+      })();
+
+      carregarCatalogoExterno();
     </script>
   </body>
 </html>
