@@ -1,889 +1,160 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B0F17" />
-    <title>Grupo Octa — Unidade Senhor Smart BH</title>
-    <style>
-      :root {
-        --bg-0: #070b12;
-        --bg-1: #0f1623;
-        --bg-2: #172133;
-        --text: #f9fafb;
-        --muted: #9ca3af;
-        --border: rgba(255, 255, 255, 0.12);
-        --yellow: #ffc700;
-        --yellow-ink: #070b12;
-        --orange: #ff7a00;
-        --cyan: #18b6e6;
-        --ok: #22c55e;
-        --warn: #f59e0b;
-        --bad: #ef4444;
-      }
-      body.light {
-        --bg-0: #f3f4f6;
-        --bg-1: #ffffff;
-        --bg-2: #e5e7eb;
-        --text: #0f172a;
-        --muted: #4b5563;
-        --border: rgba(15, 23, 42, 0.14);
-        --yellow: #ffc700;
-        --yellow-ink: #0f172a;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: var(--bg-0);
-        color: var(--text);
-        transition: background 0.2s, color 0.2s;
-      }
-      .hidden { display: none !important; }
-
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        background: var(--bg-1);
-        border-bottom: 2px solid var(--yellow);
-        padding: 12px 18px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
-      .brand img {
-        width: 48px;
-        height: 48px;
-        object-fit: cover;
-        border-radius: 12px;
-        border: 2px solid var(--yellow);
-        background: #0b0f17;
-      }
-      .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--yellow); letter-spacing: 0.3px; }
-      .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--text); opacity: 0.85; }
-      .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-      button, input, select, textarea {
-        font-family: inherit;
-        font-size: 0.9rem;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: var(--bg-0);
-        color: var(--text);
-        padding: 9px 13px;
-      }
-      button { cursor: pointer; font-weight: 700; }
-      button.primary { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
-      button.ghost { background: var(--bg-2); }
-      button.active { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
-      button.danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
-      body.light button.danger { color: #b91c1c; }
-
-      main { max-width: 1400px; margin: 20px auto 60px; padding: 0 16px; }
-      .hero {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 16px;
-      }
-      .hero h2 { margin: 0; font-size: 1.45rem; }
-      .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
-
-      .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-      .card {
-        background: var(--bg-1);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 18px;
-        margin-bottom: 14px;
-      }
-      .card h3 { margin: 0 0 8px; color: var(--yellow); font-size: 1.05rem; }
-      body.light .card h3 { color: #b45309; }
-
-      .sub-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-        gap: 12px;
-        margin-top: 12px;
-      }
-      .sub-card {
-        background: var(--bg-0);
-        border: 1px solid var(--border);
-        border-top: 2px solid var(--yellow);
-        border-radius: 12px;
-        padding: 14px;
-      }
-      .sub-card strong { display: block; color: var(--yellow); margin-bottom: 8px; font-size: 0.94rem; }
-      body.light .sub-card strong { color: #b45309; }
-      .sub-card ul { margin: 0; padding-left: 18px; font-size: 0.87rem; line-height: 1.55; }
-
-      .muted { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
-      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      .ok { color: var(--ok); }
-      .bad { color: var(--bad); }
-      .warn { color: var(--warn); }
-      .tag {
-        display: inline-block;
-        padding: 3px 9px;
-        border-radius: 999px;
-        font-size: 0.74rem;
-        font-weight: 700;
-        background: rgba(255, 199, 0, 0.16);
-        color: var(--yellow);
-      }
-      body.light .tag { color: #92400e; background: rgba(255, 199, 0, 0.35); }
-
-      /* Layout interno */
-      .app-shell {
-        display: grid;
-        grid-template-columns: 265px 1fr;
-        gap: 16px;
-        align-items: start;
-      }
-      @media (max-width: 900px) {
-        .app-shell { grid-template-columns: 1fr; }
-      }
-      .sidebar {
-        background: var(--bg-1);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-      .sidebar button {
-        text-align: left;
-        border: none;
-        background: transparent;
-        font-weight: 600;
-        font-size: 0.86rem;
-        padding: 9px 11px;
-        border-radius: 8px;
-      }
-      .sidebar button.active {
-        background: var(--yellow);
-        color: var(--yellow-ink);
-        font-weight: 800;
-      }
-
-      /* Kanban */
-      .kanban { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; }
-      .col {
-        min-width: 245px;
-        max-width: 245px;
-        flex-shrink: 0;
-        background: var(--bg-2);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 10px;
-      }
-      .col.leads { border-color: var(--yellow); }
-      .col-head { font-weight: 800; font-size: 0.84rem; margin-bottom: 8px; color: var(--yellow); display: flex; justify-content: space-between; }
-      body.light .col-head { color: #92400e; }
-      .k-item {
-        background: var(--bg-1);
-        border: 1px solid var(--border);
-        border-left: 3px solid var(--yellow);
-        border-radius: 10px;
-        padding: 9px;
-        margin-bottom: 8px;
-        font-size: 0.82rem;
-        cursor: grab;
-      }
-      .k-item.late { border-left-color: var(--bad); }
-
-      table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-      th, td { text-align: left; padding: 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
-      .table-wrap { overflow-x: auto; }
-
-      .kpi { font-size: 1.55rem; font-weight: 800; color: var(--yellow); margin-top: 4px; }
-      body.light .kpi { color: #b45309; }
-
-      .modal-bg {
-        position: fixed; inset: 0; z-index: 80;
-        background: rgba(3, 8, 16, 0.85);
-        display: flex; align-items: center; justify-content: center; padding: 16px;
-      }
-      .modal {
-        width: 100%; max-width: 390px;
-        background: var(--bg-1);
-        border: 1px solid var(--border);
-        border-top: 3px solid var(--yellow);
-        border-radius: 16px;
-        padding: 24px;
-        text-align: center;
-      }
-      .modal input {
-        width: 100%;
-        margin: 12px 0 8px;
-        padding: 12px;
-        text-align: center;
-        font-size: 1.15rem;
-        letter-spacing: 0.2em;
-      }
-      .timeline { list-style: none; padding: 0; margin: 8px 0 0; border-left: 2px solid var(--yellow); padding-left: 14px; }
-      .timeline li { margin-bottom: 8px; font-size: 0.86rem; }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="brand" id="brandHome" title="Voltar para Vitrine">
-        <img
-          class="octa-logo"
-          src="./Octa/logo.jpg"
-          data-candidates="./Octa/logo.jpg,./Octa/logo.jpeg,./Octa/logo.png,./octa/logo.jpg,./logo.jpg,./logo.png"
-          alt="Grupo Octa — Unidade Senhor Smart BH"
-        />
-        <div>
-          <h1 id="brandTitle">Grupo Octa</h1>
-          <p id="brandSubtitle">Unidade Senhor Smart BH</p>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo Octa — Unidade Senhor Smart BH</title>
+  <style>
+    :root {
+      --bg: #050505; --panel: #0e1014; --panel-2: #151820; --line: #232733;
+      --yellow: #ffc700; --ink: #090a0d; --text: #f5f7fa; --muted: #9aa3b2;
+      --green: #22c55e; --blue: #2563eb; --purple: #8b5cf6; --amber: #f59e0b; --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+    .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+    aside { background: #07080a; border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--yellow); background: #111; }
+    .brand b { color: var(--yellow); font-size: 1rem; display: block; }
+    .brand small { color: var(--muted); font-size: .75rem; }
+    .nav-btn { width: 100%; text-align: left; background: none; color: var(--text); border: 0; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: .86rem; }
+    .nav-btn.active { background: var(--yellow); color: var(--ink); font-weight: 700; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+    .search { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 8px 14px; min-width: 260px; }
+    .pill { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: .82rem; cursor: pointer; }
+    .pill.yellow { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-weight: 700; }
+    main { padding: 16px 18px 48px; display: flex; flex-direction: column; gap: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .kanban { display: grid; grid-template-columns: repeat(7, minmax(175px, 1fr)); gap: 10px; overflow-x: auto; }
+    .col-hdr { padding: 7px 10px; border-radius: 8px; font-weight: 700; font-size: .8rem; margin-bottom: 8px; color: #fff; }
+    .k-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 9px; margin-bottom: 8px; font-size: .8rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+    .timeline { border-left: 2px solid var(--line); margin-left: 10px; padding-left: 16px; display: flex; flex-direction: column; gap: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    .hidden { display: none; }
+    @media (max-width: 960px) { .shell { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand">
+      <img src="./Octa/logo.jpg" onerror="this.style.display='none'" alt="Grupo Octa" />
+      <div><b>GRUPO OCTA</b><small>Unidade Senhor Smart BH</small></div>
+    </div>
+    <div id="sideMenu"></div>
+  </aside>
+  <div>
+    <header class="topbar">
+      <div>
+        <strong id="viewTitle" style="font-size:1.1rem">Dashboard Executivo</strong>
+        <div id="viewSub" style="font-size:.78rem;color:var(--muted)">Visão geral da operação, desempenho e resultados da unidade</div>
       </div>
-      <div class="top-actions">
-        <button type="button" class="ghost" id="btnTheme">Modo Claro</button>
-        <button type="button" class="ghost" id="btnTopClient">Cliente</button>
-        <button type="button" class="primary" id="btnTopStaff">Funcionário</button>
+      <input class="search" id="globalSearch" placeholder="Buscar cliente, OS, equipamento, tarefa..." />
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pill yellow" data-view="exec">Executivo (Marcos)</button>
+        <button class="pill" data-view="comercial">Comercial (Nicolas)</button>
+        <button class="pill" data-view="lab">Laboratório (Luca)</button>
+        <button class="pill" data-view="cliente">Portal Cliente</button>
       </div>
     </header>
+    <main id="appMain"></main>
+  </div>
+</div>
+<script>
+const MENUS = {
+  exec: ["Painel Executivo","Kanban Operacional","Equipamentos / OS","Clientes","Laboratório","Técnicos e Equipe","Tarefas e Pendências","URAs e Parceiros","Compras e Fornecedores","Catálogo / Preços / Estoque","Logística (Coletas/Entregas)","Garantias","Comercial (Leads)","Comunicação","Financeiro","Relatórios e Indicadores","IA – Assistente Octa","Automações","Usuários e Permissões","Auditoria e Histórico","Gestão de Unidades","Configurações"],
+  comercial: ["Painel Comercial","Leads e Oportunidades","Clientes","Orçamentos","Negociações","Follow-ups","Agenda (Coletas/Entregas)","Ordens de Serviço","Atendimentos","Equipamentos","Catálogo de Serviços","Comunicação","Relatórios Comerciais","Configurações"],
+  lab: ["Painel Operacional","Kanban de Equipamentos","Minhas Tarefas","Equipamentos / OS","Diagnósticos","Checklists Técnicos","Solicitação de Peças","Testes e Controle de Qualidade","Garantias","URAs e Parceiros","Localização / Movimentação","Anexos (Fotos e Vídeos)","Procedimentos (POPs)","Relatórios Operacionais"],
+  cliente: ["Meus Equipamentos","Minhas Ordens (OS)","Minhas Garantias","Atendimento","Ajuda e Orientações"]
+};
+let currentView = "exec", activeNav = MENUS.exec[0];
 
-    <!-- MODAL DE SENHA / PERFIL -->
-    <div class="modal-bg hidden" id="staffModal">
-      <div class="modal">
-        <h3 style="margin:0;color:var(--yellow)">Acesso Funcionário</h3>
-        <div class="muted" style="margin-top:4px">
-          PINs iniciais:<br>
-          <strong>1111</strong> Técnico · <strong>2222</strong> Gestor (Luca/Nicolas) · <strong>3333</strong> Dono (Marcos)
-        </div>
-        <input id="staffPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
-        <div id="staffErr" class="bad" style="min-height:20px;font-size:0.84rem"></div>
-        <div class="row" style="justify-content:center;margin-top:8px">
-          <button type="button" class="primary" id="btnPinOk">Entrar</button>
-          <button type="button" class="ghost" id="btnPinCancel">Cancelar</button>
-        </div>
+function renderSide() {
+  const el = document.getElementById("sideMenu");
+  el.innerHTML = MENUS[currentView].map((m,i) => `<button class="nav-btn ${m===activeNav?'active':''}" onclick="selectNav('${m.replace(/'/g,"\\'")}')">${m}</button>`).join("");
+}
+function selectNav(m) { activeNav = m; renderSide(); renderMain(); }
+
+function renderMain() {
+  const main = document.getElementById("appMain");
+  const title = document.getElementById("viewTitle");
+  const sub = document.getElementById("viewSub");
+
+  if (currentView === "exec") {
+    title.textContent = "Dashboard Executivo";
+    sub.textContent = "Visão geral da operação, desempenho e resultados da unidade • Senhor Smart BH";
+    main.innerHTML = `
+      <div class="kpis">
+        <div class="card"><small>Faturamento (mês)</small><div class="kpi-val" style="color:var(--yellow)">R$ 78.430,00</div><small style="color:var(--green)">↑ +18,6%</small></div>
+        <div class="card"><small>Custos Totais</small><div class="kpi-val">R$ 32.115,00</div><small style="color:var(--red)">↑ +12,3%</small></div>
+        <div class="card"><small>Margem Bruta</small><div class="kpi-val">59,1%</div><small style="color:var(--green)">↑ +4,8 p.p.</small></div>
+        <div class="card"><small>Equip. em Andamento</small><div class="kpi-val">38</div><small style="color:var(--red)">↑ +8</small></div>
+        <div class="card"><small>Equip. Finalizados</small><div class="kpi-val">124</div><small style="color:var(--green)">↑ +21%</small></div>
+        <div class="card"><small>Produtividade</small><div class="kpi-val">7,8</div><small style="color:var(--green)">↑ +10,2%</small></div>
+        <div class="card"><small>Pendências</small><div class="kpi-val" style="color:var(--red)">12</div><small style="color:var(--red)">↑ +33%</small></div>
       </div>
-    </div>
+      <div class="grid-3">
+        <div class="card"><b>Faturamento x Custos x Lucro</b><p style="color:var(--muted);font-size:.84rem">Sem 1 a Sem 4 • Meta SLA: 80% (Atual: 76%)</p></div>
+        <div class="card"><b>Distribuição por Tipo de Equipamento (162)</b><p style="color:var(--muted);font-size:.84rem">Smartphone 62% • Notebook 18% • Tablet/iPad 12% • Desktop 5% • Outros 3%</p></div>
+        <div class="card"><b>Integrações e Status</b><p style="font-size:.84rem">GestFix: <span style="color:var(--green)">Conectado</span> • ChatGPT / IA Octa: <span style="color:var(--green)">Ativo</span> • MCP: <span style="color:var(--green)">Ativo</span></p></div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><b>Desempenho da Equipe</b><table><tr><td>Luca</td><td>42</td></tr><tr><td>Guilherme</td><td>28</td></tr><tr><td>Gabriel</td><td>21</td></tr><tr><td>Marcos Araújo</td><td>18</td></tr></table></div>
+        <div class="card"><b>Principais Pendências (12)</b><table><tr><td>OS-00008 (Walter)</td><td><span class="badge" style="background:#7f1d1d">Financeiro</span></td></tr><tr><td>OS-948 (Z Flip 7)</td><td><span class="badge" style="background:#1e3a8a">Peça</span></td></tr><tr><td>OS-1184 (iPhone 16 Pro Max)</td><td><span class="badge" style="background:#1d4ed8">Cliente</span></td></tr></table></div>
+        <div class="card"><b>Resultados por Unidade</b><table><tr><th>Unidade</th><th>Faturamento</th><th>Margem</th></tr><tr><td>Senhor Smart BH</td><td>R$ 78.430,00</td><td>59,1%</td></tr></table></div>
+      </div>`;
+  } else if (currentView === "comercial") {
+    title.textContent = "Comercial e Atendimento — Olá, Nicolas!";
+    sub.textContent = "Gestão de clientes, leads, orçamentos e atendimento";
+    main.innerHTML = `
+      <div class="kpis">
+        <div class="card"><small>Leads Ativos</small><div class="kpi-val">28</div></div>
+        <div class="card"><small>Clientes (base)</small><div class="kpi-val">1.846</div></div>
+        <div class="card"><small>Orçamentos</small><div class="kpi-val">17</div></div>
+        <div class="card"><small>Negociações</small><div class="kpi-val">9</div></div>
+        <div class="card"><small>Conversões (mês)</small><div class="kpi-val">11</div></div>
+        <div class="card"><small>Follow-ups Hoje</small><div class="kpi-val">6</div></div>
+      </div>
+      <div class="grid-3">
+        <div class="card"><b>Leads e Oportunidades</b><table><tr><td>Eduarda Martins</td><td>iPhone 14</td><td><span class="badge" style="background:var(--yellow);color:#000">Novo</span></td></tr><tr><td>Welton Soares</td><td>S23 Ultra</td><td>Contato</td></tr><tr><td>Karyne Oliveira</td><td>Dell</td><td>Orçamento</td></tr></table></div>
+        <div class="card"><b>Agenda de Coletas e Entregas</b><table><tr><td>09:30</td><td>Coleta — Mauro da Silva</td></tr><tr><td>11:30</td><td>Entrega — Ivana</td></tr><tr><td>14:00</td><td>Coleta — Carlos</td></tr></table></div>
+        <div class="card"><b>Ordens de Serviço em Acompanhamento</b><table><tr><td>OS-00039</td><td>Tab S6 Lite</td><td>Pronto p/ Retirada</td></tr><tr><td>OS-1184</td><td>iPhone 16 Pro Max</td><td>Aguardando Peça</td></tr></table></div>
+      </div>`;
+  } else if (currentView === "lab") {
+    title.textContent = "Laboratório — Painel Operacional dos Técnicos";
+    sub.textContent = "Luca • Kanban operacional, diagnóstico, checklist e anexos";
+    main.innerHTML = `
+      <div class="kanban">
+        ${[["Recebimento / check-in","#4b5563","OS-1245 Galaxy S23 Ultra"],["Diagnóstico","#2563eb","OS-1207 Acer A515-54"],["Aguardando Aprovação","#ca8a04","OS-948 Z Flip 7"],["Aguardando Peça","#7c3aed","OS-040 Tab S6 Lite"],["Em Reparo","#1d4ed8","OS-00033 iPhone 14"],["Em Testes / CQ","#16a34a","OS-497 iPhone 14 Pro Max"],["Pronto para Entrega","#15803d","OS-00005 iPhone 13"]].map(([c,bg,item])=>`
+          <div><div class="col-hdr" style="background:${bg}">${c}</div><div class="k-card"><b>${item}</b></div></div>
+        `).join("")}
+      </div>
+      <div class="card"><b>OS-1184 • Alan Souza • iPhone 16 Pro Max</b> — Status: <span class="badge" style="background:var(--purple)">Aguardando Peça</span> • Local: Prateleira A2</div>`;
+  } else {
+    title.textContent = "Portal do Cliente — Olá, Carlos Silva!";
+    sub.textContent = "Acompanhe seus equipamentos e reparos em tempo real";
+    main.innerHTML = `
+      <div class="grid-3">
+        <div class="card"><b>Meus Equipamentos (2)</b><div class="k-card" style="margin-top:8px;border-color:var(--yellow)"><b>iPhone 14 Pro Max</b><br><small>OS-00033 • Em Reparo</small></div><div class="k-card"><b>Dell Inspiron 15</b><br><small>OS-00037 • Finalizado</small></div></div>
+        <div class="card"><b>Linha do Tempo do Reparo</b><div class="timeline"><div><b>Recebimento e Check-in</b><br><small>22/12 – 09:41</small></div><div><b>Diagnóstico Técnico</b><br><small>22/12 – 11:30</small></div><div style="color:var(--yellow)"><b>Em Reparo</b><br><small>29/12 – 11:52</small></div><div><b>Testes e Controle de Qualidade</b></div><div><b>Conclusão e Entrega</b></div></div></div>
+        <div class="card"><b>Atualizações do Técnico</b><p style="font-size:.86rem">Estamos finalizando o serviço. Técnico: Luca • 29/12 às 11:52.</p><b>Documentos</b><div class="k-card" style="margin-top:8px">Laudo Técnico - OS-00033.pdf</div></div>
+      </div>`;
+  }
+}
 
-    <main>
-      <!-- 1. VITRINE PÚBLICA (LENDO ./catalogo.json) -->
-      <section id="view-reparos">
-        <div class="hero">
-          <div>
-            <h2>Reparos e Acessórios</h2>
-            <p id="catalogoDestaques">Carregando catálogo...</p>
-          </div>
-          <a id="btnWhatsCatalogo" href="https://wa.me/5531989048219" target="_blank" rel="noopener noreferrer">
-            <button type="button" class="primary">Orçamento no WhatsApp</button>
-          </a>
-        </div>
-
-        <div class="row" style="margin-bottom:12px">
-          <input id="buscaCatalogo" placeholder="Buscar serviço, marca ou acessório (ex: Blue Laser, SSD, Face ID, GPU)..." style="flex:1;min-width:240px" />
-        </div>
-        <div class="cat-bar" id="catFiltroBar"></div>
-        <div id="catalogoVitrine"></div>
-      </section>
-
-      <!-- 2. PORTAL DO CLIENTE (RESTRITO À PRÓPRIA OS) -->
-      <section id="view-cliente" class="hidden">
-        <div class="card">
-          <div class="hero" style="margin-bottom:10px">
-            <div>
-              <h2>Portal do Cliente — Acompanhamento de OS</h2>
-              <p>Consulte seu equipamento, diagnóstico autorizado, linha do tempo, previsão e garantia.</p>
-            </div>
-            <button type="button" class="ghost btn-back-repairs">Voltar para Reparos</button>
-          </div>
-          <div class="row">
-            <input id="osInput" placeholder="Ex: OS-1058 ou OS-201" />
-            <button type="button" class="primary" id="btnFindOs">Buscar OS</button>
-          </div>
-          <div id="osCard" style="margin-top:16px" class="muted">Nenhuma OS consultada ainda.</div>
-        </div>
-      </section>
-
-      <!-- 3. PLATAFORMA INTERNA (21 MÓDULOS + RBAC) -->
-      <section id="view-funcionario" class="hidden">
-        <div class="card" style="padding:14px 18px">
-          <div class="row" style="justify-content:space-between">
-            <div>
-              <strong id="staffTitle" style="font-size:1.08rem;color:var(--yellow)">Grupo Octa — Operação</strong>
-              <div class="muted">Unidade: <span id="activeUnitLabel">Senhor Smart BH</span> · <span id="syncStatus">Modo local</span></div>
-            </div>
-            <div class="row">
-              <button type="button" class="ghost" id="btnSyncNow">Sincronizar GPT / GestFix</button>
-              <button type="button" class="danger" id="btnLogout">Sair</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="app-shell">
-          <aside class="sidebar" id="sidebarNav"></aside>
-          <div id="moduleContent"></div>
-        </div>
-      </section>
-    </main>
-
-    <script>
-      const STORE = "grupo_octa_platform_index_v5";
-      const PINS = { "1111": "tech", "2222": "lab_manager", "3333": "owner" };
-      const ROLE_NAMES = {
-        owner: "Marcos — Proprietário",
-        lab_manager: "Luca / Guilherme / Nicolas — Gestor",
-        tech: "Gabriel / Marcos Araújo / URAs — Técnico"
-      };
-
-      const ALL_MODULES = [
-        { id: "dashboard", label: "1. Painel geral" },
-        { id: "kanban", label: "2. Kanban operacional" },
-        { id: "orders", label: "3. Equipamentos e OS" },
-        { id: "customers", label: "4. Clientes" },
-        { id: "lab", label: "5. Laboratório & POPs" },
-        { id: "techs", label: "6. Técnicos" },
-        { id: "tasks", label: "7. Tarefas e pendências" },
-        { id: "uras", label: "8. URAs e parceiros" },
-        { id: "purchases", label: "9. Compras e fornecedores" },
-        { id: "catalog", label: "10. Catálogo e estoque" },
-        { id: "logistics", label: "11. Logística" },
-        { id: "warranties", label: "12. Garantias" },
-        { id: "commercial", label: "13. Comercial & Leads GPT" },
-        { id: "communication", label: "14. Comunicação" },
-        { id: "finance", label: "15. Financeiro" },
-        { id: "reports", label: "16. Relatórios e produtividade" },
-        { id: "ai", label: "17. Central de IA (Aprovações)" },
-        { id: "automations", label: "18. Automações" },
-        { id: "settings", label: "19. Configurações & Sync" },
-        { id: "users", label: "20. Usuários e permissões" },
-        { id: "units", label: "21. Gestão de unidades" }
-      ];
-
-      const ROLE_MODULES = {
-        owner: ALL_MODULES.map(m => m.id),
-        lab_manager: ["dashboard","kanban","orders","customers","lab","techs","tasks","uras","purchases","catalog","logistics","warranties","commercial","communication","reports","ai"],
-        tech: ["dashboard","kanban","orders","lab","tasks","uras","warranties"]
-      };
-
-      const STAGES = [
-        "Cliente novo","Fechamentos","Aguardando recebimento","Recebimento e check-in",
-        "Aguardando diagnóstico","Em diagnóstico","Aguardando aprovação","Buscando peça",
-        "Comprar peça","Aguardando peça","Reparo em fila","Em reparo no dia",
-        "Encaminhado para URA","Imprevistos","Em testes","Controle de qualidade",
-        "Aguardando cliente retirar","Pronto para motoboy buscar","Aguardando pagamento",
-        "Finalizadas","Sem reparo","Canceladas"
-      ];
-
-      const LOCATIONS = [
-        "Recepção","Laboratório","Bancada","Prateleira","Caixa de armazenamento",
-        "Aguardando peça","Com parceiro terceirizado (URA)","Com motoboy","Pronto para retirada","Entregue ao cliente"
-      ];
-
-      const seed = {
-        theme: "dark",
-        activeUnit: "Senhor Smart BH",
-        units: [{ id: "u1", name: "Senhor Smart BH", city: "Belo Horizonte - MG", cep: "30840-590" }],
-        syncConfig: { getUrl: "", postUrl: "", gestfixUrl: "" },
-        caixaInicial: 2500,
-        customers: [
-          { id: "c1", name: "Cliente Demonstração", phone: "(31) 98904-8219", email: "cliente@exemplo.com" }
-        ],
-        orders: [
-          {
-            id: "os-1058", num: "OS-1058", customerId: "c1", customerName: "Cliente Demonstração",
-            type: "Notebook", model: "Notebook Série 1058", defect: "Falha de vídeo / GPU dedicada",
-            diagnosis: "Avaliação de placa-mãe e desativação de GPU dedicada", stage: "Encaminhado para URA",
-            tech: "Luca", ura: "URA Ademar", location: "Com parceiro terceirizado (URA)",
-            enteredAt: "2026-12-28", dueAt: "2026-12-31", priority: "Alta",
-            partStatus: "Em cotação", paymentStatus: "Pré-aprovado", warranty: "Até 24 meses",
-            costCents: 45000, priceCents: 89000,
-            media: [
-              { id: "m1", type: "nota", label: "Equipamento conferido na recepção.", isPublic: true },
-              { id: "m2", type: "nota", label: "Interno: confirmar com URA Ademar sobre HDMI/teclado.", isPublic: false }
-            ],
-            history: ["2026-12-28 10:00 — Check-in realizado", "2026-12-29 09:30 — Transferido para URA Ademar"]
-          },
-          {
-            id: "os-201", num: "OS-201", customerId: "c1", customerName: "Cliente Demonstração",
-            type: "Smartphone", model: "iPhone 15 Pro", defect: "Tela e Face ID",
-            diagnosis: "Em reparo de display e Face ID na bancada", stage: "Em reparo no dia",
-            tech: "Gabriel", ura: "Interno", location: "Bancada",
-            enteredAt: "2026-12-29", dueAt: "2026-12-30", priority: "Normal",
-            partStatus: "Separada", paymentStatus: "Pendente", warranty: "2 anos",
-            costCents: 65000, priceCents: 149000,
-            media: [{ id: "m3", type: "nota", label: "Em bancada principal.", isPublic: true }],
-            history: ["2026-12-29 09:00 — Recebido na Unidade Senhor Smart BH"]
-          }
-        ],
-        tasks: [
-          { id: "t1", title: "Cobrar retorno URA Ademar (OS-1058)", osNum: "OS-1058", assignee: "Luca", priority: "Alta", status: "Aberta", due: "2026-12-30" }
-        ],
-        suppliers: [
-          { name: "Conquista", contact: "Fornecedor de peças" },
-          { name: "Macrochip", contact: "Componentes e microsolda" },
-          { name: "BringIT", contact: "Notebooks, telas e baterias" },
-          { name: "BBBaterias", contact: "Baterias e fontes" }
-        ],
-        purchases: [
-          { osNum: "OS-201", supplier: "Conquista", part: "Display OLED iPhone 15 Pro", cost: 650, status: "Recebida" }
-        ],
-        warranties: [
-          { osOrig: "OS-190", defect: "Retorno touch intermitente", physicalDamage: false, status: "Em análise" }
-        ],
-        logistics: [
-          { osNum: "OS-201", direction: "Entrega", courier: "Motoboy Parceiro", address: "Bairro Castelo / Manacás — BH", fee: 25, status: "Agendado" }
-        ],
-        leads: [
-          { nome: "Lead WhatsApp — iPhone 13", status: "Fechado", motivo: "12x sem juros + garantia 2 anos" }
-        ],
-        campanhas: [
-          { nome: "Google Ads BH", gasto: 600, rec: 2450, dica: "Escalar orçamento entre 10h e 18h" }
-        ],
-        communications: [
-          { osNum: "OS-201", recipient: "(31) 98904-8219", msg: "Seu iPhone 15 Pro está em reparo na bancada.", status: "Pendente aprovação" }
-        ],
-        contab: [
-          { tipo: "E-mail urgente (GPT)", txt: "Conferir guia Simples Nacional do período.", status: "Pendente" }
-        ],
-        fin: [
-          { tipo: "receber", desc: "OS-201 iPhone 15 Pro", val: 1490 },
-          { tipo: "pagar", desc: "Peça Conquista", val: 650 }
-        ],
-        aiApprovals: [
-          { id: "apr1", ai: "ChatGPT", action: "send_message", summary: "Enviar aviso de conclusão da OS-201 via WhatsApp", status: "pending" }
-        ],
-        automations: [
-          { key: "gestfix_new_os", name: "Nova OS GestFix -> Criar tarefa de triagem", enabled: true },
-          { key: "sla_overdue", name: "Prazo vencido -> Gerar pendência ao gestor", enabled: true },
-          { key: "qc_done", name: "Controle de qualidade aprovado -> Preparar WhatsApp", enabled: true },
-          { key: "daily_1730", name: "Fechamento operacional diário às 17h30", enabled: true }
-        ],
-        pops: [
-          { title: "Check-in Smartphone", body: "Testar tela, câmeras, microfone, áudio, carga, biometria e registrar fotos antes de abrir." },
-          { title: "Check-in Notebook", body: "Conferir carregador, dobradiças, tela, teclado, parafusos faltantes e aquecimento." }
-        ],
-        auditLogs: [
-          { at: "2026-12-29 09:00", actor: "Sistema", action: "Plataforma inicializada (Unidade Senhor Smart BH)" }
-        ]
-      };
-
-      let db = loadDb();
-      let catalogoData = null;
-      let filtroCat = "ALL";
-      let staffRole = null;
-      let activeMod = "dashboard";
-      let draggedOsId = null;
-
-      function loadDb() {
-        try {
-          const parsed = JSON.parse(localStorage.getItem(STORE) || "{}");
-          return { ...seed, ...parsed, syncConfig: { ...seed.syncConfig, ...(parsed.syncConfig || {}) } };
-        } catch { return structuredClone(seed); }
-      }
-      function logAudit(action) {
-        const at = new Date().toISOString().slice(0,16).replace("T"," ");
-        db.auditLogs.unshift({ at, actor: staffRole ? ROLE_NAMES[staffRole] : "Sistema", action });
-      }
-      function save() {
-        localStorage.setItem(STORE, JSON.stringify(db));
-        if (staffRole) renderApp();
-      }
-      function brl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
-
-      // Tema claro/escuro
-      function applyTheme() {
-        document.body.classList.toggle("light", db.theme === "light");
-        document.getElementById("btnTheme").textContent = db.theme === "light" ? "Modo Escuro" : "Modo Claro";
-      }
-      document.getElementById("btnTheme").addEventListener("click", () => {
-        db.theme = db.theme === "light" ? "dark" : "light";
-        applyTheme();
-        save();
-      });
-
-      function showView(id) {
-        ["view-reparos", "view-cliente", "view-funcionario"].forEach(v => {
-          document.getElementById(v).classList.toggle("hidden", v !== id);
-        });
-      }
-
-      // 1. Vitrine Pública (catalogo.json)
-      function renderCatalogo() {
-        if (!catalogoData) return;
-        if (catalogoData.marca) document.getElementById("brandTitle").textContent = catalogoData.marca;
-        if (catalogoData.unidade) document.getElementById("brandSubtitle").textContent = catalogoData.unidade;
-        const q = (document.getElementById("buscaCatalogo").value || "").trim().toLowerCase();
-        document.getElementById("catalogoDestaques").textContent = (catalogoData.destaques || []).join(" · ");
-        const wa = catalogoData.whatsapp || "5531989048219";
-        document.getElementById("btnWhatsCatalogo").href =
-          `https://wa.me/${wa}?text=${encodeURIComponent("Olá, gostaria de um orçamento na Unidade Senhor Smart BH.")}`;
-
-        const cats = [{ id: "ALL", titulo: "Todos" }, ...(catalogoData.categorias || [])];
-        const bar = document.getElementById("catFiltroBar");
-        bar.innerHTML = cats.map(c => `<button type="button" class="${c.id === filtroCat ? "active" : ""}" data-cid="${c.id}">${c.titulo}</button>`).join("");
-        bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { filtroCat = b.dataset.cid; renderCatalogo(); }));
-
-        const lista = (catalogoData.categorias || [])
-          .filter(c => filtroCat === "ALL" || c.id === filtroCat)
-          .map(c => {
-            const rawGrupos = Array.isArray(c.grupos) && c.grupos.length
-              ? c.grupos
-              : (Array.isArray(c.itens) && c.itens.length ? [{ nome: "Serviços", itens: c.itens }] : []);
-            const grupos = rawGrupos
-              .map(g => ({
-                nome: g.nome || "Serviços",
-                itens: (g.itens || []).filter(i => !q || i.toLowerCase().includes(q) || (g.nome || "").toLowerCase().includes(q) || (c.titulo || "").toLowerCase().includes(q))
-              }))
-              .filter(g => g.itens.length > 0);
-            return { ...c, grupos };
-          })
-          .filter(c => c.grupos.length > 0 || !q);
-
-        const vitrine = document.getElementById("catalogoVitrine");
-        if (!lista.length) {
-          vitrine.innerHTML = `<div class="card"><div class="muted">Nenhum serviço encontrado para "<strong>${q}</strong>".</div></div>`;
-          return;
-        }
-        vitrine.innerHTML = lista.map(c => `
-          <article class="card">
-            <span class="tag">${c.titulo}</span>
-            <h3>${c.titulo}</h3>
-            <div class="muted">${c.resumo || ""}</div>
-            <div class="sub-grid">
-              ${c.grupos.map(g => `
-                <div class="sub-card">
-                  <strong>${g.nome}</strong>
-                  <ul>${g.itens.map(i => `<li>${i}</li>`).join("")}</ul>
-                </div>
-              `).join("")}
-            </div>
-          </article>
-        `).join("");
-      }
-
-      async function carregarCatalogoExterno() {
-        try {
-          const res = await fetch(`./catalogo.json?v=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          catalogoData = await res.json();
-        } catch {
-          catalogoData = {
-            marca: "Grupo Octa",
-            unidade: "Unidade Senhor Smart BH",
-            whatsapp: "5531989048219",
-            destaques: ["Não foi possível ler ./catalogo.json na raiz do repositório."],
-            categorias: []
-          };
-        }
-        renderCatalogo();
-      }
-
-      // 2. Portal do Cliente (apenas dados autorizados)
-      document.getElementById("btnFindOs").addEventListener("click", () => {
-        const q = document.getElementById("osInput").value.trim().toLowerCase();
-        const o = db.orders.find(x => x.num.toLowerCase() === q);
-        const box = document.getElementById("osCard");
-        if (!o) { box.innerHTML = `<div class="bad">OS não encontrada. Teste com OS-1058 ou OS-201.</div>`; return; }
-        const pubMedia = (o.media || []).filter(m => m.isPublic);
-        box.innerHTML = `
-          <div class="card" style="margin:0;border-color:var(--yellow)">
-            <span class="tag">${o.stage}</span>
-            <h3>${o.num} — ${o.model} (${o.type})</h3>
-            <div class="muted">
-              Defeito relatado: ${o.defect}<br>
-              Diagnóstico autorizado: <strong>${o.diagnosis || "Em análise"}</strong><br>
-              Entrada: ${o.enteredAt} · Previsão: ${o.dueAt} · Garantia: ${o.warranty}<br>
-              Localização: <strong>${o.location}</strong>
-            </div>
-            <div style="margin-top:12px">
-              <strong>Linha do tempo</strong>
-              <ul class="timeline">${(o.history || []).map(h => `<li>${h}</li>`).join("")}</ul>
-            </div>
-            <div style="margin-top:12px">
-              <strong>Anotações e mídias autorizadas</strong>
-              <ul style="margin:6px 0 0;padding-left:18px;font-size:0.86rem">
-                ${pubMedia.length ? pubMedia.map(m => `<li>[${m.type}] ${m.label}</li>`).join("") : "<li>Nenhuma mídia pública liberada ainda.</li>"}
-              </ul>
-            </div>
-          </div>
-        `;
-      });
-
-      // 3. Renderização da Plataforma Interna
-      function renderApp() {
-        if (!staffRole) return;
-        document.getElementById("staffTitle").textContent = `Grupo Octa — ${ROLE_NAMES[staffRole]}`;
-        const allowed = ROLE_MODULES[staffRole] || [];
-        if (!allowed.includes(activeMod)) activeMod = allowed[0];
-
-        const sidebar = document.getElementById("sidebarNav");
-        sidebar.innerHTML = ALL_MODULES
-          .filter(m => allowed.includes(m.id))
-          .map(m => `<button type="button" class="${m.id === activeMod ? "active" : ""}" data-mod="${m.id}">${m.label}</button>`)
-          .join("");
-        sidebar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activeMod = b.dataset.mod; renderApp(); }));
-
-        const el = document.getElementById("moduleContent");
-        if (activeMod === "dashboard") {
-          const late = db.orders.filter(o => o.dueAt < new Date().toISOString().slice(0,10) && !["Finalizadas","Canceladas","Sem reparo"].includes(o.stage)).length;
-          el.innerHTML = `
-            <div class="grid">
-              <div class="card"><div>OS Ativas</div><div class="kpi">${db.orders.length}</div></div>
-              <div class="card"><div>OS Atrasadas</div><div class="kpi" style="color:var(--bad)">${late}</div></div>
-              <div class="card"><div>Tarefas Abertas</div><div class="kpi">${db.tasks.filter(t=>t.status!=="Concluída").length}</div></div>
-              <div class="card"><div>Aprovações IA</div><div class="kpi">${db.aiApprovals.filter(a=>a.status==="pending").length}</div></div>
-            </div>
-            <div class="card">
-              <h3>Auditoria Recente</h3>
-              <table><tbody>${db.auditLogs.slice(0,8).map(l=>`<tr><td>${l.at}</td><td><strong>${l.actor}</strong></td><td>${l.action}</td></tr>`).join("")}</tbody></table>
-            </div>
-          `;
-        } else if (activeMod === "kanban") {
-          const leadsCol = `<div class="col leads"><div class="col-head"><span>Leads do Dia (GPT)</span><span>${db.leads.length}</span></div>${db.leads.map(l=>`<div class="k-item"><strong>${l.nome}</strong><div class="muted">${l.status} · ${l.motivo}</div></div>`).join("")}</div>`;
-          const stageCols = STAGES.map(st => {
-            const list = db.orders.filter(o => o.stage === st);
-            return `
-              <div class="col" ondragover="event.preventDefault()" ondrop="dropOs('${st}')">
-                <div class="col-head"><span>${st}</span><span>${list.length}</span></div>
-                ${list.map(o => `
-                  <div class="k-item" draggable="true" ondragstart="dragOs('${o.id}')">
-                    <strong>${o.num}</strong> · ${o.model}
-                    <div class="muted">${o.customerName} — ${o.defect}</div>
-                    <div class="muted" style="margin-top:4px">${o.location} · ${o.tech} / ${o.ura}</div>
-                  </div>
-                `).join("")}
-              </div>
-            `;
-          }).join("");
-          el.innerHTML = `<div class="card"><h3>Kanban Operacional (22 etapas — arraste os cartões)</h3><div class="kanban">${leadsCol}${stageCols}</div></div>`;
-        } else if (activeMod === "orders") {
-          el.innerHTML = `
-            <div class="card">
-              <h3>Nova Ordem de Serviço</h3>
-              <div class="row">
-                <input id="oNum" placeholder="OS (ex: OS-205)" style="width:130px" />
-                <input id="oCust" placeholder="Cliente" />
-                <select id="oType"><option>Smartphone</option><option>Tablet</option><option>Notebook</option><option>Computador</option></select>
-                <input id="oModel" placeholder="Modelo" />
-                <input id="oDef" placeholder="Defeito relatado" />
-                <select id="oTech"><option>Luca</option><option>Guilherme</option><option>Gabriel</option><option>Marcos Araújo</option></select>
-                <select id="oUra"><option>Interno</option><option>URA Ademar</option><option>URA Luiz</option><option>URA Igor</option><option>URA Ninja</option></select>
-                <button type="button" class="primary" onclick="createOrder()">Salvar OS</button>
-              </div>
-            </div>
-            <div class="card table-wrap">
-              <h3>Equipamentos e Ordens de Serviço</h3>
-              <table>
-                <thead><tr><th>OS</th><th>Equipamento</th><th>Etapa</th><th>Localização Física</th><th>Mídias (Pública/Privada)</th></tr></thead>
-                <tbody>
-                  ${db.orders.map((o,i)=>`
-                    <tr>
-                      <td><strong>${o.num}</strong><div class="muted">${o.enteredAt}</div></td>
-                      <td>${o.model} (${o.type})<div class="muted">${o.defect}</div></td>
-                      <td><select onchange="moveOrderByIndex(${i}, this.value)">${STAGES.map(s=>`<option ${s===o.stage?"selected":""}>${s}</option>`).join("")}</select></td>
-                      <td><select onchange="transferLocation(${i}, this.value)">${LOCATIONS.map(l=>`<option ${l===o.location?"selected":""}>${l}</option>`).join("")}</select></td>
-                      <td>${(o.media||[]).map((m,mi)=>`<button type="button" class="ghost" style="margin:2px;font-size:0.75rem" onclick="toggleMedia(${i},${mi})">${m.label} (${m.isPublic?"Pública":"Privada"})</button>`).join("")}</td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          `;
-        } else if (activeMod === "customers") {
-          el.innerHTML = `<div class="card"><h3>Clientes</h3><div class="row" style="margin-bottom:10px"><input id="cName" placeholder="Nome" /><input id="cPhone" placeholder="Telefone" /><input id="cEmail" placeholder="E-mail" /><button type="button" class="primary" onclick="addCustomer()">Cadastrar</button></div><table><thead><tr><th>Nome</th><th>Telefone</th><th>E-mail</th></tr></thead><tbody>${db.customers.map(c=>`<tr><td>${c.name}</td><td>${c.phone}</td><td>${c.email}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "lab") {
-          el.innerHTML = `<div class="card"><h3>Laboratório & POPs</h3>${db.pops.map(p=>`<div class="sub-card" style="margin-bottom:10px"><strong>${p.title}</strong><div class="muted">${p.body}</div></div>`).join("")}</div>`;
-        } else if (activeMod === "techs") {
-          el.innerHTML = `<div class="card"><h3>Equipe Técnica</h3><table><thead><tr><th>Profissional</th><th>Função</th><th>OS Atribuídas</th></tr></thead><tbody>${["Luca","Guilherme","Gabriel","Marcos Araújo"].map(n=>`<tr><td><strong>${n}</strong></td><td>Equipe interna</td><td>${db.orders.filter(o=>o.tech===n).length}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "tasks") {
-          el.innerHTML = `<div class="card"><h3>Tarefas e Pendências</h3><div class="row" style="margin-bottom:10px"><input id="tTitle" placeholder="Nova tarefa" /><input id="tOs" placeholder="OS" style="width:110px" /><input id="tResp" placeholder="Responsável" /><button type="button" class="primary" onclick="addTask()">Adicionar</button></div><table><thead><tr><th>Tarefa</th><th>OS</th><th>Resp.</th><th>Status</th></tr></thead><tbody>${db.tasks.map((t,i)=>`<tr><td>${t.title}</td><td>${t.osNum}</td><td>${t.assignee}</td><td><button type="button" class="ghost" onclick="toggleTask(${i})">${t.status}</button></td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "uras") {
-          el.innerHTML = `<div class="card"><h3>URAs e Parceiros Terceirizados</h3><table><thead><tr><th>Parceiro</th><th>OS Vinculadas</th></tr></thead><tbody>${["URA Ademar","URA Luiz","URA Igor","URA Ninja"].map(u=>`<tr><td><strong>${u}</strong></td><td>${db.orders.filter(o=>o.ura===u).map(o=>o.num).join(", ") || "Nenhuma"}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "purchases") {
-          el.innerHTML = `<div class="card"><h3>Fornecedores</h3><div class="row">${db.suppliers.map(s=>`<span class="tag">${s.name}</span>`).join("")}</div></div><div class="card"><h3>Pedidos de Peças</h3><table><thead><tr><th>OS</th><th>Fornecedor</th><th>Peça</th><th>Custo</th><th>Status</th></tr></thead><tbody>${db.purchases.map(p=>`<tr><td>${p.osNum}</td><td>${p.supplier}</td><td>${p.part}</td><td>${brl(p.cost)}</td><td>${p.status}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "catalog") {
-          el.innerHTML = `<div class="card"><h3>Catálogo Integrado</h3><div class="muted">Os serviços públicos são lidos automaticamente de <code>./catalogo.json</code> na vitrine inicial.</div><button type="button" class="primary" style="margin-top:10px" onclick="showView('reparos')">Abrir Vitrine Pública</button></div>`;
-        } else if (activeMod === "logistics") {
-          el.innerHTML = `<div class="card"><h3>Logística (Coletas e Entregas)</h3><table><thead><tr><th>OS</th><th>Tipo</th><th>Motoboy</th><th>Endereço</th><th>Taxa</th><th>Status</th></tr></thead><tbody>${db.logistics.map(l=>`<tr><td>${l.osNum}</td><td>${l.direction}</td><td>${l.courier}</td><td>${l.address}</td><td>${brl(l.fee)}</td><td>${l.status}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "warranties") {
-          el.innerHTML = `<div class="card"><h3>Garantias</h3><table><thead><tr><th>OS Original</th><th>Defeito</th><th>Dano físico</th><th>Status</th></tr></thead><tbody>${db.warranties.map(w=>`<tr><td>${w.osOrig}</td><td>${w.defect}</td><td>${w.physicalDamage?"Sim":"Não"}</td><td>${w.status}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "commercial") {
-          el.innerHTML = `<div class="card"><h3>Leads do Dia (GPT / Nicolas)</h3><div class="row" style="margin-bottom:10px"><input id="lNome" placeholder="Lead" /><select id="lStat"><option>Fechado</option><option>Não fechado</option></select><input id="lMot" placeholder="Motivo" style="flex:1" /><button type="button" class="primary" onclick="addLead()">Salvar</button></div><table><thead><tr><th>Lead</th><th>Status</th><th>Motivo</th></tr></thead><tbody>${db.leads.map(l=>`<tr><td>${l.nome}</td><td>${l.status}</td><td>${l.motivo}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "communication") {
-          el.innerHTML = `<div class="card"><h3>Fila de Comunicação</h3><table><thead><tr><th>OS</th><th>Destino</th><th>Mensagem</th><th>Status</th></tr></thead><tbody>${db.communications.map((c,i)=>`<tr><td>${c.osNum}</td><td>${c.recipient}</td><td>${c.msg}</td><td><button type="button" class="ghost" onclick="db.communications[${i}].status='Aprovada';logAudit('Mensagem aprovada');save()">${c.status}</button></td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "finance") {
-          const rec = db.fin.filter(f=>f.tipo==="receber").reduce((a,b)=>a+b.val,0);
-          const pag = db.fin.filter(f=>f.tipo==="pagar").reduce((a,b)=>a+b.val,0);
-          const bal = Number(db.caixaInicial||0) + rec - pag;
-          el.innerHTML = `<div class="grid"><div class="card"><div>Caixa Inicial</div><div class="kpi">${brl(db.caixaInicial)}</div></div><div class="card"><div>A Receber</div><div class="kpi" style="color:var(--ok)">${brl(rec)}</div></div><div class="card"><div>A Pagar</div><div class="kpi" style="color:var(--bad)">${brl(pag)}</div></div><div class="card"><div>Balanço</div><div class="kpi" style="color:${bal>=0?"var(--ok)":"var(--bad)"}">${brl(bal)}</div></div></div><div class="card"><h3>Contabilidade — Urgências E-mail (GPT) & Comandos Marcos</h3><div class="row" style="margin-bottom:10px"><input id="ctTxt" placeholder="Urgência ou comando" style="flex:1" /><button type="button" class="primary" onclick="addContab()">Registrar</button></div><table><tbody>${db.contab.map(c=>`<tr><td><span class="tag">${c.tipo}</span></td><td>${c.txt}</td><td>${c.status}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "reports") {
-          el.innerHTML = `<div class="card"><h3>Relatórios e Produtividade</h3><div class="muted">Fechamento operacional configurado para <strong>17h30</strong>. Exporte backup operacional abaixo:</div><div class="row" style="margin-top:10px"><button type="button" class="primary" onclick="exportJson()">Exportar JSON</button><button type="button" class="ghost" onclick="exportCsv()">Exportar CSV (OS)</button></div></div>`;
-        } else if (activeMod === "ai") {
-          el.innerHTML = `<div class="card"><h3>Central de IA — Aprovações Humanas Obrigatórias</h3><table><thead><tr><th>IA</th><th>Ação</th><th>Resumo</th><th>Status</th><th>Decisão</th></tr></thead><tbody>${db.aiApprovals.map((a,i)=>`<tr><td><strong>${a.ai}</strong></td><td><code>${a.action}</code></td><td>${a.summary}</td><td>${a.status}</td><td>${a.status==="pending"?`<button type="button" class="primary" onclick="decideAi(${i},'approved')">Aprovar</button> <button type="button" class="danger" onclick="decideAi(${i},'rejected')">Rejeitar</button>`:"—"}</td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "automations") {
-          el.innerHTML = `<div class="card"><h3>Automações Operacionais</h3><table><tbody>${db.automations.map((a,i)=>`<tr><td>${a.name}</td><td><button type="button" class="${a.enabled?"primary":"ghost"}" onclick="db.automations[${i}].enabled=!db.automations[${i}].enabled;save()">${a.enabled?"Ativa":"Inativa"}</button></td></tr>`).join("")}</tbody></table></div>`;
-        } else if (activeMod === "settings") {
-          el.innerHTML = `<div class="card"><h3>Configurações de Sincronização (ChatGPT / Make.com / GestFix)</h3><div class="row"><input id="sGet" value="${db.syncConfig.getUrl||""}" placeholder="URL GET estado (JSON)" style="flex:1;min-width:240px" /><input id="sPost" value="${db.syncConfig.postUrl||""}" placeholder="URL POST comandos/webhook" style="flex:1;min-width:240px" /><button type="button" class="primary" onclick="saveSync()">Salvar</button></div><div class="muted" style="margin-top:8px">Nota: chaves privadas de API e tokens devem ficar exclusivamente no backend / Make.com, nunca neste HTML público.</div></div>`;
-        } else if (activeMod === "users") {
-          el.innerHTML = `<div class="card"><h3>Usuários e Permissões (RBAC)</h3><table><thead><tr><th>Usuário</th><th>Função</th><th>Acesso</th></tr></thead><tbody><tr><td>Marcos</td><td>Proprietário</td><td>Todos os 21 módulos</td></tr><tr><td>Luca / Guilherme</td><td>Laboratório / Operação</td><td>Operação, Kanban, Laboratório, URAs, Garantias</td></tr><tr><td>Nicolas</td><td>Comercial</td><td>Clientes, OS, Comercial, Comunicação, Logística</td></tr><tr><td>Gabriel / Marcos Araújo</td><td>Técnicos</td><td>Bancada, Kanban, Tarefas</td></tr><tr><td>URA Ademar, Luiz, Igor, Ninja</td><td>Parceiros externos</td><td>Somente OS encaminhadas</td></tr></tbody></table></div>`;
-        } else if (activeMod === "units") {
-          el.innerHTML = `<div class="card"><h3>Gestão de Unidades</h3><table><thead><tr><th>Unidade</th><th>Cidade</th><th>CEP</th></tr></thead><tbody>${db.units.map(u=>`<tr><td><strong>${u.name}</strong></td><td>${u.city}</td><td>${u.cep}</td></tr>`).join("")}</tbody></table></div>`;
-        }
-      }
-
-      // Funções de ação global
-      window.dragOs = (id) => { draggedOsId = id; };
-      window.dropOs = (stage) => {
-        if (!draggedOsId) return;
-        const idx = db.orders.findIndex(o => o.id === draggedOsId);
-        if (idx >= 0) moveOrderByIndex(idx, stage);
-        draggedOsId = null;
-      };
-      window.moveOrderByIndex = (i, stage) => {
-        db.orders[i].stage = stage;
-        db.orders[i].history.push(`${new Date().toISOString().slice(0,16).replace("T"," ")} — Movido para ${stage}`);
-        logAudit(`${db.orders[i].num} movida para ${stage}`);
-        save();
-      };
-      window.transferLocation = (i, loc) => {
-        const prev = db.orders[i].location;
-        db.orders[i].location = loc;
-        db.orders[i].history.push(`${new Date().toISOString().slice(0,16).replace("T"," ")} — Local: ${prev} -> ${loc}`);
-        logAudit(`${db.orders[i].num} transferida para ${loc}`);
-        save();
-      };
-      window.toggleMedia = (oi, mi) => {
-        db.orders[oi].media[mi].isPublic = !db.orders[oi].media[mi].isPublic;
-        logAudit(`Visibilidade de mídia alterada em ${db.orders[oi].num}`);
-        save();
-      };
-      window.createOrder = () => {
-        const num = document.getElementById("oNum").value.trim() || "OS-" + (200 + db.orders.length + 1);
-        db.orders.unshift({
-          id: "os-" + Date.now(), num,
-          customerId: "c1", customerName: document.getElementById("oCust").value.trim() || "Cliente",
-          type: document.getElementById("oType").value,
-          model: document.getElementById("oModel").value.trim() || "Equipamento",
-          defect: document.getElementById("oDef").value.trim() || "Avaliação",
-          diagnosis: "Aguardando diagnóstico", stage: "Recebimento e check-in",
-          tech: document.getElementById("oTech").value, ura: document.getElementById("oUra").value,
-          location: "Recepção", enteredAt: new Date().toISOString().slice(0,10), dueAt: "2027-01-05",
-          priority: "Normal", partStatus: "—", paymentStatus: "Pendente", warranty: "Até 24 meses",
-          media: [{ id: "m-" + Date.now(), type: "nota", label: "Check-in realizado na unidade.", isPublic: true }],
-          history: [`${new Date().toISOString().slice(0,16).replace("T"," ")} — OS criada`]
-        });
-        logAudit(`OS criada: ${num}`);
-        save();
-      };
-      window.addCustomer = () => {
-        db.customers.unshift({ id: "c-" + Date.now(), name: document.getElementById("cName").value.trim() || "Cliente", phone: document.getElementById("cPhone").value.trim(), email: document.getElementById("cEmail").value.trim() });
-        logAudit("Cliente cadastrado"); save();
-      };
-      window.addTask = () => {
-        db.tasks.unshift({ id: "t-" + Date.now(), title: document.getElementById("tTitle").value.trim() || "Tarefa", osNum: document.getElementById("tOs").value.trim() || "—", assignee: document.getElementById("tResp").value.trim() || "Luca", status: "Aberta" });
-        logAudit("Tarefa criada"); save();
-      };
-      window.toggleTask = (i) => { db.tasks[i].status = db.tasks[i].status === "Aberta" ? "Concluída" : "Aberta"; save(); };
-      window.addLead = () => {
-        db.leads.unshift({ nome: document.getElementById("lNome").value.trim() || "Lead", status: document.getElementById("lStat").value, motivo: document.getElementById("lMot").value.trim() || "—" });
-        logAudit("Lead registrado"); save();
-      };
-      window.addContab = () => {
-        const txt = document.getElementById("ctTxt").value.trim(); if (!txt) return;
-        db.contab.unshift({ tipo: "Comando / Urgência", txt, status: "Pendente" });
-        logAudit("Registro contábil adicionado"); save();
-      };
-      window.decideAi = (i, st) => { db.aiApprovals[i].status = st; logAudit(`Aprovação IA ${db.aiApprovals[i].action}: ${st}`); save(); };
-      window.saveSync = () => {
-        db.syncConfig.getUrl = document.getElementById("sGet").value.trim();
-        db.syncConfig.postUrl = document.getElementById("sPost").value.trim();
-        logAudit("URLs de sincronização atualizadas"); save(); syncNow();
-      };
-      window.exportJson = () => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
-        a.download = "grupo-octa-backup.json"; a.click();
-      };
-      window.exportCsv = () => {
-        const rows = [["OS","Cliente","Tipo","Modelo","Etapa","Local","Tecnico","URA"], ...db.orders.map(o=>[o.num,o.customerName,o.type,o.model,o.stage,o.location,o.tech,o.ura])];
-        const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-        a.download = "grupo-octa-os.csv"; a.click();
-      };
-
-      async function syncNow() {
-        const url = (db.syncConfig?.getUrl || "").trim();
-        if (!url) { document.getElementById("syncStatus").textContent = "Modo local"; return; }
-        try {
-          const res = await fetch(`${url}${url.includes("?")?"&":"?"}v=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const remoto = await res.json();
-          if (Array.isArray(remoto.orders)) db.orders = remoto.orders;
-          if (Array.isArray(remoto.leads)) db.leads = remoto.leads;
-          if (Array.isArray(remoto.contab)) db.contab = remoto.contab;
-          document.getElementById("syncStatus").textContent = "Sincronizado";
-          save();
-        } catch {
-          document.getElementById("syncStatus").textContent = "Erro na sync (cache local)";
-        }
-      }
-
-      // Eventos de navegação e login
-      document.getElementById("brandHome").addEventListener("click", () => showView("reparos"));
-      document.querySelectorAll(".btn-back-repairs").forEach(b => b.addEventListener("click", () => showView("reparos")));
-      document.getElementById("btnTopClient").addEventListener("click", () => showView("cliente"));
-      document.getElementById("btnTopStaff").addEventListener("click", () => {
-        document.getElementById("staffPin").value = "";
-        document.getElementById("staffErr").textContent = "";
-        document.getElementById("staffModal").classList.remove("hidden");
-      });
-      document.getElementById("btnPinCancel").addEventListener("click", () => document.getElementById("staffModal").classList.add("hidden"));
-      document.getElementById("btnPinOk").addEventListener("click", () => {
-        const role = PINS[document.getElementById("staffPin").value.trim()];
-        if (!role) { document.getElementById("staffErr").textContent = "PIN inválido."; return; }
-        staffRole = role;
-        activeMod = ROLE_MODULES[role][0];
-        document.getElementById("staffModal").classList.add("hidden");
-        showView("funcionario");
-        renderApp();
-      });
-      document.getElementById("btnLogout").addEventListener("click", () => { staffRole = null; showView("reparos"); });
-      document.getElementById("btnSyncNow").addEventListener("click", syncNow);
-      document.getElementById("buscaCatalogo").addEventListener("input", renderCatalogo);
-
-      // Fallback automático para a logo do polvo
-      (function fixOctaLogos() {
-        const fallbackSvg =
-          "data:image/svg+xml;utf8," +
-          encodeURIComponent(
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-              <rect width="120" height="120" rx="24" fill="#0B0F17"/>
-              <circle cx="60" cy="48" r="24" fill="#FFC700"/>
-              <circle cx="51" cy="46" r="4" fill="#0B0F17"/>
-              <circle cx="69" cy="46" r="4" fill="#0B0F17"/>
-              <path d="M36 72c-8 14-6 26 2 30M48 74c-4 15 0 26 8 28M60 75v29M72 74c4 15 0 26-8 28M84 72c8 14 6 26-2 30" stroke="#FFC700" stroke-width="5" stroke-linecap="round" fill="none"/>
-            </svg>`
-          );
-        document.querySelectorAll("img.octa-logo").forEach(img => {
-          const list = (img.dataset.candidates || "").split(",").map(s => s.trim()).filter(Boolean);
-          let idx = 0;
-          img.addEventListener("error", () => {
-            idx += 1;
-            if (idx < list.length) img.src = list[idx];
-            else if (img.src !== fallbackSvg) img.src = fallbackSvg;
-          });
-        });
-      })();
-
-      applyTheme();
-      carregarCatalogoExterno();
-    </script>
-  </body>
+document.querySelectorAll("[data-view]").forEach(btn => btn.addEventListener("click", () => {
+  currentView = btn.dataset.view;
+  activeNav = MENUS[currentView][0];
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("yellow", b === btn));
+  renderSide(); renderMain();
+}));
+renderSide(); renderMain();
+</script>
+</body>
 </html>
