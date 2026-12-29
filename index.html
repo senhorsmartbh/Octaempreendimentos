@@ -7,7 +7,7 @@
     <title>Grupo Octa — Unidade Senhor Smart BH</title>
     <style>
       :root {
-        --bg-0: #051324;
+        --bg-0: #061528;
         --bg-1: #0b223f;
         --bg-2: #113158;
         --cyan: #18b6e6;
@@ -24,263 +24,233 @@
         margin: 0;
         min-height: 100vh;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: radial-gradient(circle at 50% 0%, #123863 0%, var(--bg-0) 68%);
+        background: radial-gradient(circle at 20% 0%, #123863 0%, var(--bg-0) 68%);
         color: var(--white);
       }
       .hidden { display: none !important; }
 
-      /* CAPA LIMPA (3 OPÇÕES) */
-      .entry-wrap {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px 16px;
-      }
-      .entry-card {
-        width: 100%;
-        max-width: 440px;
-        background: var(--bg-1);
-        border: 1px solid var(--border);
-        border-top: 3px solid var(--orange);
-        border-radius: 18px;
-        padding: 32px 24px;
-        text-align: center;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      }
-      .entry-logo {
-        width: 112px;
-        height: 112px;
-        margin: 0 auto 14px;
-        border-radius: 999px;
-        border: 2px solid var(--orange);
-        background: #fff;
-        overflow: hidden;
-      }
-      .entry-logo img { width: 100%; height: 100%; object-fit: cover; }
-      .entry-card h1 { margin: 0; font-size: 1.55rem; color: var(--orange); }
-      .entry-sub { margin: 4px 0 24px; color: var(--muted); font-size: 0.94rem; }
-      .entry-actions { display: flex; flex-direction: column; gap: 12px; }
-      .entry-btn {
-        width: 100%;
-        padding: 15px 18px;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-        background: var(--bg-2);
-        color: var(--white);
-        font-size: 1rem;
-        font-weight: 700;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .entry-btn.primary { background: var(--orange); color: var(--bg-0); border-color: var(--orange); }
-      .entry-btn.cyan { border-left: 4px solid var(--cyan); }
-      .entry-btn.yellow { border-left: 4px solid var(--yellow); }
-
-      /* MODAL SENHA FUNCIONÁRIO */
-      .modal-bg {
-        position: fixed; inset: 0; z-index: 60;
-        background: rgba(3, 10, 20, 0.85);
-        display: flex; align-items: center; justify-content: center; padding: 16px;
-      }
-      .modal {
-        width: 100%; max-width: 340px;
-        background: var(--bg-1); border: 1px solid var(--border);
-        border-radius: 16px; padding: 22px; text-align: center;
-      }
-      .modal input {
-        width: 100%; margin: 14px 0 8px; padding: 12px;
-        text-align: center; font-size: 1.15rem; letter-spacing: 0.25em;
-        border-radius: 10px; border: 1px solid var(--border);
-        background: var(--bg-0); color: var(--white);
-      }
-
-      /* ÁREAS INTERNAS */
       header {
-        position: sticky; top: 0; z-index: 20;
-        background: rgba(5, 19, 36, 0.95);
+        position: sticky; top: 0; z-index: 30;
+        background: rgba(6, 21, 40, 0.95);
         border-bottom: 1px solid var(--border);
-        padding: 12px 18px;
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+        backdrop-filter: blur(8px);
+        padding: 14px 20px;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       }
-      .brand { display: flex; align-items: center; gap: 10px; }
-      .brand img { width: 44px; height: 44px; border-radius: 999px; object-fit: cover; border: 2px solid var(--orange); background: #fff; }
-      .brand strong { display: block; color: var(--orange); font-size: 1rem; }
-      .brand span { font-size: 0.78rem; color: var(--muted); }
-      .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+      .brand img {
+        width: 52px; height: 52px; object-fit: cover;
+        border-radius: 12px; border: 2px solid var(--orange); background: #fff;
+      }
+      .brand h1 { margin: 0; font-size: 1.2rem; color: var(--orange); }
+      .brand p { margin: 2px 0 0; font-size: 0.86rem; color: var(--white); opacity: 0.9; }
+      .top-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
       button, input, select, textarea {
         font-family: inherit; border-radius: 10px;
         border: 1px solid var(--border); background: var(--bg-0);
-        color: var(--white); padding: 9px 12px; font-size: 0.9rem;
+        color: var(--white); padding: 10px 14px; font-size: 0.92rem;
       }
-      button { cursor: pointer; font-weight: 600; }
-      button.active { background: var(--orange); color: var(--bg-0); border-color: var(--orange); }
-      main { max-width: 1320px; margin: 20px auto 56px; padding: 0 16px; }
-      .card { background: var(--bg-1); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-      .card h2, .card h3 { margin: 0 0 10px; color: var(--orange); font-size: 1rem; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+      button { cursor: pointer; font-weight: 700; }
+      button.primary { background: var(--orange); color: var(--bg-0); border-color: var(--orange); }
+      button.ghost { background: var(--bg-1); }
+      button.active { background: var(--yellow); color: var(--bg-0); border-color: var(--yellow); }
+
+      main { max-width: 1320px; margin: 24px auto 60px; padding: 0 18px; }
+      .hero {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+        margin-bottom: 18px;
+      }
+      .hero h2 { margin: 0; font-size: 1.45rem; color: var(--white); }
+      .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
+      .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--bg-1); border: 1px solid var(--border);
+        border-radius: 14px; padding: 18px; margin-bottom: 14px;
+      }
+      .card h3 { margin: 0 0 8px; color: var(--orange); font-size: 1.05rem; }
+      .muted { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+      .tag {
+        display: inline-block; padding: 3px 9px; border-radius: 999px;
+        font-size: 0.76rem; font-weight: 700; margin-bottom: 10px;
+        background: rgba(24, 182, 230, 0.16); color: #bae6fd;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .ok { color: var(--ok); }
+      .bad { color: var(--bad); }
+
+      /* Modal senha funcionário */
+      .modal-bg {
+        position: fixed; inset: 0; z-index: 80;
+        background: rgba(3, 10, 20, 0.86);
+        display: flex; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal {
+        width: 100%; max-width: 350px;
+        background: var(--bg-1); border: 1px solid var(--border);
+        border-top: 3px solid var(--orange); border-radius: 16px;
+        padding: 24px; text-align: center;
+      }
+      .modal input {
+        width: 100%; margin: 14px 0 8px; padding: 12px;
+        text-align: center; font-size: 1.2rem; letter-spacing: 0.25em;
+      }
+
+      /* Tabelas e Kanban interno */
+      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+      th, td { text-align: left; padding: 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
       .kanban { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
       .col { min-width: 225px; max-width: 225px; flex-shrink: 0; background: var(--bg-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
       .col.leads { border-color: var(--orange); }
       .item { background: var(--bg-0); border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 8px; font-size: 0.82rem; }
-      table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-      th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-      .ok { color: var(--ok); }
-      .bad { color: var(--bad); }
-      .muted { color: var(--muted); font-size: 0.84rem; }
-      .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; background: rgba(24, 182, 230, 0.2); color: #bae6fd; }
     </style>
   </head>
   <body>
-    <!-- 1. ENTRADA ÚNICA -->
-    <section class="entry-wrap" id="entryView">
-      <div class="entry-card">
-        <div class="entry-logo">
-          <img src="./Octa/logo.jpg" alt="Grupo Octa — Unidade Senhor Smart BH" />
-        </div>
-        <h1>Grupo Octa</h1>
-        <div class="entry-sub">Unidade Senhor Smart BH</div>
-        <div class="entry-actions">
-          <button type="button" class="entry-btn primary" id="openStaff">
-            <span>Funcionário</span>
-            <span>→</span>
-          </button>
-          <button type="button" class="entry-btn cyan" id="openRepair">
-            <span>Cliente (Em reparo)</span>
-            <span>→</span>
-          </button>
-          <button type="button" class="entry-btn yellow" id="openNewClient">
-            <span>Novo cliente</span>
-            <span>→</span>
-          </button>
+    <header>
+      <div class="brand" id="brandHome" title="Voltar para Reparos">
+        <img src="./Octa/logo.jpg" alt="Grupo Octa — Unidade Senhor Smart BH" />
+        <div>
+          <h1>Grupo Octa</h1>
+          <p>Unidade Senhor Smart BH</p>
         </div>
       </div>
-    </section>
+      <div class="top-actions">
+        <button type="button" class="ghost" id="btnTopClient">Cliente</button>
+        <button type="button" class="primary" id="btnTopStaff">Funcionário</button>
+      </div>
+    </header>
 
     <!-- MODAL DE SENHA DO FUNCIONÁRIO -->
     <div class="modal-bg hidden" id="staffModal">
       <div class="modal">
-        <h3 style="margin:0;color:var(--orange)">Acesso do Funcionário</h3>
-        <div class="muted">Digite a senha de 4 dígitos</div>
+        <h3 style="margin:0;color:var(--orange)">Acesso Funcionário</h3>
+        <div class="muted">Digite a senha do seu nível</div>
         <input id="staffPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
         <div id="staffErr" class="bad" style="min-height:20px;font-size:0.84rem"></div>
         <div class="row" style="justify-content:center;margin-top:8px">
-          <button type="button" class="active" id="btnStaffEnter">Entrar</button>
-          <button type="button" id="btnStaffCancel">Voltar</button>
+          <button type="button" class="primary" id="btnPinOk">Entrar</button>
+          <button type="button" class="ghost" id="btnPinCancel">Cancelar</button>
         </div>
       </div>
     </div>
 
-    <!-- 2. ÁREA DO CLIENTE EM REPARO (SOMENTE OS + HISTÓRICO) -->
-    <div id="repairView" class="hidden">
-      <header>
-        <div class="brand">
-          <img src="./Octa/logo.jpg" alt="Grupo Octa" />
-          <div><strong>Grupo Octa</strong><span>Unidade Senhor Smart BH · Acompanhamento de OS</span></div>
+    <main>
+      <!-- 1. ABERTURA DIRETA: REPAROS & ACESSÓRIOS -->
+      <section id="view-reparos">
+        <div class="hero">
+          <div>
+            <h2>Reparos e Acessórios</h2>
+            <p>Garantia de 2 anos · Até 12x sem juros · Coleta e entrega com motoboy em BH</p>
+          </div>
+          <a href="https://wa.me/5531989048219?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20na%20Unidade%20Senhor%20Smart%20BH." target="_blank" rel="noopener noreferrer">
+            <button type="button" class="primary">Orçamento no WhatsApp</button>
+          </a>
         </div>
-        <button type="button" class="btn-home">Início</button>
-      </header>
-      <main>
-        <section class="card">
-          <h2>Consultar Ordem de Serviço</h2>
+
+        <div class="cat-bar" id="catBar">
+          <button type="button" class="active" data-cat="ALL">Todos</button>
+          <button type="button" data-cat="Notebooks">Notebooks</button>
+          <button type="button" data-cat="Celulares">Celulares</button>
+          <button type="button" data-cat="Apple">Apple</button>
+          <button type="button" data-cat="Acessórios">Acessórios</button>
+        </div>
+
+        <div class="grid" id="catalogGrid"></div>
+      </section>
+
+      <!-- 2. ÁREA DO CLIENTE (SOMENTE A OS DO CLIENTE) -->
+      <section id="view-cliente" class="hidden">
+        <div class="card">
+          <div class="hero" style="margin-bottom:12px">
+            <div>
+              <h2>Acompanhamento da Ordem de Serviço</h2>
+              <p>Informe o número da OS para consultar seu equipamento, reparo e histórico.</p>
+            </div>
+            <button type="button" class="ghost btn-back-repairs">Voltar para Reparos</button>
+          </div>
           <div class="row">
-            <input id="osQuery" placeholder="Digite o número da OS (ex: OS-201)" />
-            <button type="button" class="active" id="btnOsQuery">Localizar equipamento</button>
+            <input id="osInput" placeholder="Ex: OS-201" />
+            <button type="button" class="primary" id="btnFindOs">Buscar OS</button>
           </div>
-          <div id="osResult" class="muted" style="margin-top:12px">Informe o número da OS para ver localização, etapas e histórico.</div>
-        </section>
-      </main>
-    </div>
+          <div id="osCard" style="margin-top:16px" class="muted">Nenhuma OS consultada ainda.</div>
+        </div>
+      </section>
 
-    <!-- 3. ÁREA NOVO CLIENTE (SERVIÇOS + ACESSÓRIOS) -->
-    <div id="newClientView" class="hidden">
-      <header>
-        <div class="brand">
-          <img src="./Octa/logo.jpg" alt="Grupo Octa" />
-          <div><strong>Grupo Octa</strong><span>Unidade Senhor Smart BH · Serviços e Acessórios</span></div>
+      <!-- 3. ÁREA DO FUNCIONÁRIO (SEPARADA POR SENHA) -->
+      <section id="view-funcionario" class="hidden">
+        <div class="card">
+          <div class="hero" style="margin-bottom:12px">
+            <div>
+              <h2 id="staffTitle">Área do Funcionário</h2>
+              <p id="staffSubtitle">Sessão autenticada por PIN</p>
+            </div>
+            <div class="row">
+              <nav class="row" id="staffNav"></nav>
+              <button type="button" class="ghost" id="btnLogout">Sair</button>
+            </div>
+          </div>
         </div>
-        <button type="button" class="btn-home">Início</button>
-      </header>
-      <main>
-        <section class="card">
-          <h2>Serviços Catalogados</h2>
-          <div class="grid">
-            <div class="card" style="margin:0"><h3>Smartphones & Tablets</h3><div class="muted">Troca de tela, baterias, conectores, câmeras e vidro traseiro a laser.</div></div>
-            <div class="card" style="margin:0"><h3>Microsolda & Placas</h3><div class="muted">Diagnóstico avançado, reparo de curto, FaceID e recuperação de dados.</div></div>
-            <div class="card" style="margin:0"><h3>Notebooks & Consoles</h3><div class="muted">Limpeza, pasta térmica, reparo de carcaça, HDMI, coolers e sistema.</div></div>
-            <div class="card" style="margin:0"><h3>Condições da Unidade</h3><div class="muted">Garantia de 2 anos, até 12x sem juros e coleta/entrega com motoboy em BH.</div></div>
-          </div>
-        </section>
-        <section class="card">
-          <h2>Acessórios Disponíveis</h2>
-          <div class="grid">
-            <div class="card" style="margin:0"><h3>Proteção</h3><div class="muted">Capas anti-impacto, películas 3D/hidrogel e protetores de câmera.</div></div>
-            <div class="card" style="margin:0"><h3>Energia & Áudio</h3><div class="muted">Carregadores turbo certificados, cabos reforçados e fones.</div></div>
-            <div class="card" style="margin:0"><h3>Personalização</h3><div class="muted">Plotagens e acabamentos sob consulta na unidade.</div></div>
-          </div>
-          <div class="row" style="margin-top:14px">
-            <a href="https://wa.me/5531989048219?text=Ol%C3%A1%2C%20gostaria%20de%20um%20or%C3%A7amento%20na%20Unidade%20Senhor%20Smart%20BH." target="_blank" rel="noopener noreferrer">
-              <button type="button" class="active">Solicitar orçamento no WhatsApp</button>
-            </a>
-          </div>
-        </section>
-      </main>
-    </div>
 
-    <!-- 4. ÁREA DO FUNCIONÁRIO (SEPARADA POR PIN) -->
-    <div id="staffView" class="hidden">
-      <header>
-        <div class="brand">
-          <img src="./Octa/logo.jpg" alt="Grupo Octa" />
-          <div><strong>Grupo Octa</strong><span id="staffBadge">Unidade Senhor Smart BH</span></div>
+        <div id="pane-bancada" class="card hidden">
+          <h3>Bancada & URAs</h3>
+          <table>
+            <thead><tr><th>OS</th><th>Equipamento</th><th>Local / Resp.</th><th>Etapa</th><th>Mídia</th></tr></thead>
+            <tbody id="tblBancada"></tbody>
+          </table>
         </div>
-        <div class="row">
-          <nav id="staffTabs" class="row"></nav>
-          <button type="button" class="btn-home">Sair</button>
-        </div>
-      </header>
-      <main>
-        <section id="stab-bancada" class="card hidden">
-          <h2>Bancada & URAs</h2>
-          <table><thead><tr><th>OS</th><th>Equipamento</th><th>Local / Resp.</th><th>Etapa</th><th>Mídia</th></tr></thead><tbody id="tblBancada"></tbody></table>
-        </section>
-        <section id="stab-kanban" class="card hidden">
-          <h2>Kanban 15 Etapas + Leads do Dia (GPT)</h2>
+
+        <div id="pane-kanban" class="card hidden">
+          <h3>Kanban 15 Etapas + Leads do Dia (GPT)</h3>
           <div class="kanban" id="kanbanBox"></div>
-        </section>
-        <section id="stab-campanhas" class="card hidden">
-          <h2>Conciliação de Campanhas (GPT)</h2>
-          <table><thead><tr><th>Campanha</th><th>Gasto</th><th>Receita</th><th>ROAS</th><th>Recomendação</th></tr></thead><tbody id="tblCamp"></tbody></table>
-        </section>
-        <section id="stab-executivo" class="card hidden">
-          <h2>Executivo & Equipe</h2>
-          <div class="grid" id="execStats"></div>
-        </section>
-        <section id="stab-contabilidade" class="card hidden">
-          <h2>Contabilidade — Urgências E-mail (GPT) & Comandos Marcos</h2>
+        </div>
+
+        <div id="pane-campanhas" class="card hidden">
+          <h3>Conciliação de Campanhas (GPT)</h3>
+          <table>
+            <thead><tr><th>Campanha</th><th>Gasto</th><th>Receita</th><th>ROAS</th><th>Recomendação</th></tr></thead>
+            <tbody id="tblCamp"></tbody>
+          </table>
+        </div>
+
+        <div id="pane-executivo" class="card hidden">
+          <h3>Executivo & Nova OS</h3>
+          <div class="row" style="margin-bottom:12px">
+            <input id="newOsNum" placeholder="Nº OS (ex: OS-205)" />
+            <input id="newOsModel" placeholder="Equipamento" />
+            <input id="newOsDefect" placeholder="Defeito" />
+            <select id="newOsLocal">
+              <option>Senhor Smart BH</option><option>URA Ademar</option><option>URA Luiz</option><option>URA Igor</option><option>URA Ninja</option>
+            </select>
+            <button type="button" class="primary" id="btnCreateOs">Salvar OS</button>
+          </div>
+          <div class="grid" id="execKpis"></div>
+        </div>
+
+        <div id="pane-contabilidade" class="card hidden">
+          <h3>Contabilidade — Urgências E-mail (GPT) & Comandos Marcos</h3>
           <div class="row">
-            <input id="contabInput" placeholder="Comando GPT ou urgência de e-mail" style="flex:1" />
-            <button type="button" class="active" id="btnAddContab">Registrar</button>
+            <input id="contabInput" placeholder="Urgência de e-mail ou comando para o GPT" style="flex:1" />
+            <button type="button" class="primary" id="btnAddContab">Registrar</button>
           </div>
           <table><thead><tr><th>Registro</th><th>Status</th></tr></thead><tbody id="tblContab"></tbody></table>
-        </section>
-        <section id="stab-financeiro" class="card hidden">
-          <h2>Contas a Pagar & Receber</h2>
-          <div class="grid" id="finStats"></div>
-        </section>
-      </main>
-    </div>
+        </div>
+
+        <div id="pane-financeiro" class="card hidden">
+          <h3>Contas a Pagar & Receber</h3>
+          <div class="grid" id="finKpis"></div>
+        </div>
+      </section>
+    </main>
 
     <script>
-      const STORE = "grupo_octa_clean_v1";
+      const STORE = "grupo_octa_vitrine_v1";
       const PINS = { "1111": "tecnico", "2222": "gestor", "3333": "dono" };
-      const STAFF_TABS = {
+      const STAFF_PANES = {
         tecnico: [{ id: "bancada", label: "Bancada & URAs" }],
         gestor: [{ id: "kanban", label: "Kanban 15 Etapas" }, { id: "campanhas", label: "Campanhas GPT" }],
         dono: [
-          { id: "executivo", label: "Executivo" },
+          { id: "executivo", label: "Executivo & OS" },
           { id: "contabilidade", label: "Contabilidade" },
           { id: "financeiro", label: "Contas & Caixa" },
           { id: "kanban", label: "Kanban" },
@@ -293,22 +263,27 @@
         "Pronto para motoboy buscar","Aguardando pagamento","Aguardando retirada sem conserto",
         "Finalizadas","Sem reparo","Canceladas"
       ];
+      const CATALOG = [
+        { cat: "Notebooks", title: "Reparo de Notebooks", desc: "Limpeza, pasta térmica, reparo de carcaça, dobradiças, telas, baterias e placas." },
+        { cat: "Celulares", title: "Reparo de Celulares", desc: "Troca de tela, baterias, conectores de carga, câmeras e vidro traseiro a laser." },
+        { cat: "Apple", title: "Linha Apple Especializada", desc: "iPhone, iPad e MacBook: microsolda, diagnóstico avançado, baterias e revisões." },
+        { cat: "Acessórios", title: "Acessórios & Proteção", desc: "Capas anti-impacto, películas 3D/hidrogel, carregadores turbo, cabos e plotagens." }
+      ];
+
       const seed = {
         caixaInicial: 2500,
         osList: [
           {
-            num: "OS-201", modelo: "iPhone 15 Pro", defeito: "Tela / FaceID",
+            num: "OS-201", modelo: "iPhone 15 Pro", defeito: "Tela e FaceID",
             entrada: "2026-12-29", previsao: "2026-12-30", garantia: "2 anos",
-            diagnostico: "Troca de módulo", procedimentos: "Teste inicial concluído",
-            etapa: "Em reparo no dia", resp: "Lucca", loc: "Senhor Smart BH",
-            mediaPub: false, notaPub: "Equipamento em bancada principal",
-            historico: ["2026-12-29 09:00 — Recebido na Unidade Senhor Smart BH", "2026-12-29 10:15 — Atribuído a Lucca"]
+            etapa: "Em reparo no dia", loc: "Senhor Smart BH", resp: "Lucca",
+            mediaPub: false, notaPub: "Em bancada principal",
+            historico: ["2026-12-29 09:00 — Recebido na Unidade Senhor Smart BH", "2026-12-29 10:15 — Em análise técnica"]
           },
           {
-            num: "OS-202", modelo: "Notebook Dell", defeito: "Curto na placa",
+            num: "OS-202", modelo: "Notebook Dell", defeito: "Não liga / Curto na placa",
             entrada: "2026-12-28", previsao: "2027-01-02", garantia: "90 dias",
-            diagnostico: "Microsolda", procedimentos: "Aguardando componente",
-            etapa: "Aguardando peça", resp: "URA Igor", loc: "URA Igor",
+            etapa: "Aguardando peça", loc: "URA Igor", resp: "URA Igor",
             mediaPub: false, notaPub: "Encaminhado para especialista externo",
             historico: ["2026-12-28 15:20 — Transferido para URA Igor"]
           }
@@ -320,8 +295,9 @@
       };
 
       let db = loadDb();
+      let activeCat = "ALL";
       let staffRole = null;
-      let activeTab = null;
+      let activePane = null;
 
       function loadDb() {
         try { return { ...seed, ...JSON.parse(localStorage.getItem(STORE) || "{}") }; }
@@ -330,23 +306,34 @@
       function save() { localStorage.setItem(STORE, JSON.stringify(db)); renderStaff(); }
       function brl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
-      function showView(viewId) {
-        ["entryView", "repairView", "newClientView", "staffView"].forEach(id => {
-          document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      function showView(id) {
+        ["view-reparos", "view-cliente", "view-funcionario"].forEach(v => {
+          document.getElementById(v).classList.toggle("hidden", v !== id);
         });
+      }
+
+      function renderCatalog() {
+        const items = activeCat === "ALL" ? CATALOG : CATALOG.filter(c => c.cat === activeCat);
+        document.getElementById("catalogGrid").innerHTML = items.map(c => `
+          <div class="card" style="margin:0">
+            <span class="tag">${c.cat}</span>
+            <h3>${c.title}</h3>
+            <div class="muted">${c.desc}</div>
+          </div>
+        `).join("");
       }
 
       function renderStaff() {
         if (!staffRole) return;
-        const labels = { tecnico: "Técnico", gestor: "Gestor", dono: "Dono" };
-        document.getElementById("staffBadge").textContent = `Unidade Senhor Smart BH · ${labels[staffRole]}`;
-        const tabs = STAFF_TABS[staffRole];
-        if (!tabs.some(t => t.id === activeTab)) activeTab = tabs[0].id;
-        const nav = document.getElementById("staffTabs");
-        nav.innerHTML = tabs.map(t => `<button type="button" class="${t.id === activeTab ? "active" : ""}" data-t="${t.id}">${t.label}</button>`).join("");
-        nav.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activeTab = b.dataset.t; renderStaff(); }));
+        const names = { tecnico: "Técnico", gestor: "Gestor", dono: "Dono" };
+        document.getElementById("staffTitle").textContent = `Área do Funcionário — ${names[staffRole]}`;
+        const panes = STAFF_PANES[staffRole];
+        if (!panes.some(p => p.id === activePane)) activePane = panes[0].id;
+        const nav = document.getElementById("staffNav");
+        nav.innerHTML = panes.map(p => `<button type="button" class="${p.id===activePane?"active":"ghost"}" data-p="${p.id}">${p.label}</button>`).join("");
+        nav.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { activePane = b.dataset.p; renderStaff(); }));
         ["bancada","kanban","campanhas","executivo","contabilidade","financeiro"].forEach(id => {
-          document.getElementById("stab-" + id).classList.toggle("hidden", id !== activeTab);
+          document.getElementById("pane-" + id).classList.toggle("hidden", id !== activePane);
         });
 
         document.getElementById("tblBancada").innerHTML = db.osList.map((o, i) => `
@@ -355,26 +342,26 @@
             <td>${o.modelo}<br><span class="muted">${o.defeito}</span></td>
             <td>${o.loc} · ${o.resp}</td>
             <td><select onchange="db.osList[${i}].etapa=this.value;save()">${STAGES.map(s => `<option ${s===o.etapa?"selected":""}>${s}</option>`).join("")}</select></td>
-            <td><button type="button" onclick="db.osList[${i}].mediaPub=!db.osList[${i}].mediaPub;save()">${o.mediaPub ? "Pública" : "Interna"}</button></td>
+            <td><button type="button" class="ghost" onclick="db.osList[${i}].mediaPub=!db.osList[${i}].mediaPub;save()">${o.mediaPub ? "Pública" : "Interna"}</button></td>
           </tr>
         `).join("");
 
         const leadsCol = `<div class="col leads"><strong>Leads do dia (GPT)</strong>${db.leads.map(l => `<div class="item"><strong>${l.nome}</strong> (${l.status})<div class="muted">${l.motivo}</div></div>`).join("")}</div>`;
-        const cols = STAGES.map(st => `<div class="col"><strong>${st}</strong>${db.osList.filter(o => o.etapa === st).map(o => `<div class="item"><strong>${o.num}</strong> · ${o.modelo}</div>`).join("")}</div>`).join("");
+        const cols = STAGES.map(st => `<div class="col"><strong>${st}</strong>${db.osList.filter(o => o.etapa===st).map(o => `<div class="item"><strong>${o.num}</strong> · ${o.modelo}</div>`).join("")}</div>`).join("");
         document.getElementById("kanbanBox").innerHTML = leadsCol + cols;
 
-        document.getElementById("tblCamp").innerHTML = db.campanhas.map(c => `<tr><td>${c.nome}</td><td>${brl(c.gasto)}</td><td>${brl(c.rec)}</td><td>${c.gasto ? (c.rec/c.gasto).toFixed(2)+"x" : "—"}</td><td>${c.dica}</td></tr>`).join("");
-        document.getElementById("execStats").innerHTML = `
+        document.getElementById("tblCamp").innerHTML = db.campanhas.map(c => `<tr><td>${c.nome}</td><td>${brl(c.gasto)}</td><td>${brl(c.rec)}</td><td>${c.gasto?(c.rec/c.gasto).toFixed(2)+"x":"—"}</td><td>${c.dica}</td></tr>`).join("");
+        document.getElementById("execKpis").innerHTML = `
           <div class="card" style="margin:0"><h3>OS Ativas</h3><strong>${db.osList.length}</strong></div>
           <div class="card" style="margin:0"><h3>Leads do Dia</h3><strong>${db.leads.length}</strong></div>
           <div class="card" style="margin:0"><h3>Contabilidade Pendente</h3><strong>${db.contab.filter(c=>c.status==="Pendente").length}</strong></div>
         `;
-        document.getElementById("tblContab").innerHTML = db.contab.map((c, i) => `<tr><td>${c.txt}</td><td><button type="button" onclick="db.contab[${i}].status=db.contab[${i}].status==='Pendente'?'Resolvido':'Pendente';save()">${c.status}</button></td></tr>`).join("");
+        document.getElementById("tblContab").innerHTML = db.contab.map((c, i) => `<tr><td>${c.txt}</td><td><button type="button" class="ghost" onclick="db.contab[${i}].status=db.contab[${i}].status==='Pendente'?'Resolvido':'Pendente';save()">${c.status}</button></td></tr>`).join("");
 
-        const rec = db.fin.filter(f => f.tipo === "receber").reduce((a,b) => a + b.val, 0);
-        const pag = db.fin.filter(f => f.tipo === "pagar").reduce((a,b) => a + b.val, 0);
-        const bal = Number(db.caixaInicial || 0) + rec - pag;
-        document.getElementById("finStats").innerHTML = `
+        const rec = db.fin.filter(f => f.tipo==="receber").reduce((a,b) => a+b.val, 0);
+        const pag = db.fin.filter(f => f.tipo==="pagar").reduce((a,b) => a+b.val, 0);
+        const bal = Number(db.caixaInicial||0) + rec - pag;
+        document.getElementById("finKpis").innerHTML = `
           <div class="card" style="margin:0"><h3>Caixa Inicial</h3><strong>${brl(db.caixaInicial)}</strong></div>
           <div class="card" style="margin:0"><h3>A Receber</h3><strong class="ok">${brl(rec)}</strong></div>
           <div class="card" style="margin:0"><h3>A Pagar</h3><strong class="bad">${brl(pag)}</strong></div>
@@ -382,39 +369,71 @@
         `;
       }
 
-      document.getElementById("openStaff").addEventListener("click", () => {
+      document.getElementById("brandHome").addEventListener("click", () => showView("reparos"));
+      document.querySelectorAll(".btn-back-repairs").forEach(b => b.addEventListener("click", () => showView("reparos")));
+      document.getElementById("btnTopClient").addEventListener("click", () => showView("cliente"));
+      document.getElementById("btnTopStaff").addEventListener("click", () => {
         document.getElementById("staffPin").value = "";
         document.getElementById("staffErr").textContent = "";
         document.getElementById("staffModal").classList.remove("hidden");
       });
-      document.getElementById("btnStaffCancel").addEventListener("click", () => document.getElementById("staffModal").classList.add("hidden"));
-      document.getElementById("btnStaffEnter").addEventListener("click", () => {
+      document.getElementById("btnPinCancel").addEventListener("click", () => document.getElementById("staffModal").classList.add("hidden"));
+      document.getElementById("btnPinOk").addEventListener("click", () => {
         const role = PINS[document.getElementById("staffPin").value.trim()];
         if (!role) { document.getElementById("staffErr").textContent = "Senha inválida."; return; }
         staffRole = role;
-        activeTab = STAFF_TABS[role][0].id;
+        activePane = STAFF_PANES[role][0].id;
         document.getElementById("staffModal").classList.add("hidden");
-        showView("staffView");
+        showView("funcionario");
         renderStaff();
       });
-      document.getElementById("openRepair").addEventListener("click", () => showView("repairView"));
-      document.getElementById("openNewClient").addEventListener("click", () => showView("newClientView"));
-      document.querySelectorAll(".btn-home").forEach(b => b.addEventListener("click", () => { staffRole = null; showView("entryView"); }));
+      document.getElementById("btnLogout").addEventListener("click", () => { staffRole = null; showView("reparos"); });
 
-      document.getElementById("btnOsQuery").addEventListener("click", () => {
-        const q = document.getElementById("osQuery").value.trim().toLowerCase();
+      document.querySelectorAll("#catBar button").forEach(b => {
+        b.addEventListener("click", () => {
+          activeCat = b.dataset.cat;
+          document.querySelectorAll("#catBar button").forEach(x => x.classList.toggle("active", x === b));
+          renderCatalog();
+        });
+      });
+
+      document.getElementById("btnFindOs").addEventListener("click", () => {
+        const q = document.getElementById("osInput").value.trim().toLowerCase();
         const o = db.osList.find(x => x.num.toLowerCase() === q);
-        const box = document.getElementById("osResult");
+        const box = document.getElementById("osCard");
         if (!o) { box.innerHTML = `<div class="bad">OS não encontrada. Teste com OS-201.</div>`; return; }
         box.innerHTML = `
           <div class="card" style="margin:0">
-            <strong>${o.num}</strong> — ${o.modelo} · <span class="pill">${o.etapa}</span><br>
-            Defeito: ${o.defeito} · Entrada: ${o.entrada} · Previsão: ${o.previsao} · Garantia: ${o.garantia}<br>
-            Localização atual: <strong>${o.loc}</strong> · Diagnóstico: ${o.diagnostico} · Procedimentos: ${o.procedimentos}<br>
-            Nota pública: ${o.notaPub} · Mídia: ${o.mediaPub ? "Autorizada" : "Interna (oculta)"}<br>
-            <div class="muted" style="margin-top:8px">Histórico:<br>${o.historico.join("<br>")}</div>
+            <span class="tag">${o.etapa}</span>
+            <h3>${o.num} — ${o.modelo}</h3>
+            <div class="muted">
+              Defeito: ${o.defeito} · Entrada: ${o.entrada} · Previsão: ${o.previsao} · Garantia: ${o.garantia}<br>
+              Localização atual: <strong>${o.loc}</strong> · Observação: ${o.notaPub}<br>
+              Mídia: <strong>${o.mediaPub ? "Autorizada" : "Interna (não exibida)"}</strong>
+            </div>
+            <div class="muted" style="margin-top:10px"><strong>Histórico:</strong><br>${o.historico.join("<br>")}</div>
           </div>
         `;
+      });
+
+      document.getElementById("btnCreateOs").addEventListener("click", () => {
+        const num = document.getElementById("newOsNum").value.trim() || "OS-" + (200 + db.osList.length + 1);
+        db.osList.unshift({
+          num,
+          modelo: document.getElementById("newOsModel").value.trim() || "Equipamento",
+          defeito: document.getElementById("newOsDefect").value.trim() || "Avaliação",
+          entrada: new Date().toISOString().slice(0, 10),
+          previsao: "2027-01-05",
+          garantia: "2 anos",
+          etapa: "Cliente novo",
+          loc: document.getElementById("newOsLocal").value,
+          resp: "Lucca",
+          mediaPub: false,
+          notaPub: "Registrada na unidade",
+          historico: ["Criada no sistema"]
+        });
+        ["newOsNum","newOsModel","newOsDefect"].forEach(id => document.getElementById(id).value = "");
+        save();
       });
 
       document.getElementById("btnAddContab").addEventListener("click", () => {
@@ -424,6 +443,8 @@
         document.getElementById("contabInput").value = "";
         save();
       });
+
+      renderCatalog();
     </script>
   </body>
 </html>
