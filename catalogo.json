@@ -1,0 +1,207 @@
+{
+  "marca": "Grupo Octa",
+  "unidade": "Unidade Senhor Smart BH",
+  "whatsapp": "5531989048219",
+  "destaques": [
+    "Garantia de até 24 meses em serviços selecionados",
+    "Até 12x sem juros (conforme serviço)",
+    "Desconto no PIX",
+    "Busca e entrega com motoboy (Castelo / Manacás / BH)"
+  ],
+  "categorias": [
+    {
+      "id": "smartphones",
+      "titulo": "1. Smartphones",
+      "resumo": "Apple, Samsung, Motorola, Xiaomi, Redmi, POCO, Realme e JOVI.",
+      "itens": [
+        "Troca de display completo",
+        "Troca somente do vidro frontal",
+        "Troca de vidro traseiro",
+        "Troca de tampa traseira",
+        "Troca de bateria",
+        "Troca de carcaça completa",
+        "Troca de conector de carga",
+        "Troca de subplaca de carga",
+        "Reparo de placa",
+        "Microsoldagem",
+        "Desoxidação",
+        "Reparo de Face ID",
+        "Troca de câmera frontal",
+        "Troca de câmera traseira",
+        "Troca de lente da câmera",
+        "Troca de flex de botões",
+        "Reparo de microfone",
+        "Reparo de alto-falante",
+        "Reparo de auricular",
+        "Reparo de Wi-Fi, Bluetooth e NFC",
+        "Diagnóstico de superaquecimento",
+        "Diagnóstico de consumo anormal de bateria",
+        "Atualização de software",
+        "Restauração de sistema",
+        "Remoção de vírus",
+        "Aplicação de película de hidrogel",
+        "Aplicação de película de privacidade"
+      ]
+    },
+    {
+      "id": "tablets",
+      "titulo": "2. Tablets e iPads",
+      "resumo": "Reparos de tela, energia, placa e proteção.",
+      "itens": [
+        "Troca de display",
+        "Troca de vidro frontal",
+        "Troca de touchscreen",
+        "Troca de bateria",
+        "Troca de conector de carga",
+        "Reparo de placa",
+        "Microsoldagem",
+        "Desoxidação",
+        "Reparo de carcaça",
+        "Reparo de botões",
+        "Reparo de câmeras",
+        "Diagnóstico de falhas de inicialização",
+        "Atualização e restauração de sistema",
+        "Aplicação de películas"
+      ]
+    },
+    {
+      "id": "notebooks",
+      "titulo": "3. Notebooks",
+      "resumo": "Dell, Lenovo, Samsung, Acer, ASUS, HP, VAIO, Apple e outras marcas.",
+      "itens": [
+        "Reparo de placa-mãe",
+        "Reparo de circuito de alimentação",
+        "Reparo de carcaça",
+        "Reparo de dobradiças",
+        "Substituição de carcaça",
+        "Plotagem de carcaça",
+        "Troca de tela",
+        "Troca de cabo flat",
+        "Troca de teclado",
+        "Troca de bateria",
+        "Troca de conector de alimentação",
+        "Troca de cooler",
+        "Troca de pasta térmica",
+        "Limpeza preventiva completa",
+        "Desoxidação",
+        "Correção de superaquecimento",
+        "Upgrade de memória RAM",
+        "Upgrade de SSD",
+        "Substituição de HD",
+        "Formatação com ou sem backup",
+        "Instalação de sistema operacional",
+        "Instalação de programas",
+        "Instalação e correção de drivers",
+        "Remoção de vírus",
+        "Otimização de desempenho",
+        "Diagnóstico de falhas de hardware e software"
+      ]
+    },
+    {
+      "id": "desktops",
+      "titulo": "4. Computadores, desktops e iMac",
+      "resumo": "Hardware, armazenamento, sistema e diagnóstico.",
+      "itens": [
+        "Diagnóstico de hardware",
+        "Reparo de placa-mãe",
+        "Substituição de fonte de alimentação",
+        "Upgrade de memória RAM",
+        "Upgrade de armazenamento",
+        "Manutenção preventiva",
+        "Limpeza interna",
+        "Formatação",
+        "Backup de arquivos",
+        "Instalação de programas",
+        "Otimização de desempenho",
+        "Reparo de conectores internos",
+        "Diagnóstico de falhas de vídeo"
+      ]
+    },
+    {
+      "id": "apple",
+      "titulo": "5. Serviços especializados Apple",
+      "resumo": "iPhones, iPads, MacBooks e iMacs.",
+      "itens": [
+        "Recuperação de vidro frontal preservando o display original",
+        "Remoção de vidro traseiro com Blue Laser",
+        "Programação de EEPROM",
+        "Recuperação da função True Tone",
+        "Adaptação e programação de baterias",
+        "Reparo de Face ID",
+        "Reparo de circuitos de carga",
+        "Reparo avançado de placa lógica",
+        "Diagnóstico especializado de iPhones, iPads, MacBooks e iMacs"
+      ]
+    },
+    {
+      "id": "acessorios",
+      "titulo": "6. Venda de acessórios",
+      "resumo": "Proteção, energia, armazenamento e informática.",
+      "itens": [
+        "Proteção: Capinhas e películas",
+        "Carregamento: Carregadores, cabos e fontes",
+        "Energia: Power banks",
+        "Armazenamento: SSDs e HDs",
+        "Informática: Memórias RAM e acessórios para notebooks"
+      ]
+    },
+    {
+      "id": "combos",
+      "titulo": "7. Combos de serviços",
+      "resumo": "Pacotes com melhor custo-benefício.",
+      "itens": [
+        "Proteção: Capinha + película",
+        "Bateria: Troca de bateria + película",
+        "Carregamento: Conector de carga + carregador + cabo",
+        "Carregamento e proteção: Conector de carga + película",
+        "Recuperação: Desoxidação + película",
+        "Preventiva: Limpeza interna + manutenção térmica",
+        "Desempenho: SSD + formatação",
+        "Notebook completo: Reparo + manutenção preventiva",
+        "Software: Formatação + backup + programas"
+      ]
+    },
+    {
+      "id": "complementares",
+      "titulo": "8. Serviços complementares",
+      "resumo": "Atendimento PF, PJ e assistência autorizada JOVI.",
+      "itens": [
+        "Avaliação técnica gratuita",
+        "Emissão de laudo técnico",
+        "Busca e entrega de equipamentos",
+        "Atendimento a pessoas físicas e empresas",
+        "Crediário para empresas",
+        "Acompanhamento de reparos",
+        "Registro fotográfico e audiovisual dos equipamentos",
+        "Atendimento pós-venda",
+        "Atendimento em garantia",
+        "Assistência autorizada JOVI"
+      ]
+    },
+    {
+      "id": "diferenciais",
+      "titulo": "9. Diferenciais comerciais",
+      "resumo": "Transparência, peças selecionadas e parcelamento.",
+      "itens": [
+        "Laboratório aberto",
+        "Garantia de até 24 meses em serviços selecionados",
+        "Parcelamento em até 12 vezes, conforme o serviço",
+        "Desconto para pagamentos via PIX",
+        "Peças originais e linhas compatíveis selecionadas",
+        "Atendimento técnico especializado",
+        "Reparos realizados internamente e por parceiros especializados"
+      ]
+    }
+  ],
+  "estruturaComercial": [
+    "Smartphones",
+    "Tablets e iPads",
+    "Notebooks",
+    "Computadores e iMacs",
+    "Especializada Apple",
+    "Reparos avançados de placa",
+    "Manutenção preventiva",
+    "Software e upgrades",
+    "Acessórios e proteção"
+  ]
+}
