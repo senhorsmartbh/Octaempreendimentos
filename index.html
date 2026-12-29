@@ -3,158 +3,710 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
   <title>Grupo Octa — Unidade Senhor Smart BH</title>
   <style>
     :root {
-      --bg: #050505; --panel: #0e1014; --panel-2: #151820; --line: #232733;
-      --yellow: #ffc700; --ink: #090a0d; --text: #f5f7fa; --muted: #9aa3b2;
-      --green: #22c55e; --blue: #2563eb; --purple: #8b5cf6; --amber: #f59e0b; --red: #ef4444;
+      --bg: #050505;
+      --sidebar: #07080a;
+      --panel: #0e1015;
+      --panel-2: #151922;
+      --line: #232836;
+      --yellow: #ffc700;
+      --yellow-ink: #07080a;
+      --text: #f5f7fa;
+      --muted: #9aa3b2;
+      --green: #22c55e;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --purple: #8b5cf6;
+      --amber: #f59e0b;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
-    .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
-    aside { background: #07080a; border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; }
-    .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
-    .brand img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1.5px solid var(--yellow); background: #111; }
-    .brand b { color: var(--yellow); font-size: 1rem; display: block; }
-    .brand small { color: var(--muted); font-size: .75rem; }
-    .nav-btn { width: 100%; text-align: left; background: none; color: var(--text); border: 0; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: .86rem; }
-    .nav-btn.active { background: var(--yellow); color: var(--ink); font-weight: 700; }
-    .topbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-    .search { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 8px 14px; min-width: 260px; }
-    .pill { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: .82rem; cursor: pointer; }
-    .pill.yellow { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-weight: 700; }
-    main { padding: 16px 18px 48px; display: flex; flex-direction: column; gap: 14px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-    .kpi-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-    .kanban { display: grid; grid-template-columns: repeat(7, minmax(175px, 1fr)); gap: 10px; overflow-x: auto; }
-    .col-hdr { padding: 7px 10px; border-radius: 8px; font-weight: 700; font-size: .8rem; margin-bottom: 8px; color: #fff; }
-    .k-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 9px; margin-bottom: 8px; font-size: .8rem; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
-    .timeline { border-left: 2px solid var(--line); margin-left: 10px; padding-left: 16px; display: flex; flex-direction: column; gap: 12px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+    .shell { display: grid; grid-template-columns: 256px 1fr; min-height: 100vh; }
+    aside {
+      background: var(--sidebar);
+      border-right: 1px solid var(--line);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--yellow);
+      background: #0b0f17;
+    }
+    .brand b { color: var(--yellow); font-size: 1rem; display: block; letter-spacing: .3px; }
+    .brand small { color: var(--muted); font-size: .74rem; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .84rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn:hover { background: #141821; }
+    .nav-btn.active { background: var(--yellow); color: var(--yellow-ink); font-weight: 800; }
+    .nav-badge {
+      background: var(--red);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .aside-foot {
+      margin-top: auto;
+      padding: 10px 8px 4px;
+      border-top: 1px solid var(--line);
+      font-size: .74rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dot-ok { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 6px; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .top-title strong { font-size: 1.12rem; display: block; }
+    .top-title small { font-size: .78rem; color: var(--muted); }
+    .search {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 380px;
+      font-size: .85rem;
+    }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.yellow { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
+    .pill.danger { border-color: rgba(239,68,68,.5); color: #fca5a5; }
+
+    main { padding: 16px 18px 60px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card h3 { margin: 0 0 10px; font-size: .96rem; color: var(--text); display: flex; align-items: center; justify-content: space-between; }
+    .card h3 span { color: var(--yellow); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .kpi-card small { color: var(--muted); font-size: .76rem; display: block; }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; margin: 4px 0 2px; }
+    .up { color: var(--green); font-size: .76rem; font-weight: 700; }
+    .down { color: var(--red); font-size: .76rem; font-weight: 700; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: .85rem;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    button.btn {
+      font-family: inherit;
+      font-size: .83rem;
+      font-weight: 700;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+    }
+    button.btn.primary { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); }
+    button.btn.danger { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.5); color: #fca5a5; }
+
     table { width: 100%; border-collapse: collapse; font-size: .84rem; }
-    th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
-    .hidden { display: none; }
-    @media (max-width: 960px) { .shell { grid-template-columns: 1fr; } }
+    th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+    .table-wrap { overflow-x: auto; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+    .b-yellow { background: rgba(255,199,0,.18); color: var(--yellow); }
+    .b-green { background: rgba(34,197,94,.18); color: #86efac; }
+    .b-blue { background: rgba(37,99,235,.22); color: #93c5fd; }
+    .b-purple { background: rgba(139,92,246,.22); color: #c4b5fd; }
+    .b-red { background: rgba(239,68,68,.2); color: #fca5a5; }
+
+    /* Barras de progresso */
+    .bar-row { display: grid; grid-template-columns: 110px 1fr 48px; gap: 8px; align-items: center; margin-bottom: 8px; font-size: .82rem; }
+    .bar-track { height: 10px; background: #1d2230; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--yellow); border-radius: 999px; }
+
+    /* Kanban */
+    .kanban { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+    .k-col { min-width: 225px; max-width: 225px; flex-shrink: 0; background: #0a0c10; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+    .k-hdr { padding: 7px 10px; border-radius: 7px; font-size: .79rem; font-weight: 800; color: #fff; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .k-card { background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--yellow); border-radius: 8px; padding: 9px; margin-bottom: 8px; font-size: .79rem; cursor: grab; }
+    .k-card b { display: block; margin-bottom: 2px; }
+    .k-card small { color: var(--muted); display: block; }
+
+    /* Timeline cliente */
+    .timeline { border-left: 2px solid var(--yellow); margin: 8px 0 0 8px; padding-left: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .tl-item { font-size: .84rem; }
+    .tl-item small { color: var(--muted); display: block; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0,0,0,.82);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 390px;
+      background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--yellow);
+      border-radius: 14px; padding: 22px; text-align: center;
+    }
+    .modal input { width: 100%; text-align: center; font-size: 1.2rem; letter-spacing: .2em; margin: 12px 0 8px; }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      aside { position: relative; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { border-bottom: 0; margin-bottom: 0; padding-bottom: 6px; flex-shrink: 0; }
+      .nav-btn { width: auto; white-space: nowrap; }
+      .aside-foot { display: none; }
+    }
   </style>
 </head>
 <body>
-<div class="shell">
-  <aside>
-    <div class="brand">
-      <img src="./Octa/logo.jpg" onerror="this.style.display='none'" alt="Grupo Octa" />
-      <div><b>GRUPO OCTA</b><small>Unidade Senhor Smart BH</small></div>
+  <div class="shell">
+    <aside>
+      <div class="brand" id="brandHome" title="Voltar ao início">
+        <img class="octa-logo" src="./Octa/logo.jpg" data-candidates="./Octa/logo.jpg,./Octa/logo.jpeg,./Octa/logo.png,./logo.jpg,./logo.png" alt="Grupo Octa" />
+        <div>
+          <b>GRUPO OCTA</b>
+          <small>Unidade Senhor Smart BH</small>
+        </div>
+      </div>
+      <div id="sideMenu" style="display:flex;flex-direction:column;gap:3px"></div>
+      <div class="aside-foot">
+        <span><span class="dot-ok"></span>Sistema Online</span>
+        <span>v2.0</span>
+      </div>
+    </aside>
+
+    <div>
+      <header class="topbar">
+        <div class="top-title">
+          <strong id="viewTitle">Dashboard Executivo</strong>
+          <small id="viewSub">Visão geral da operação, desempenho e resultados • Senhor Smart BH</small>
+        </div>
+        <input class="search" id="globalSearch" placeholder="Buscar cliente, OS, equipamento, lead..." />
+        <div class="top-actions">
+          <button class="pill yellow" data-view="exec">Executivo (Marcos)</button>
+          <button class="pill" data-view="comercial">Comercial (Nicolas)</button>
+          <button class="pill" data-view="lab">Laboratório (Luca)</button>
+          <button class="pill" data-view="cliente">Portal Cliente</button>
+          <button class="pill" id="btnPinModal">PIN</button>
+          <button class="pill danger" id="btnReset" title="Restaurar dados iniciais">Reset</button>
+        </div>
+      </header>
+      <main id="appMain"></main>
     </div>
-    <div id="sideMenu"></div>
-  </aside>
-  <div>
-    <header class="topbar">
-      <div>
-        <strong id="viewTitle" style="font-size:1.1rem">Dashboard Executivo</strong>
-        <div id="viewSub" style="font-size:.78rem;color:var(--muted)">Visão geral da operação, desempenho e resultados da unidade</div>
-      </div>
-      <input class="search" id="globalSearch" placeholder="Buscar cliente, OS, equipamento, tarefa..." />
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="pill yellow" data-view="exec">Executivo (Marcos)</button>
-        <button class="pill" data-view="comercial">Comercial (Nicolas)</button>
-        <button class="pill" data-view="lab">Laboratório (Luca)</button>
-        <button class="pill" data-view="cliente">Portal Cliente</button>
-      </div>
-    </header>
-    <main id="appMain"></main>
   </div>
-</div>
+
+  <!-- MODAL DE PIN OPCIONAL -->
+  <div class="modal-bg hidden" id="pinModal">
+    <div class="modal">
+      <h3 style="margin:0;color:var(--yellow)">Acesso por Perfil</h3>
+      <div style="font-size:.82rem;color:var(--muted);margin-top:6px">
+        <strong>3333</strong> Marcos (Executivo) · <strong>2222</strong> Nicolas (Comercial) · <strong>1111</strong> Luca (Laboratório)
+      </div>
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" />
+      <div id="pinErr" style="color:var(--red);min-height:18px;font-size:.82rem"></div>
+      <div class="row" style="justify-content:center;margin-top:8px">
+        <button class="btn primary" id="btnPinOk">Entrar</button>
+        <button class="btn" id="btnPinCancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
 <script>
+const STORE = "grupo_octa_full_v2";
 const MENUS = {
-  exec: ["Painel Executivo","Kanban Operacional","Equipamentos / OS","Clientes","Laboratório","Técnicos e Equipe","Tarefas e Pendências","URAs e Parceiros","Compras e Fornecedores","Catálogo / Preços / Estoque","Logística (Coletas/Entregas)","Garantias","Comercial (Leads)","Comunicação","Financeiro","Relatórios e Indicadores","IA – Assistente Octa","Automações","Usuários e Permissões","Auditoria e Histórico","Gestão de Unidades","Configurações"],
-  comercial: ["Painel Comercial","Leads e Oportunidades","Clientes","Orçamentos","Negociações","Follow-ups","Agenda (Coletas/Entregas)","Ordens de Serviço","Atendimentos","Equipamentos","Catálogo de Serviços","Comunicação","Relatórios Comerciais","Configurações"],
-  lab: ["Painel Operacional","Kanban de Equipamentos","Minhas Tarefas","Equipamentos / OS","Diagnósticos","Checklists Técnicos","Solicitação de Peças","Testes e Controle de Qualidade","Garantias","URAs e Parceiros","Localização / Movimentação","Anexos (Fotos e Vídeos)","Procedimentos (POPs)","Relatórios Operacionais"],
-  cliente: ["Meus Equipamentos","Minhas Ordens (OS)","Minhas Garantias","Atendimento","Ajuda e Orientações"]
+  exec: [
+    "Painel Executivo","Kanban Operacional","Equipamentos / OS","Clientes",
+    "Laboratório","Técnicos e Equipe","Tarefas e Pendências","URAs e Parceiros",
+    "Compras e Fornecedores","Catálogo / Preços / Estoque","Logística (Coletas/Entregas)",
+    "Garantias","Comercial (Leads)","Comunicação","Financeiro","Relatórios e Indicadores",
+    "IA – Assistente Octa","Automações","Usuários e Permissões","Auditoria e Histórico",
+    "Gestão de Unidades","Configurações"
+  ],
+  comercial: [
+    "Painel Comercial","Leads e Oportunidades","Clientes","Orçamentos","Negociações",
+    "Follow-ups","Agenda (Coletas/Entregas)","Ordens de Serviço","Atendimentos",
+    "Equipamentos","Catálogo de Serviços","Comunicação","Relatórios Comerciais","Configurações"
+  ],
+  lab: [
+    "Painel Operacional","Kanban de Equipamentos","Minhas Tarefas","Equipamentos / OS",
+    "Diagnósticos","Checklists Técnicos","Solicitação de Peças","Testes e Controle de Qualidade",
+    "Garantias","URAs e Parceiros","Localização / Movimentação","Anexos (Fotos e Vídeos)",
+    "Procedimentos (POPs)","Relatórios Operacionais"
+  ],
+  cliente: [
+    "Meus Equipamentos","Minhas Ordens (OS)","Minhas Garantias","Atendimento","Ajuda e Orientações"
+  ]
 };
-let currentView = "exec", activeNav = MENUS.exec[0];
+
+const STAGES = [
+  { name: "Recebimento / Check-in", color: "#4b5563" },
+  { name: "Diagnóstico", color: "#2563eb" },
+  { name: "Aguardando Aprovação", color: "#ca8a04" },
+  { name: "Aguardando Peça", color: "#7c3aed" },
+  { name: "Em Reparo", color: "#1d4ed8" },
+  { name: "Em Testes / CQ", color: "#16a34a" },
+  { name: "Pronto para Entrega", color: "#15803d" }
+];
+
+const seed = {
+  orders: [
+    { num: "OS-1245", client: "Carlos Silva", model: "Galaxy S23 Ultra", type: "Smartphone", defect: "Tela trincada", stage: "Recebimento / Check-in", tech: "Luca", ura: "Interno", location: "Recepção", due: "29/12", price: 1180, publicNote: "Equipamento conferido na recepção." },
+    { num: "OS-1207", client: "Mauro da Silva", model: "Acer Aspire A515-54", type: "Notebook", defect: "Não liga / diagnóstico", stage: "Diagnóstico", tech: "Guilherme", ura: "Interno", location: "Bancada 02", due: "30/12", price: 480, publicNote: "Em análise na bancada." },
+    { num: "OS-948", client: "Cliente Z Flip", model: "Samsung Z Flip 7", type: "Smartphone", defect: "NFC intermitente", stage: "Aguardando Aprovação", tech: "Luca", ura: "URA Ademar", location: "Prateleira A1", due: "14/01", price: 950, publicNote: "Aguardando retorno de orçamento." },
+    { num: "OS-1184", client: "Alan Souza", model: "iPhone 16 Pro Max", type: "Smartphone", defect: "Circuito de carga", stage: "Aguardando Peça", tech: "Luca", ura: "Interno", location: "Prateleira A2", due: "29/12", price: 1490, publicNote: "Peça solicitada ao fornecedor." },
+    { num: "OS-040", client: "Gleison", model: "Samsung Tab S6 Lite", type: "Tablet", defect: "Troca de display", stage: "Aguardando Peça", tech: "Gabriel", ura: "Interno", location: "Prateleira B1", due: "30/12", price: 690, publicNote: "Aguardando chegada do display." },
+    { num: "OS-00033", client: "Carlos Silva", model: "iPhone 14 Pro Max", type: "Smartphone", defect: "Reconexão do flex das câmeras", stage: "Em Reparo", tech: "Luca", ura: "Interno", location: "Bancada 01", due: "29/12", price: 780, publicNote: "Estamos finalizando o serviço e faremos os testes completos." },
+    { num: "OS-497", client: "Ivana", model: "iPhone 14 Pro Max", type: "Smartphone", defect: "Testes finais", stage: "Em Testes / CQ", tech: "Marcos Araújo", ura: "Interno", location: "Bancada CQ", due: "29/12", price: 890, publicNote: "Em controle de qualidade." },
+    { num: "OS-00037", client: "Carlos Silva", model: "Dell Inspiron 15", type: "Notebook", defect: "Preventiva + SSD", stage: "Pronto para Entrega", tech: "Guilherme", ura: "Interno", location: "Retirada", due: "29/12", price: 540, publicNote: "Finalizado e pronto para retirada." }
+  ],
+  leads: [
+    { name: "Eduarda Martins", item: "iPhone 14 — troca de tela", status: "Novo", ago: "Há 18 min" },
+    { name: "Welton Soares", item: "Samsung S23 Ultra — reparo em placa", status: "Contato", ago: "Há 42 min" },
+    { name: "Karyne Oliveira", item: "Notebook Dell — preventiva + formatação", status: "Orçamento", ago: "Há 1 h" },
+    { name: "Lincoln Fonseca", item: "Doogee V Max Plus — avaliação", status: "Follow-up", ago: "Há 2 h" }
+  ],
+  tasks: [
+    { title: "Verificar pagamento — OS-00008 (Walter)", tag: "Financeiro", done: false },
+    { title: "Acompanhar peça — OS-948 (Z Flip 7)", tag: "Peça", done: false },
+    { title: "Confirmar com Guilherme — OS-00036", tag: "Técnico", done: false },
+    { title: "Atualizar cliente — OS-1184 (iPhone 16 Pro Max)", tag: "Cliente", done: false },
+    { title: "Agendar retirada — OS-497", tag: "Entrega", done: false }
+  ],
+  agenda: [
+    { hour: "09:30", type: "Coleta", title: "Mauro da Silva — Acer A515-54 (diagnóstico)" },
+    { hour: "11:30", type: "Entrega", title: "Ivana — Samsung Tab S6 Lite (tela trocada)" },
+    { hour: "14:00", type: "Coleta", title: "Carlos — Lenovo (superaquecimento)" },
+    { hour: "16:30", type: "Entrega", title: "Gleison — Moto G8 Play (finalizado)" }
+  ],
+  users: [
+    { name: "Marcos", role: "Proprietário / Administrador", access: "Todos os módulos (Executivo, Financeiro, Auditoria, Configurações)" },
+    { name: "Nicolas Araújo", role: "Comercial e Atendimento", access: "Painel Comercial, Leads, Clientes, Orçamentos, Agenda, OS" },
+    { name: "Luca", role: "Técnico / Laboratório", access: "Painel Operacional, Kanban, Diagnósticos, Checklists, Peças" },
+    { name: "Guilherme", role: "Técnico / Laboratório", access: "Kanban, OS, Diagnósticos, Checklists" },
+    { name: "Gabriel", role: "Técnico / Bancada", access: "Kanban, OS, Tarefas" },
+    { name: "Marcos Araújo", role: "Técnico / Bancada", access: "Kanban, OS, Tarefas" },
+    { name: "URA Ademar / Luiz / Igor / Ninja", role: "Parceiros Externos", access: "Somente OS encaminhadas para URA" }
+  ],
+  finance: { caixaInicial: 2500, faturamento: 78430, custos: 32115 },
+  audit: [
+    { at: "29/12 12:00", actor: "Sistema", action: "Dashboard Executivo carregado — Unidade Senhor Smart BH" },
+    { at: "29/12 11:52", actor: "Luca", action: "Atualização publicada na OS-00033 (iPhone 14 Pro Max)" }
+  ],
+  aiApprovals: [
+    { id: 1, who: "IA Octa (GPT)", action: "Enviar status WhatsApp — OS-00033", status: "Pendente" },
+    { id: 2, who: "GestFix Sync", action: "Criar tarefa de cobrança — OS-00008", status: "Pendente" }
+  ],
+  selectedClientOs: "OS-00033"
+};
+
+let db = (() => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE) || "null");
+    return raw && Array.isArray(raw.orders) ? { ...seed, ...raw } : structuredClone(seed);
+  } catch { return structuredClone(seed); }
+})();
+
+let currentView = "exec";
+let activeNav = MENUS.exec[0];
+let draggedNum = null;
+
+function save() { localStorage.setItem(STORE, JSON.stringify(db)); }
+function log(action) {
+  const now = new Date();
+  const at = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  db.audit.unshift({ at, actor: currentView === "exec" ? "Marcos" : currentView === "comercial" ? "Nicolas" : currentView === "lab" ? "Luca" : "Cliente", action });
+  save();
+}
+function brl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
 function renderSide() {
   const el = document.getElementById("sideMenu");
-  el.innerHTML = MENUS[currentView].map((m,i) => `<button class="nav-btn ${m===activeNav?'active':''}" onclick="selectNav('${m.replace(/'/g,"\\'")}')">${m}</button>`).join("");
+  el.innerHTML = MENUS[currentView].map(m => {
+    let badge = "";
+    if (m === "Tarefas e Pendências") badge = `<span class="nav-badge">${db.tasks.filter(t=>!t.done).length}</span>`;
+    if (m === "Leads e Oportunidades") badge = `<span class="nav-badge">${db.leads.length}</span>`;
+    if (m === "Minhas Tarefas") badge = `<span class="nav-badge">${db.tasks.filter(t=>!t.done).length}</span>`;
+    return `<button class="nav-btn ${m===activeNav?"active":""}" onclick="selectNav('${m.replace(/'/g,"\\'")}')"><span>${m}</span>${badge}</button>`;
+  }).join("");
 }
-function selectNav(m) { activeNav = m; renderSide(); renderMain(); }
+
+function setView(v, nav) {
+  currentView = v;
+  activeNav = nav || MENUS[v][0];
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("yellow", b.dataset.view === v));
+  renderSide();
+  renderMain();
+}
+window.selectNav = (m) => { activeNav = m; renderSide(); renderMain(); };
+
+function kanbanHtml() {
+  return `<div class="kanban">${STAGES.map(st => {
+    const items = db.orders.filter(o => o.stage === st.name);
+    return `<div class="k-col" ondragover="event.preventDefault()" ondrop="dropOs('${st.name}')">
+      <div class="k-hdr" style="background:${st.color}"><span>${st.name}</span><span>${items.length}</span></div>
+      ${items.map(o => `<div class="k-card" draggable="true" ondragstart="dragOs('${o.num}')">
+        <b>${o.num} • ${o.client}</b>
+        <small>${o.model}</small>
+        <small>${o.defect}</small>
+        <small style="margin-top:4px;color:var(--yellow)">${o.tech} · ${o.location}</small>
+      </div>`).join("")}
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function ordersTableHtml(filterQ = "") {
+  const list = db.orders.filter(o => !filterQ || (o.num+o.client+o.model+o.defect+o.stage).toLowerCase().includes(filterQ));
+  return `<div class="table-wrap"><table>
+    <thead><tr><th>OS</th><th>Cliente</th><th>Equipamento</th><th>Etapa</th><th>Técnico</th><th>Local</th><th>Previsão</th></tr></thead>
+    <tbody>${list.map((o,i) => `<tr>
+      <td><b>${o.num}</b></td><td>${o.client}</td><td>${o.model}<br><small style="color:var(--muted)">${o.defect}</small></td>
+      <td><select onchange="moveOrder('${o.num}', this.value)">${STAGES.map(s=>`<option ${s.name===o.stage?"selected":""}>${s.name}</option>`).join("")}</select></td>
+      <td>${o.tech}</td><td>${o.location}</td><td>${o.due}</td>
+    </tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderExecDashboard() {
+  const lucro = db.finance.faturamento - db.finance.custos;
+  const margem = ((lucro / db.finance.faturamento) * 100).toFixed(1);
+  return `
+    <div class="kpis">
+      <div class="kpi-card"><small>Faturamento (mês)</small><div class="kpi-val" style="color:var(--yellow)">${brl(db.finance.faturamento)}</div><span class="up">↑ +18,6%</span></div>
+      <div class="kpi-card"><small>Custos Totais</small><div class="kpi-val">${brl(db.finance.custos)}</div><span class="down">↑ +12,3%</span></div>
+      <div class="kpi-card"><small>Margem Bruta</small><div class="kpi-val">${margem}%</div><span class="up">↑ +4,8 p.p.</span></div>
+      <div class="kpi-card"><small>Equip. em Andamento</small><div class="kpi-val">${db.orders.filter(o=>o.stage!=="Pronto para Entrega").length}</div><span class="up">Ativas</span></div>
+      <div class="kpi-card"><small>Equip. Finalizados</small><div class="kpi-val">124</div><span class="up">↑ +21%</span></div>
+      <div class="kpi-card"><small>Produtividade</small><div class="kpi-val">7,8</div><span class="up">rep./técnico/dia</span></div>
+      <div class="kpi-card"><small>Pendências</small><div class="kpi-val" style="color:var(--red)">${db.tasks.filter(t=>!t.done).length}</div><span class="down">Atenção</span></div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Faturamento x Custos x Lucro <span>Sem 1–4</span></h3>
+        <svg viewBox="0 0 320 130" style="width:100%;height:auto">
+          <rect x="24" y="55" width="22" height="58" fill="#ffc700" rx="3"/><rect x="49" y="88" width="22" height="25" fill="#9ca3af" rx="3"/>
+          <rect x="94" y="42" width="22" height="71" fill="#ffc700" rx="3"/><rect x="119" y="83" width="22" height="30" fill="#9ca3af" rx="3"/>
+          <rect x="164" y="30" width="22" height="83" fill="#ffc700" rx="3"/><rect x="189" y="79" width="22" height="34" fill="#9ca3af" rx="3"/>
+          <rect x="234" y="18" width="22" height="95" fill="#ffc700" rx="3"/><rect x="259" y="75" width="22" height="38" fill="#9ca3af" rx="3"/>
+          <polyline points="47,80 117,72 187,64 257,55" fill="none" stroke="#22c55e" stroke-width="3"/>
+          <text x="30" y="126" fill="#9aa3b2" font-size="10">Sem 1</text><text x="100" y="126" fill="#9aa3b2" font-size="10">Sem 2</text>
+          <text x="170" y="126" fill="#9aa3b2" font-size="10">Sem 3</text><text x="240" y="126" fill="#9aa3b2" font-size="10">Sem 4</text>
+        </svg>
+      </div>
+      <div class="card">
+        <h3>Distribuição por Tipo <span>162 total</span></h3>
+        <div class="bar-row"><span>Smartphone</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span>62%</span></div>
+        <div class="bar-row"><span>Notebook</span><div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--purple)"></div></div><span>18%</span></div>
+        <div class="bar-row"><span>Tablet / iPad</span><div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--cyan)"></div></div><span>12%</span></div>
+        <div class="bar-row"><span>Desktop</span><div class="bar-track"><div class="bar-fill" style="width:5%;background:var(--green)"></div></div><span>5%</span></div>
+        <div class="bar-row"><span>Outros</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:#9aa3b2"></div></div><span>3%</span></div>
+      </div>
+      <div class="card">
+        <h3>Taxa de Conclusão (SLA) <span>76%</span></h3>
+        <svg viewBox="0 0 300 110" style="width:100%;height:auto">
+          <polyline points="20,85 100,66 180,48 260,30" fill="none" stroke="#ffc700" stroke-width="3.5"/>
+          <circle cx="20" cy="85" r="4" fill="#ffc700"/><circle cx="100" cy="66" r="4" fill="#ffc700"/>
+          <circle cx="180" cy="48" r="4" fill="#ffc700"/><circle cx="260" cy="30" r="4" fill="#ffc700"/>
+          <text x="18" y="104" fill="#9aa3b2" font-size="10">Sem 1</text><text x="95" y="104" fill="#9aa3b2" font-size="10">Sem 2</text>
+          <text x="175" y="104" fill="#9aa3b2" font-size="10">Sem 3</text><text x="252" y="104" fill="#9aa3b2" font-size="10">Sem 4</text>
+        </svg>
+        <div class="row" style="justify-content:space-between;margin-top:6px"><span class="up">↑ +6 p.p.</span><span class="badge b-yellow">Meta: 80%</span></div>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Desempenho da Equipe <span>Reparos</span></h3>
+        <div class="bar-row"><span>Luca</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span>42</span></div>
+        <div class="bar-row"><span>Guilherme</span><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div><span>28</span></div>
+        <div class="bar-row"><span>Gabriel</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span>21</span></div>
+        <div class="bar-row"><span>Marcos Araújo</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span>18</span></div>
+      </div>
+      <div class="card">
+        <h3>Principais Pendências <span>${db.tasks.filter(t=>!t.done).length}</span></h3>
+        ${db.tasks.map((t,i)=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:.82rem">
+          <label style="cursor:pointer"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"/> <span style="${t.done?"text-decoration:line-through;color:var(--muted)":""}">${t.title}</span></label>
+          <span class="badge b-yellow">${t.tag}</span>
+        </div>`).join("")}
+      </div>
+      <div class="card">
+        <h3>Integrações e Status</h3>
+        <table>
+          <tr><td>GestFix</td><td><span class="badge b-green">Conectado</span></td></tr>
+          <tr><td>ChatGPT / IA Octa</td><td><span class="badge b-green">Ativo</span></td></tr>
+          <tr><td>MCP (Automação)</td><td><span class="badge b-green">Ativo</span></td></tr>
+          <tr><td>Unidade</td><td><b>Senhor Smart BH</b></td></tr>
+        </table>
+      </div>
+    </div>
+  `;
+}
 
 function renderMain() {
   const main = document.getElementById("appMain");
   const title = document.getElementById("viewTitle");
   const sub = document.getElementById("viewSub");
+  const q = (document.getElementById("globalSearch").value || "").trim().toLowerCase();
 
-  if (currentView === "exec") {
-    title.textContent = "Dashboard Executivo";
-    sub.textContent = "Visão geral da operação, desempenho e resultados da unidade • Senhor Smart BH";
+  title.textContent = activeNav;
+  sub.textContent = currentView === "exec" ? "Marcos • Proprietário / Administrador • Senhor Smart BH"
+    : currentView === "comercial" ? "Nicolas Araújo • Comercial e Atendimento • Senhor Smart BH"
+    : currentView === "lab" ? "Luca • Técnico / Laboratório • Senhor Smart BH"
+    : "Carlos Silva • Portal do Cliente • Acompanhamento em tempo real";
+
+  // PORTAL DO CLIENTE
+  if (currentView === "cliente") {
+    const o = db.orders.find(x => x.num === db.selectedClientOs) || db.orders[0];
+    main.innerHTML = `
+      <div class="grid-3">
+        <div class="card">
+          <h3>Meus Equipamentos <span>2</span></h3>
+          ${db.orders.filter(x=>x.client==="Carlos Silva").slice(0,2).map(x=>`
+            <div class="k-card" style="cursor:pointer;border-color:${x.num===o.num?"var(--yellow)":"var(--line)"}" onclick="db.selectedClientOs='${x.num}';renderMain()">
+              <b>${x.model}</b><small>${x.num} • ${x.stage}</small>
+            </div>`).join("")}
+        </div>
+        <div class="card">
+          <h3>${o.model} <span>${o.num}</span></h3>
+          <small style="color:var(--muted)">Defeito: ${o.defect} • Previsão: ${o.due}</small>
+          <div class="timeline" style="margin-top:14px">
+            ${["Recebimento / Check-in","Diagnóstico","Aguardando Aprovação","Em Reparo","Em Testes / CQ","Pronto para Entrega"].map(st=>`
+              <div class="tl-item"><b style="color:${st===o.stage?"var(--yellow)":"var(--text)"}">${st}</b><small>${st===o.stage?"Etapa atual":"Registrado no histórico"}</small></div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="card">
+          <h3>Atualizações do Técnico</h3>
+          <div class="k-card" style="border-left-color:var(--green)">${o.publicNote}<small style="margin-top:6px">Técnico: ${o.tech}</small></div>
+          <h3 style="margin-top:14px">Documentos</h3>
+          <div class="k-card"><b>Laudo Técnico - ${o.num}.pdf</b><small>Disponível após conclusão</small></div>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // ROTAS POR MÓDULO (SEMPRE RENDERIZA CONTEÚDO — NUNCA FICA VAZIO)
+  if (activeNav === "Painel Executivo") {
+    main.innerHTML = renderExecDashboard();
+  } else if (activeNav === "Painel Comercial") {
     main.innerHTML = `
       <div class="kpis">
-        <div class="card"><small>Faturamento (mês)</small><div class="kpi-val" style="color:var(--yellow)">R$ 78.430,00</div><small style="color:var(--green)">↑ +18,6%</small></div>
-        <div class="card"><small>Custos Totais</small><div class="kpi-val">R$ 32.115,00</div><small style="color:var(--red)">↑ +12,3%</small></div>
-        <div class="card"><small>Margem Bruta</small><div class="kpi-val">59,1%</div><small style="color:var(--green)">↑ +4,8 p.p.</small></div>
-        <div class="card"><small>Equip. em Andamento</small><div class="kpi-val">38</div><small style="color:var(--red)">↑ +8</small></div>
-        <div class="card"><small>Equip. Finalizados</small><div class="kpi-val">124</div><small style="color:var(--green)">↑ +21%</small></div>
-        <div class="card"><small>Produtividade</small><div class="kpi-val">7,8</div><small style="color:var(--green)">↑ +10,2%</small></div>
-        <div class="card"><small>Pendências</small><div class="kpi-val" style="color:var(--red)">12</div><small style="color:var(--red)">↑ +33%</small></div>
+        <div class="kpi-card"><small>Leads Ativos</small><div class="kpi-val">${db.leads.length}</div><span class="up">↑ +12%</span></div>
+        <div class="kpi-card"><small>Clientes (base)</small><div class="kpi-val">1.846</div><span class="up">↑ +6%</span></div>
+        <div class="kpi-card"><small>Orçamentos</small><div class="kpi-val">17</div><span class="up">↑ +21%</span></div>
+        <div class="kpi-card"><small>Conversões (mês)</small><div class="kpi-val">11</div><span class="up">↑ +38%</span></div>
+        <div class="kpi-card"><small>Follow-ups Hoje</small><div class="kpi-val">6</div></div>
       </div>
       <div class="grid-3">
-        <div class="card"><b>Faturamento x Custos x Lucro</b><p style="color:var(--muted);font-size:.84rem">Sem 1 a Sem 4 • Meta SLA: 80% (Atual: 76%)</p></div>
-        <div class="card"><b>Distribuição por Tipo de Equipamento (162)</b><p style="color:var(--muted);font-size:.84rem">Smartphone 62% • Notebook 18% • Tablet/iPad 12% • Desktop 5% • Outros 3%</p></div>
-        <div class="card"><b>Integrações e Status</b><p style="font-size:.84rem">GestFix: <span style="color:var(--green)">Conectado</span> • ChatGPT / IA Octa: <span style="color:var(--green)">Ativo</span> • MCP: <span style="color:var(--green)">Ativo</span></p></div>
-      </div>
-      <div class="grid-3">
-        <div class="card"><b>Desempenho da Equipe</b><table><tr><td>Luca</td><td>42</td></tr><tr><td>Guilherme</td><td>28</td></tr><tr><td>Gabriel</td><td>21</td></tr><tr><td>Marcos Araújo</td><td>18</td></tr></table></div>
-        <div class="card"><b>Principais Pendências (12)</b><table><tr><td>OS-00008 (Walter)</td><td><span class="badge" style="background:#7f1d1d">Financeiro</span></td></tr><tr><td>OS-948 (Z Flip 7)</td><td><span class="badge" style="background:#1e3a8a">Peça</span></td></tr><tr><td>OS-1184 (iPhone 16 Pro Max)</td><td><span class="badge" style="background:#1d4ed8">Cliente</span></td></tr></table></div>
-        <div class="card"><b>Resultados por Unidade</b><table><tr><th>Unidade</th><th>Faturamento</th><th>Margem</th></tr><tr><td>Senhor Smart BH</td><td>R$ 78.430,00</td><td>59,1%</td></tr></table></div>
+        <div class="card"><h3>Leads e Oportunidades</h3>${db.leads.map(l=>`<div class="k-card"><b>${l.name}</b><small>${l.item} · ${l.ago}</small><span class="badge b-yellow" style="margin-top:4px">${l.status}</span></div>`).join("")}</div>
+        <div class="card"><h3>Agenda de Coletas e Entregas</h3>${db.agenda.map(a=>`<div class="k-card"><b>${a.hour} — ${a.type}</b><small>${a.title}</small></div>`).join("")}</div>
+        <div class="card"><h3>Funil Comercial (mês)</h3>
+          <div class="bar-row"><span>Leads</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span>28</span></div>
+          <div class="bar-row"><span>Em Contato</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span>20</span></div>
+          <div class="bar-row"><span>Orçamento</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span>17</span></div>
+          <div class="bar-row"><span>Convertidos</span><div class="bar-track"><div class="bar-fill" style="width:39%;background:var(--green)"></div></div><span>11</span></div>
+        </div>
       </div>`;
-  } else if (currentView === "comercial") {
-    title.textContent = "Comercial e Atendimento — Olá, Nicolas!";
-    sub.textContent = "Gestão de clientes, leads, orçamentos e atendimento";
+  } else if (activeNav === "Painel Operacional" || activeNav === "Kanban Operacional" || activeNav === "Kanban de Equipamentos") {
+    main.innerHTML = `<div class="card"><h3>${activeNav} <span>Arraste os cartões</span></h3>${kanbanHtml()}</div>`;
+  } else if (activeNav === "Equipamentos / OS" || activeNav === "Ordens de Serviço" || activeNav === "Equipamentos") {
     main.innerHTML = `
-      <div class="kpis">
-        <div class="card"><small>Leads Ativos</small><div class="kpi-val">28</div></div>
-        <div class="card"><small>Clientes (base)</small><div class="kpi-val">1.846</div></div>
-        <div class="card"><small>Orçamentos</small><div class="kpi-val">17</div></div>
-        <div class="card"><small>Negociações</small><div class="kpi-val">9</div></div>
-        <div class="card"><small>Conversões (mês)</small><div class="kpi-val">11</div></div>
-        <div class="card"><small>Follow-ups Hoje</small><div class="kpi-val">6</div></div>
+      <div class="card"><h3>Nova Ordem de Serviço</h3>
+        <div class="row">
+          <input id="nOs" placeholder="OS (ex: OS-1250)" style="width:130px"/>
+          <input id="nClient" placeholder="Cliente"/>
+          <input id="nModel" placeholder="Modelo"/>
+          <input id="nDef" placeholder="Defeito"/>
+          <select id="nTech"><option>Luca</option><option>Guilherme</option><option>Gabriel</option><option>Marcos Araújo</option></select>
+          <button class="btn primary" onclick="addOrder()">Criar OS</button>
+        </div>
       </div>
-      <div class="grid-3">
-        <div class="card"><b>Leads e Oportunidades</b><table><tr><td>Eduarda Martins</td><td>iPhone 14</td><td><span class="badge" style="background:var(--yellow);color:#000">Novo</span></td></tr><tr><td>Welton Soares</td><td>S23 Ultra</td><td>Contato</td></tr><tr><td>Karyne Oliveira</td><td>Dell</td><td>Orçamento</td></tr></table></div>
-        <div class="card"><b>Agenda de Coletas e Entregas</b><table><tr><td>09:30</td><td>Coleta — Mauro da Silva</td></tr><tr><td>11:30</td><td>Entrega — Ivana</td></tr><tr><td>14:00</td><td>Coleta — Carlos</td></tr></table></div>
-        <div class="card"><b>Ordens de Serviço em Acompanhamento</b><table><tr><td>OS-00039</td><td>Tab S6 Lite</td><td>Pronto p/ Retirada</td></tr><tr><td>OS-1184</td><td>iPhone 16 Pro Max</td><td>Aguardando Peça</td></tr></table></div>
-      </div>`;
-  } else if (currentView === "lab") {
-    title.textContent = "Laboratório — Painel Operacional dos Técnicos";
-    sub.textContent = "Luca • Kanban operacional, diagnóstico, checklist e anexos";
-    main.innerHTML = `
-      <div class="kanban">
-        ${[["Recebimento / check-in","#4b5563","OS-1245 Galaxy S23 Ultra"],["Diagnóstico","#2563eb","OS-1207 Acer A515-54"],["Aguardando Aprovação","#ca8a04","OS-948 Z Flip 7"],["Aguardando Peça","#7c3aed","OS-040 Tab S6 Lite"],["Em Reparo","#1d4ed8","OS-00033 iPhone 14"],["Em Testes / CQ","#16a34a","OS-497 iPhone 14 Pro Max"],["Pronto para Entrega","#15803d","OS-00005 iPhone 13"]].map(([c,bg,item])=>`
-          <div><div class="col-hdr" style="background:${bg}">${c}</div><div class="k-card"><b>${item}</b></div></div>
-        `).join("")}
-      </div>
-      <div class="card"><b>OS-1184 • Alan Souza • iPhone 16 Pro Max</b> — Status: <span class="badge" style="background:var(--purple)">Aguardando Peça</span> • Local: Prateleira A2</div>`;
+      <div class="card"><h3>Lista de Equipamentos e OS <span>${db.orders.length}</span></h3>${ordersTableHtml(q)}</div>`;
+  } else if (activeNav === "Usuários e Permissões") {
+    main.innerHTML = `<div class="card"><h3>Usuários e Permissões (RBAC) <span>Grupo Octa</span></h3>
+      <table><thead><tr><th>Nome</th><th>Função</th><th>Permissões</th></tr></thead>
+      <tbody>${db.users.map(u=>`<tr><td><b>${u.name}</b></td><td><span class="badge b-yellow">${u.role}</span></td><td>${u.access}</td></tr>`).join("")}</tbody></table></div>`;
+  } else if (activeNav === "Tarefas e Pendências" || activeNav === "Minhas Tarefas" || activeNav === "Follow-ups") {
+    main.innerHTML = `<div class="card"><h3>${activeNav}</h3>
+      <div class="row" style="margin-bottom:10px"><input id="tNew" placeholder="Nova tarefa ou pendência" style="flex:1"/><input id="tTag" placeholder="Tag (ex: Peça)" style="width:140px"/><button class="btn primary" onclick="addTask()">Adicionar</button></div>
+      ${db.tasks.map((t,i)=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)">
+        <label><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})"/> <span style="${t.done?"text-decoration:line-through;color:var(--muted)":""}">${t.title}</span></label>
+        <span class="badge b-yellow">${t.tag}</span></div>`).join("")}</div>`;
+  } else if (activeNav === "Financeiro") {
+    const lucro = db.finance.faturamento - db.finance.custos;
+    main.innerHTML = `<div class="kpis">
+      <div class="kpi-card"><small>Caixa Inicial</small><div class="kpi-val">${brl(db.finance.caixaInicial)}</div></div>
+      <div class="kpi-card"><small>Faturamento</small><div class="kpi-val" style="color:var(--green)">${brl(db.finance.faturamento)}</div></div>
+      <div class="kpi-card"><small>Custos Totais</small><div class="kpi-val" style="color:var(--red)">${brl(db.finance.custos)}</div></div>
+      <div class="kpi-card"><small>Resultado Líquido</small><div class="kpi-val" style="color:var(--yellow)">${brl(lucro)}</div></div>
+    </div>`;
+  } else if (activeNav === "IA – Assistente Octa") {
+    main.innerHTML = `<div class="card"><h3>Central de Aprovações da IA <span>Controle Humano</span></h3>
+      <table><thead><tr><th>Origem</th><th>Ação sugerida</th><th>Status</th><th>Decisão</th></tr></thead>
+      <tbody>${db.aiApprovals.map((a,i)=>`<tr><td><b>${a.who}</b></td><td>${a.action}</td><td><span class="badge b-yellow">${a.status}</span></td>
+        <td><button class="btn primary" onclick="db.aiApprovals[${i}].status='Aprovado';log('IA aprovada: ${a.action}');renderMain()">Aprovar</button>
+        <button class="btn danger" onclick="db.aiApprovals[${i}].status='Rejeitado';log('IA rejeitada: ${a.action}');renderMain()">Rejeitar</button></td></tr>`).join("")}</tbody></table></div>`;
+  } else if (activeNav === "Auditoria e Histórico") {
+    main.innerHTML = `<div class="card"><h3>Auditoria e Histórico</h3><table><thead><tr><th>Data/Hora</th><th>Usuário</th><th>Ação</th></tr></thead><tbody>${db.audit.map(a=>`<tr><td>${a.at}</td><td><b>${a.actor}</b></td><td>${a.action}</td></tr>`).join("")}</tbody></table></div>`;
+  } else if (activeNav === "Leads e Oportunidades" || activeNav === "Comercial (Leads)") {
+    main.innerHTML = `<div class="card"><h3>Leads e Oportunidades</h3>
+      <div class="row" style="margin-bottom:10px"><input id="lName" placeholder="Nome do lead"/><input id="lItem" placeholder="Equipamento / serviço" style="flex:1"/><button class="btn primary" onclick="addLead()">Registrar Lead</button></div>
+      <table><thead><tr><th>Lead</th><th>Interesse</th><th>Status</th><th>Tempo</th></tr></thead><tbody>${db.leads.map(l=>`<tr><td><b>${l.name}</b></td><td>${l.item}</td><td><span class="badge b-yellow">${l.status}</span></td><td>${l.ago}</td></tr>`).join("")}</tbody></table></div>`;
+  } else if (activeNav === "Agenda (Coletas/Entregas)" || activeNav === "Logística (Coletas/Entregas)") {
+    main.innerHTML = `<div class="card"><h3>${activeNav}</h3>${db.agenda.map(a=>`<div class="k-card"><b>${a.hour} — ${a.type}</b><small>${a.title}</small></div>`).join("")}</div>`;
   } else {
-    title.textContent = "Portal do Cliente — Olá, Carlos Silva!";
-    sub.textContent = "Acompanhe seus equipamentos e reparos em tempo real";
-    main.innerHTML = `
-      <div class="grid-3">
-        <div class="card"><b>Meus Equipamentos (2)</b><div class="k-card" style="margin-top:8px;border-color:var(--yellow)"><b>iPhone 14 Pro Max</b><br><small>OS-00033 • Em Reparo</small></div><div class="k-card"><b>Dell Inspiron 15</b><br><small>OS-00037 • Finalizado</small></div></div>
-        <div class="card"><b>Linha do Tempo do Reparo</b><div class="timeline"><div><b>Recebimento e Check-in</b><br><small>22/12 – 09:41</small></div><div><b>Diagnóstico Técnico</b><br><small>22/12 – 11:30</small></div><div style="color:var(--yellow)"><b>Em Reparo</b><br><small>29/12 – 11:52</small></div><div><b>Testes e Controle de Qualidade</b></div><div><b>Conclusão e Entrega</b></div></div></div>
-        <div class="card"><b>Atualizações do Técnico</b><p style="font-size:.86rem">Estamos finalizando o serviço. Técnico: Luca • 29/12 às 11:52.</p><b>Documentos</b><div class="k-card" style="margin-top:8px">Laudo Técnico - OS-00033.pdf</div></div>
-      </div>`;
+    main.innerHTML = `<div class="card"><h3>${activeNav} <span>Unidade Senhor Smart BH</span></h3>
+      <p style="color:var(--muted);font-size:.86rem">Módulo ativo dentro do perfil atual. Abaixo estão as Ordens de Serviço vinculadas a esta operação:</p>
+      ${ordersTableHtml(q)}</div>`;
   }
 }
 
-document.querySelectorAll("[data-view]").forEach(btn => btn.addEventListener("click", () => {
-  currentView = btn.dataset.view;
-  activeNav = MENUS[currentView][0];
-  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("yellow", b === btn));
-  renderSide(); renderMain();
-}));
-renderSide(); renderMain();
+window.dragOs = (num) => { draggedNum = num; };
+window.dropOs = (st) => {
+  if (!draggedNum) return;
+  moveOrder(draggedNum, st);
+  draggedNum = null;
+};
+window.moveOrder = (num, st) => {
+  const o = db.orders.find(x => x.num === num);
+  if (o) { o.stage = st; log(`${num} movida para ${st}`); renderSide(); renderMain(); }
+};
+window.toggleTask = (i) => { db.tasks[i].done = !db.tasks[i].done; log(`Tarefa atualizada: ${db.tasks[i].title}`); renderSide(); renderMain(); };
+window.addTask = () => {
+  const title = document.getElementById("tNew").value.trim(); if (!title) return;
+  db.tasks.unshift({ title, tag: document.getElementById("tTag").value.trim() || "Geral", done: false });
+  log(`Tarefa criada: ${title}`); renderSide(); renderMain();
+};
+window.addLead = () => {
+  const name = document.getElementById("lName").value.trim(); if (!name) return;
+  db.leads.unshift({ name, item: document.getElementById("lItem").value.trim() || "Avaliação", status: "Novo", ago: "Agora" });
+  log(`Lead criado: ${name}`); renderSide(); renderMain();
+};
+window.addOrder = () => {
+  const num = document.getElementById("nOs").value.trim() || `OS-${1250 + db.orders.length}`;
+  db.orders.unshift({
+    num, client: document.getElementById("nClient").value.trim() || "Cliente",
+    model: document.getElementById("nModel").value.trim() || "Equipamento",
+    type: "Smartphone", defect: document.getElementById("nDef").value.trim() || "Avaliação",
+    stage: "Recebimento / Check-in", tech: document.getElementById("nTech").value,
+    ura: "Interno", location: "Recepção", due: "31/12", price: 0, publicNote: "OS aberta na recepção."
+  });
+  log(`OS criada: ${num}`); renderSide(); renderMain();
+};
+
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+document.getElementById("globalSearch").addEventListener("input", () => renderMain());
+document.getElementById("brandHome").addEventListener("click", () => setView("exec"));
+document.getElementById("btnReset").addEventListener("click", () => {
+  localStorage.removeItem(STORE);
+  db = structuredClone(seed);
+  setView("exec");
+});
+document.getElementById("btnPinModal").addEventListener("click", () => {
+  document.getElementById("pinInput").value = "";
+  document.getElementById("pinErr").textContent = "";
+  document.getElementById("pinModal").classList.remove("hidden");
+});
+document.getElementById("btnPinCancel").addEventListener("click", () => document.getElementById("pinModal").classList.add("hidden"));
+document.getElementById("btnPinOk").addEventListener("click", () => {
+  const p = document.getElementById("pinInput").value.trim();
+  const map = { "3333": "exec", "2222": "comercial", "1111": "lab" };
+  if (!map[p]) { document.getElementById("pinErr").textContent = "PIN inválido (use 3333, 2222 ou 1111)."; return; }
+  document.getElementById("pinModal").classList.add("hidden");
+  setView(map[p]);
+});
+
+// Fallback da logo
+(function fixLogos() {
+  const svg = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="24" fill="#07080a"/><circle cx="60" cy="48" r="24" fill="#ffc700"/><circle cx="51" cy="46" r="4" fill="#07080a"/><circle cx="69" cy="46" r="4" fill="#07080a"/><path d="M36 72c-8 14-6 26 2 30M48 74c-4 15 0 26 8 28M60 75v29M72 74c4 15 0 26-8 28M84 72c8 14 6 26-2 30" stroke="#ffc700" stroke-width="5" stroke-linecap="round" fill="none"/></svg>');
+  document.querySelectorAll("img.octa-logo").forEach(img => {
+    const list = (img.dataset.candidates || "").split(",").map(s => s.trim()).filter(Boolean);
+    let idx = 0;
+    img.addEventListener("error", () => { idx += 1; img.src = idx < list.length ? list[idx] : svg; });
+  });
+})();
+
+setView("exec");
 </script>
 </body>
 </html>
