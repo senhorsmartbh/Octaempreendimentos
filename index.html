@@ -61,7 +61,7 @@
         display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
         margin-bottom: 16px;
       }
-      .hero h2 { margin: 0; font-size: 1.45rem; color: var(--white); }
+      .hero h2 { margin: 0; font-size: 1.5rem; color: var(--white); }
       .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; }
       .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
@@ -69,15 +69,40 @@
         background: var(--bg-1); border: 1px solid var(--border);
         border-radius: 14px; padding: 18px; margin-bottom: 14px;
       }
-      .card h3 { margin: 0 0 6px; color: var(--orange); font-size: 1.05rem; }
-      .card ul { margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
+      .card h3 { margin: 0 0 6px; color: var(--orange); font-size: 1.15rem; }
+      .sub-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .sub-card {
+        background: rgba(6, 21, 40, 0.72);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--cyan);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .sub-card strong {
+        display: block;
+        color: var(--yellow);
+        font-size: 0.96rem;
+        margin-bottom: 8px;
+      }
+      .sub-card ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.87rem;
+        line-height: 1.55;
+        color: var(--white);
+      }
       .muted { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
       .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
       .ok { color: var(--ok); }
       .bad { color: var(--bad); }
       .tag {
         display: inline-block; padding: 3px 9px; border-radius: 999px;
-        font-size: 0.76rem; font-weight: 700; margin-bottom: 10px;
+        font-size: 0.75rem; font-weight: 700; margin-bottom: 8px;
         background: rgba(24, 182, 230, 0.16); color: #bae6fd;
       }
 
@@ -139,7 +164,7 @@
     </div>
 
     <main>
-      <!-- 1. ABERTURA DIRETA: CATÁLOGO VINDO DE ./catalogo.json -->
+      <!-- 1. VITRINE DIRETA LENDO ./catalogo.json -->
       <section id="view-reparos">
         <div class="hero">
           <div>
@@ -155,7 +180,7 @@
           <input id="buscaCatalogo" placeholder="Buscar serviço, marca ou acessório (ex: Blue Laser, SSD, Face ID)..." style="flex:1;min-width:240px" />
         </div>
         <div class="cat-bar" id="catFiltroBar"></div>
-        <div class="grid" id="catalogoGrid"></div>
+        <div id="catalogoVitrine"></div>
       </section>
 
       <!-- 2. ÁREA DO CLIENTE (SOMENTE A OS DO CLIENTE) -->
@@ -243,7 +268,7 @@
     </main>
 
     <script>
-      const STORE = "grupo_octa_vitrine_v2";
+      const STORE = "grupo_octa_vitrine_v3";
       const PINS = { "1111": "tecnico", "2222": "gestor", "3333": "dono" };
       const STAFF_PANES = {
         tecnico: [{ id: "bancada", label: "Bancada & URAs" }],
@@ -328,18 +353,47 @@
 
         const lista = (catalogoData.categorias || [])
           .filter(c => filtroCat === "ALL" || c.id === filtroCat)
-          .map(c => ({
-            ...c,
-            itens: (c.itens || []).filter(i => !q || i.toLowerCase().includes(q) || c.titulo.toLowerCase().includes(q))
-          }))
-          .filter(c => c.itens.length > 0 || !q);
+          .map(c => {
+            const rawGrupos = Array.isArray(c.grupos) && c.grupos.length
+              ? c.grupos
+              : (Array.isArray(c.itens) && c.itens.length ? [{ nome: "Serviços", itens: c.itens }] : []);
 
-        document.getElementById("catalogoGrid").innerHTML = lista.map(c => `
-          <div class="card" style="margin:0">
+            const grupos = rawGrupos
+              .map(g => ({
+                nome: g.nome || "Serviços",
+                itens: (g.itens || []).filter(i =>
+                  !q ||
+                  i.toLowerCase().includes(q) ||
+                  (g.nome || "").toLowerCase().includes(q) ||
+                  (c.titulo || "").toLowerCase().includes(q)
+                )
+              }))
+              .filter(g => g.itens.length > 0);
+
+            return { ...c, grupos };
+          })
+          .filter(c => c.grupos.length > 0 || !q);
+
+        const vitrine = document.getElementById("catalogoVitrine");
+        if (!lista.length) {
+          vitrine.innerHTML = `<div class="card"><div class="muted">Nenhum serviço encontrado para "<strong>${q}</strong>".</div></div>`;
+          return;
+        }
+
+        vitrine.innerHTML = lista.map(c => `
+          <article class="card">
+            <span class="tag">${c.titulo}</span>
             <h3>${c.titulo}</h3>
             <div class="muted">${c.resumo || ""}</div>
-            <ul>${c.itens.map(i => `<li>${i}</li>`).join("")}</ul>
-          </div>
+            <div class="sub-grid">
+              ${c.grupos.map(g => `
+                <div class="sub-card">
+                  <strong>${g.nome}</strong>
+                  <ul>${g.itens.map(i => `<li>${i}</li>`).join("")}</ul>
+                </div>
+              `).join("")}
+            </div>
+          </article>
         `).join("");
       }
 
@@ -348,12 +402,12 @@
           const res = await fetch(`./catalogo.json?v=${Date.now()}`, { cache: "no-store" });
           if (!res.ok) throw new Error("HTTP " + res.status);
           catalogoData = await res.json();
-        } catch {
+        } catch (err) {
           catalogoData = {
             marca: "Grupo Octa",
             unidade: "Unidade Senhor Smart BH",
             whatsapp: "5531989048219",
-            destaques: ["Não foi possível ler ./catalogo.json — verifique o arquivo na raiz do repositório."],
+            destaques: ["Não foi possível ler ./catalogo.json — verifique se o arquivo está válido na raiz do repositório."],
             categorias: []
           };
         }
@@ -425,7 +479,6 @@
         renderStaff();
       });
       document.getElementById("btnLogout").addEventListener("click", () => { staffRole = null; showView("reparos"); });
-
       document.getElementById("buscaCatalogo").addEventListener("input", renderCatalogo);
 
       document.getElementById("btnFindOs").addEventListener("click", () => {
