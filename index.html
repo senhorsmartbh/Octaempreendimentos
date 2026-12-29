@@ -3,541 +3,824 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#06162b" />
+    <meta name="theme-color" content="#07192f" />
     <title>Grupo Octa — Unidade Senhor Smart BH</title>
     <style>
       :root {
-        --bg-0: #06162b;
-        --bg-1: #0b223f;
-        --bg-2: #113158;
+        --navy-0: #051324;
+        --navy-1: #09213d;
+        --navy-2: #0f3056;
+        --blue: #1677ff;
         --cyan: #18b6e6;
-        --yellow: #ffc700;
         --orange: #ff7a00;
+        --yellow: #ffc700;
+        --white: #f4f7fb;
+        --muted: #b8c9dd;
         --ok: #16a34a;
-        --danger: #dc2626;
-        --text: #f4f7fb;
-        --muted: #b5c6da;
-        --border: rgba(255, 255, 255, 0.14);
+        --bad: #dc2626;
+        --border: rgba(244, 247, 251, 0.14);
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
         min-height: 100vh;
         font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-        background: radial-gradient(circle at 15% 0%, #143b66 0%, var(--bg-0) 62%);
-        color: var(--text);
+        background: radial-gradient(circle at 12% 0%, #113863 0%, var(--navy-0) 65%);
+        color: var(--white);
       }
       header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 20px;
-        background: rgba(6, 22, 43, 0.94);
+        position: sticky; top: 0; z-index: 30;
+        background: rgba(5, 19, 36, 0.95);
         border-bottom: 1px solid var(--border);
         backdrop-filter: blur(8px);
+        padding: 12px 16px;
+      }
+      .top-row {
+        display: flex; flex-wrap: wrap; align-items: center;
+        justify-content: space-between; gap: 12px;
       }
       .brand { display: flex; align-items: center; gap: 12px; }
       .brand img {
-        width: 52px; height: 52px; object-fit: cover;
-        border-radius: 12px; border: 2px solid var(--yellow); background: #fff;
+        width: 54px; height: 54px; object-fit: cover;
+        border-radius: 12px; border: 2px solid var(--orange); background: #fff;
       }
-      .brand h1 { margin: 0; font-size: 1.18rem; color: var(--yellow); }
-      .brand p { margin: 2px 0 0; font-size: 0.86rem; color: var(--muted); }
-      .role-bar, .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+      .brand h1 { margin: 0; font-size: 1.25rem; color: var(--orange); letter-spacing: 0.02em; }
+      .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--white); opacity: 0.9; }
+      .roles, .tabs, .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
       button, input, select, textarea {
-        font-family: inherit;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: var(--bg-0);
-        color: var(--text);
-        padding: 9px 12px;
-        font-size: 0.9rem;
+        font-family: inherit; border-radius: 10px;
+        border: 1px solid var(--border); background: var(--navy-0);
+        color: var(--white); padding: 8px 11px; font-size: 0.88rem;
       }
       button { cursor: pointer; font-weight: 600; }
-      button.active {
-        background: var(--yellow);
-        color: var(--bg-0);
-        border-color: var(--yellow);
-      }
-      button.orange {
-        background: var(--orange);
-        color: var(--bg-0);
-        border: none;
-      }
-      button.danger {
-        background: rgba(220, 38, 38, 0.18);
-        border-color: rgba(220, 38, 38, 0.55);
-        color: #fecaca;
-      }
-      main { max-width: 1280px; margin: 20px auto 48px; padding: 0 16px; }
-      .subbar {
-        display: flex; flex-wrap: wrap; align-items: center;
-        justify-content: space-between; gap: 10px; margin-bottom: 16px;
-      }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+      button.active { background: var(--orange); color: var(--navy-0); border-color: var(--orange); }
+      button.cyan { background: var(--cyan); color: var(--navy-0); border: none; }
+      button.danger { background: rgba(220, 38, 38, 0.2); border-color: rgba(220, 38, 38, 0.6); color: #fecaca; }
+      main { max-width: 1400px; margin: 18px auto 56px; padding: 0 14px; }
+      .tabs { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
       .card {
-        background: var(--bg-1);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 16px;
+        background: var(--navy-1); border: 1px solid var(--border);
+        border-radius: 14px; padding: 15px; margin-bottom: 14px;
       }
-      .card h2, .card h3 { margin: 0 0 10px; font-size: 1rem; color: var(--yellow); }
-      .kpi { font-size: 1.45rem; font-weight: 800; }
-      .bal-ok { color: #4ade80; }
-      .bal-bad { color: #f87171; }
-      .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-      .kanban {
-        display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px;
-      }
-      .col {
-        min-width: 235px; max-width: 235px;
-        background: var(--bg-2); border: 1px solid var(--border);
-        border-radius: 12px; padding: 10px; flex-shrink: 0;
-      }
-      .col-title {
-        display: flex; justify-content: space-between; align-items: center;
-        font-size: 0.82rem; font-weight: 700; color: var(--cyan); margin-bottom: 8px;
-      }
-      .os-item {
-        background: var(--bg-0); border: 1px solid var(--border);
-        border-radius: 10px; padding: 9px; margin-bottom: 8px; font-size: 0.84rem;
-      }
-      .badge {
-        display: inline-block; padding: 2px 7px; border-radius: 999px;
+      .card h2, .card h3 { margin: 0 0 10px; color: var(--orange); font-size: 1rem; }
+      .kpi { font-size: 1.35rem; font-weight: 800; }
+      .ok { color: #4ade80; }
+      .bad { color: #f87171; }
+      .pill {
+        display: inline-block; padding: 2px 8px; border-radius: 999px;
         font-size: 0.74rem; background: rgba(24, 182, 230, 0.18); color: #bae6fd;
       }
-      table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-      th, td { text-align: left; padding: 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      .pill.priv { background: rgba(255, 199, 0, 0.18); color: var(--yellow); }
+      .pill.pub { background: rgba(22, 163, 74, 0.22); color: #86efac; }
+      .kanban { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+      .col {
+        min-width: 235px; max-width: 235px; flex-shrink: 0;
+        background: var(--navy-2); border: 1px solid var(--border);
+        border-radius: 12px; padding: 10px;
+      }
+      .col.leads { border-color: var(--orange); background: #172e4c; }
+      .col-hd { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+      .col.leads .col-hd { color: var(--orange); }
+      .item { background: var(--navy-0); border: 1px solid var(--border); border-radius: 10px; padding: 8px; margin-bottom: 8px; font-size: 0.82rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
       .hidden { display: none; }
-      .hist { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+      .muted { color: var(--muted); font-size: 0.82rem; }
+      .modal-bg {
+        position: fixed; inset: 0; z-index: 80;
+        background: rgba(3, 10, 20, 0.84);
+        display: flex; align-items: center; justify-content: center; padding: 16px;
+      }
+      .modal-bg.hidden { display: none; }
+      .modal {
+        width: 100%; max-width: 340px; background: var(--navy-1);
+        border: 1px solid var(--border); border-radius: 16px; padding: 20px; text-align: center;
+      }
+      .dots { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+      .dot { width: 15px; height: 15px; border-radius: 999px; border: 2px solid var(--orange); }
+      .dot.on { background: var(--orange); }
+      .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .keypad button { padding: 13px 0; font-size: 1rem; }
     </style>
   </head>
   <body>
     <header>
-      <div class="brand">
-        <img src="./Octa/logo.jpg" alt="Grupo Octa — Unidade Senhor Smart BH" />
-        <div>
-          <h1>Grupo Octa</h1>
-          <p>Unidade Senhor Smart BH · Multi-unidade & GestFix</p>
+      <div class="top-row">
+        <div class="brand">
+          <img src="./Octa/logo.jpg" alt="Grupo Octa — Unidade Senhor Smart BH" />
+          <div>
+            <h1>Grupo Octa</h1>
+            <p>Unidade Senhor Smart BH</p>
+          </div>
+        </div>
+        <div class="roles" id="roleBar">
+          <select id="companySelect" title="Empresa / Unidade">
+            <option value="Grupo Octa — Unidade Senhor Smart BH">Grupo Octa · Unidade Senhor Smart BH</option>
+            <option value="Grupo Octa — Nova Unidade">Grupo Octa · Nova Unidade (Multi-empresa)</option>
+          </select>
+          <button data-role="tecnico">Técnico (1111)</button>
+          <button data-role="gestor">Gestor (2222)</button>
+          <button data-role="dono">Dono (3333)</button>
+          <button data-role="cliente">Portal Cliente</button>
+          <button id="btnLock">Bloquear</button>
         </div>
       </div>
-      <div class="role-bar" id="roleBar">
-        <button data-role="tecnico">Visão Técnico</button>
-        <button data-role="gestor">Visão Gestor</button>
-        <button data-role="dono">Visão Dono</button>
-        <button data-role="cliente">Portal Cliente</button>
-      </div>
+
+      <nav class="tabs" id="tabBar">
+        <button data-tab="bancada">Bancada & URAs</button>
+        <button data-tab="kanban">Kanban 15 Etapas</button>
+        <button data-tab="campanhas">Campanhas GPT</button>
+        <button data-tab="executivo">Executivo & Equipe</button>
+        <button data-tab="gestfix">GestFix Sync</button>
+        <button data-tab="contabilidade">Contabilidade</button>
+        <button data-tab="financeiro">Contas & Caixa</button>
+        <button data-tab="cliente">Portal Cliente</button>
+      </nav>
     </header>
 
+    <div class="modal-bg hidden" id="pinModal">
+      <div class="modal">
+        <h3 id="pinTitle" style="margin:0;color:var(--orange)">PIN de Acesso</h3>
+        <div class="muted" id="pinSub">Digite os 4 dígitos</div>
+        <div class="dots" id="pinDots">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <div id="pinErr" class="bad" style="min-height:20px;font-size:0.84rem"></div>
+        <div class="keypad" id="keypad">
+          <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+          <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+          <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+          <button data-k="clear">Limpar</button><button data-k="0">0</button><button data-k="cancel">Sair</button>
+        </div>
+      </div>
+    </div>
+
     <main>
-      <div class="subbar">
-        <div class="tab-bar" id="tabBar"></div>
-        <div class="row" style="margin:0">
-          <select id="unitFilter">
-            <option value="ALL">Todas unidades / URAs</option>
-            <option value="Senhor Smart BH">Unidade Senhor Smart BH</option>
-            <option value="URA Ademar">URA Ademar</option>
-            <option value="URA Luiz">URA Luiz</option>
-            <option value="URA Igor">URA Igor</option>
-            <option value="URA Ninja">URA Ninja</option>
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <div class="row">
+          <select id="filterLoc">
+            <option value="ALL">Todas localizações</option>
+            <option>Senhor Smart BH</option>
+            <option>URA Ademar</option><option>URA Luiz</option><option>URA Igor</option><option>URA Ninja</option>
           </select>
-          <button id="btnExport">Exportar JSON</button>
+          <select id="filterTech">
+            <option value="ALL">Todos responsáveis</option>
+            <option>Marcos</option><option>Lucca</option><option>Guilherme</option><option>Gabriel</option>
+            <option>Marcos Araújo</option><option>Nicolas</option>
+            <option>URA Ademar</option><option>URA Luiz</option><option>URA Igor</option><option>URA Ninja</option>
+          </select>
+          <input id="filterQuery" placeholder="Buscar OS, modelo ou status..." />
+        </div>
+        <div class="row">
+          <button id="btnExportJson">Exportar JSON</button>
+          <button id="btnExportCsv">Exportar CSV</button>
           <button class="danger" id="btnReset">Limpar dados</button>
         </div>
       </div>
 
-      <!-- NOVA OS RÁPIDA -->
-      <section class="card" style="margin-bottom:16px">
-        <h3>Nova Ordem de Serviço (GestFix / Bancada)</h3>
+      <!-- NOVA OS -->
+      <section class="card">
+        <h3>Nova OS / Cadastro Rápido (Sincronizável com GestFix)</h3>
         <div class="row">
-          <input id="osCodigo" placeholder="Código OS (ex: OS-104)" />
+          <input id="osNum" placeholder="Nº OS (ex: OS-205)" />
           <input id="osCliente" placeholder="Cliente" />
-          <input id="osAparelho" placeholder="Aparelho / Serviço" />
-          <select id="osResponsavel">
+          <input id="osModelo" placeholder="Modelo / Equipamento" />
+          <input id="osDefeito" placeholder="Defeito relatado" />
+          <select id="osResp">
             <option>Lucca</option><option>Guilherme</option><option>Gabriel</option>
             <option>Marcos</option><option>Marcos Araújo</option><option>Nicolas</option>
             <option>URA Ademar</option><option>URA Luiz</option><option>URA Igor</option><option>URA Ninja</option>
           </select>
-          <select id="osLocal">
-            <option>Senhor Smart BH</option><option>URA Ademar</option>
-            <option>URA Luiz</option><option>URA Igor</option><option>URA Ninja</option>
+          <select id="osLoc">
+            <option>Senhor Smart BH</option><option>URA Ademar</option><option>URA Luiz</option><option>URA Igor</option><option>URA Ninja</option>
           </select>
-          <input id="osValor" type="number" step="0.01" placeholder="Valor R$" style="width:120px" />
-          <button class="orange" id="btnCreateOs">Criar OS</button>
+          <input id="osPrazo" type="date" />
+          <input id="osOrc" type="number" step="0.01" placeholder="Orçamento R$" style="width:130px" />
+          <button class="active" id="btnAddOs">Registrar OS</button>
         </div>
       </section>
 
-      <!-- ABA: TÉCNICO -->
-      <section id="tab-tecnico" class="hidden">
-        <div class="grid">
-          <div class="card"><h2>Em Bancada</h2><div class="kpi" id="tkBancada">0</div></div>
-          <div class="card"><h2>Em URA Externa</h2><div class="kpi" id="tkUra">0</div></div>
-          <div class="card"><h2>Mídia Liberada</h2><div class="kpi" id="tkMidia">0</div></div>
-        </div>
+      <!-- 1. BANCADA & URAS -->
+      <section id="tab-bancada" class="hidden">
         <div class="card">
-          <h3>Fila Técnica, Transferências & Visibilidade de Mídia</h3>
+          <h3>Área Técnica, Localização em Tempo Real, Mídias & Transferências</h3>
           <table>
             <thead>
-              <tr><th>OS</th><th>Aparelho</th><th>Resp. / Local</th><th>Etapa</th><th>Mídia</th><th>Transferir / WhatsApp</th></tr>
+              <tr><th>OS / Cliente</th><th>Modelo & Defeito</th><th>Local / Resp. / Prazo</th><th>Etapa</th><th>Diagnóstico / Nota / Mídia</th><th>Transferir & Alertas</th></tr>
             </thead>
-            <tbody id="tblTecnico"></tbody>
+            <tbody id="tblBancada"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Alertas Operacionais & Logs de Atividade</h3>
+          <div id="alertsBox" class="muted"></div>
+        </div>
+      </section>
+
+      <!-- 2. KANBAN 15 ETAPAS + LEADS DO DIA (NICOLAS) -->
+      <section id="tab-kanban" class="hidden">
+        <div class="card">
+          <h3>Kanban 15 Etapas + Coluna Leads do Dia (ChatGPT / Nicolas)</h3>
+          <div class="row">
+            <input id="leadNome" placeholder="Lead / Origem" />
+            <select id="leadStatus">
+              <option value="Fechado">Fechado</option>
+              <option value="Não fechado">Não fechado</option>
+            </select>
+            <input id="leadMotivo" placeholder="Motivo (GPT): preço, prazo, aprovação, garantia..." style="min-width:260px" />
+            <button class="active" id="btnAddLead">Adicionar Lead</button>
+          </div>
+          <div class="muted" id="leadMetrics" style="margin-bottom:10px"></div>
+          <div class="kanban" id="kanbanCols"></div>
+        </div>
+      </section>
+
+      <!-- 3. CAMPANHAS GPT -->
+      <section id="tab-campanhas" class="hidden">
+        <div class="card">
+          <h3>Conciliação de Campanhas (GPT)</h3>
+          <div class="row">
+            <input id="campNome" placeholder="Nome da campanha" />
+            <input id="campGasto" type="number" step="0.01" placeholder="Gasto R$" style="width:120px" />
+            <input id="campReceita" type="number" step="0.01" placeholder="Receita R$" style="width:120px" />
+            <input id="campRec" placeholder="Recomendação do GPT" style="min-width:240px" />
+            <button class="active" id="btnAddCamp">Salvar campanha</button>
+          </div>
+          <table>
+            <thead><tr><th>Campanha</th><th>Gasto</th><th>Receita</th><th>ROAS</th><th>Recomendação GPT</th></tr></thead>
+            <tbody id="tblCamp"></tbody>
           </table>
         </div>
       </section>
 
-      <!-- ABA: GESTOR (15 ETAPAS + LEADS CHATGPT) -->
-      <section id="tab-gestor" class="hidden">
-        <div class="card" style="margin-bottom:16px">
-          <h3>Kanban 15 Etapas (Cliente novo → Canceladas)</h3>
-          <div class="kanban" id="kanbanBoard"></div>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <h3>Leads Diários ChatGPT (Conversão do Nicolas)</h3>
-            <div class="row">
-              <input id="leadOrigem" placeholder="Origem / Campanha" />
-              <input id="leadTotal" type="number" placeholder="Leads" style="width:95px" />
-              <input id="leadConv" type="number" placeholder="Fechados" style="width:105px" />
-              <button class="orange" id="btnAddLead">Registrar</button>
-            </div>
-            <table>
-              <thead><tr><th>Origem</th><th>Leads</th><th>Conv.</th><th>Taxa</th></tr></thead>
-              <tbody id="tblLeads"></tbody>
-            </table>
-          </div>
-          <div class="card">
-            <h3>Conciliação & Conselhos de Campanha (GPT)</h3>
-            <textarea id="gptCampanha" rows="5" style="width:100%" placeholder="Cole resumo de gastos/ROAS ou anote recomendação de campanha..."></textarea>
-            <div class="row" style="margin-top:8px">
-              <button id="btnSaveCamp">Salvar análise</button>
-              <span class="badge" id="campStatus">Salvo localmente</span>
-            </div>
+      <!-- 4. EXECUTIVO & EQUIPE -->
+      <section id="tab-executivo" class="hidden">
+        <div class="grid" id="execKpis"></div>
+        <div class="card">
+          <h3>Equipe & URAs (RBAC / Status de Usuário)</h3>
+          <table>
+            <thead><tr><th>Nome</th><th>Papel / Escopo</th><th>Status</th><th>Ação</th></tr></thead>
+            <tbody id="tblUsers"></tbody>
+          </table>
+          <div class="row" style="margin-top:10px">
+            <input id="newUserName" placeholder="Novo usuário ou URA" />
+            <input id="newUserRole" placeholder="Função / Permissão" />
+            <button class="cyan" id="btnAddUser">Adicionar usuário</button>
           </div>
         </div>
       </section>
 
-      <!-- ABA: DONO (DASHBOARD + CONTABILIDADE + FINANCEIRO) -->
-      <section id="tab-dono" class="hidden">
-        <div class="grid">
-          <div class="card"><h2>Caixa Inicial</h2><div class="kpi" id="dnInicial">R$ 0,00</div></div>
-          <div class="card"><h2>A Receber</h2><div class="kpi bal-ok" id="dnReceber">R$ 0,00</div></div>
-          <div class="card"><h2>A Pagar</h2><div class="kpi bal-bad" id="dnPagar">R$ 0,00</div></div>
-          <div class="card"><h2>Saldo Projetado</h2><div class="kpi" id="dnSaldo">R$ 0,00</div></div>
-        </div>
-
-        <div class="grid">
-          <div class="card">
-            <h3>Contas a Pagar / Receber & Caixa Inicial</h3>
-            <div class="row">
-              <input id="caixaInicialInput" type="number" step="0.01" placeholder="Caixa inicial R$" style="width:150px" />
-              <button id="btnSetCaixa">Definir inicial</button>
-            </div>
-            <div class="row">
-              <select id="finTipo"><option value="receber">A Receber (+)</option><option value="pagar">A Pagar (-)</option></select>
-              <input id="finDesc" placeholder="Descrição" />
-              <input id="finValor" type="number" step="0.01" placeholder="Valor R$" style="width:120px" />
-              <button class="orange" id="btnAddFin">Lançar</button>
-            </div>
-            <table>
-              <thead><tr><th>Tipo</th><th>Descrição</th><th>Valor</th></tr></thead>
-              <tbody id="tblFin"></tbody>
-            </table>
+      <!-- 5. GESTFIX SYNC -->
+      <section id="tab-gestfix" class="hidden">
+        <div class="card">
+          <h3>Integração GestFix (Detecção, Deduplicação & Histórico)</h3>
+          <div class="row">
+            <input id="gfNum" placeholder="Nº OS GestFix" />
+            <input id="gfCliente" placeholder="Proprietário" />
+            <input id="gfModelo" placeholder="Equipamento" />
+            <button class="active" id="btnSyncOs">Sincronizar OS</button>
+            <button id="btnSimFail">Registrar falha teste</button>
           </div>
+          <table>
+            <thead><tr><th>Data/Hora</th><th>OS</th><th>Resultado</th><th>Detalhe</th></tr></thead>
+            <tbody id="tblGestfix"></tbody>
+          </table>
+        </div>
+      </section>
 
+      <!-- 6. CONTABILIDADE -->
+      <section id="tab-contabilidade" class="hidden">
+        <div class="card">
+          <h3>Contabilidade — Urgências de E-mail (GPT) & Comandos Diretos do Marcos</h3>
+          <div class="row">
+            <select id="contabTipo">
+              <option value="E-mail urgente (GPT)">E-mail urgente (GPT)</option>
+              <option value="Comando do Marcos">Comando do Marcos</option>
+            </select>
+            <input id="contabTexto" placeholder="Ex: Priorizar guia/NF vencendo hoje ou instrução para o GPT..." style="flex:1" />
+            <button class="active" id="btnAddContab">Enviar</button>
+          </div>
+          <table>
+            <thead><tr><th>Tipo</th><th>Descrição / Comando GPT</th><th>Status</th></tr></thead>
+            <tbody id="tblContab"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. CONTAS & CAIXA -->
+      <section id="tab-financeiro" class="hidden">
+        <div class="grid">
+          <div class="card"><h2>Caixa Inicial</h2><div class="kpi" id="finInicial">R$ 0,00</div></div>
+          <div class="card"><h2>A Receber</h2><div class="kpi ok" id="finReceber">R$ 0,00</div></div>
+          <div class="card"><h2>A Pagar</h2><div class="kpi bad" id="finPagar">R$ 0,00</div></div>
+          <div class="card"><h2>Balanço Final</h2><div class="kpi" id="finBalanco">R$ 0,00</div></div>
+        </div>
+        <div class="card">
+          <h3>Caixa Inicial & Conciliação</h3>
+          <div class="row">
+            <input id="inpCaixaInicial" type="number" step="0.01" placeholder="Caixa inicial R$" style="width:170px" />
+            <button id="btnSaveCaixa">Salvar caixa inicial</button>
+          </div>
+        </div>
+        <div class="grid">
           <div class="card">
-            <h3>Contabilidade (Urgências E-mail GPT & Comandos Marcos)</h3>
+            <h3>Contas a Receber</h3>
             <div class="row">
-              <input id="contabCmd" placeholder="Comando GPT / Urgência de e-mail" style="flex:1" />
-              <button class="orange" id="btnAddContab">Adicionar</button>
+              <input id="recValor" type="number" step="0.01" placeholder="Valor R$" style="width:110px" />
+              <input id="recForma" placeholder="Forma (PIX/Cartão)" style="width:120px" />
+              <input id="recOs" placeholder="OS" style="width:90px" />
+              <input id="recLocal" placeholder="Local" style="width:120px" />
+              <input id="recData" type="date" />
+              <button class="active" id="btnAddRec">+ Receber</button>
             </div>
-            <table>
-              <thead><tr><th>Registro</th><th>Status</th></tr></thead>
-              <tbody id="tblContab"></tbody>
-            </table>
+            <table><thead><tr><th>Data</th><th>OS/Local</th><th>Forma</th><th>Valor</th></tr></thead><tbody id="tblRec"></tbody></table>
+          </div>
+          <div class="card">
+            <h3>Contas a Pagar</h3>
+            <div class="row">
+              <input id="pagDesc" placeholder="Descrição / Fornecedor" />
+              <input id="pagValor" type="number" step="0.01" placeholder="Valor R$" style="width:110px" />
+              <input id="pagData" type="date" />
+              <button class="danger" id="btnAddPag">- Pagar</button>
+            </div>
+            <table><thead><tr><th>Data</th><th>Descrição</th><th>Valor</th></tr></thead><tbody id="tblPag"></tbody></table>
           </div>
         </div>
       </section>
 
-      <!-- ABA: PORTAL CLIENTE -->
+      <!-- 8. PORTAL CLIENTE -->
       <section id="tab-cliente" class="hidden">
         <div class="card">
-          <h3>Portal do Cliente — Acompanhar OS</h3>
+          <h3>Portal do Cliente (Apenas Dados Públicos & Mídias Autorizadas)</h3>
           <div class="row">
-            <input id="buscaOs" placeholder="Digite o código da OS (ex: OS-101)" />
-            <button class="orange" id="btnBuscarOs">Consultar</button>
+            <input id="cliOsInput" placeholder="Número da OS (ex: OS-201)" />
+            <button class="active" id="btnCliSearch">Consultar</button>
           </div>
-          <div id="clienteResultado"></div>
+          <div id="cliResult" class="muted">Custos internos, margens, fornecedores e notas privadas ficam ocultos.</div>
         </div>
       </section>
     </main>
 
     <script>
-      const STORAGE_KEY = "grupo_octa_bh_v2";
+      const STORE_KEY = "grupo_octa_master_v1";
+      const SESSION_KEY = "grupo_octa_session_v1";
+      const PINS = { tecnico: "1111", gestor: "2222", dono: "3333" };
+      const RANK = { cliente: 0, tecnico: 1, gestor: 2, dono: 3 };
+      const TAB_ROLE = {
+        cliente: "cliente",
+        bancada: "tecnico",
+        kanban: "gestor",
+        campanhas: "gestor",
+        gestfix: "gestor",
+        executivo: "dono",
+        contabilidade: "dono",
+        financeiro: "dono"
+      };
       const STAGES = [
-        "Cliente novo", "Contato inicial", "Diagnóstico", "Orçamento enviado",
-        "Aguardando aprovação", "Aprovado", "Peça/URA solicitada", "Em trânsito",
-        "Em bancada", "Teste de qualidade", "Pronto p/ retirada", "Aguardando pagamento",
-        "Entregue", "Pós-venda", "Canceladas"
+        "Cliente novo", "Fechamentos", "Buscando peça", "Comprar peça", "Aguardando peça",
+        "Reparo em fila", "Em reparo no dia", "Imprevistos", "Aguardando cliente retirar",
+        "Pronto para motoboy buscar", "Aguardando pagamento", "Aguardando retirada sem conserto",
+        "Finalizadas", "Sem reparo", "Canceladas"
       ];
 
-      const ROLE_TABS = {
-        tecnico: [{ id: "tecnico", label: "Bancada & URAs" }, { id: "cliente", label: "Prévia Cliente" }],
-        gestor: [{ id: "gestor", label: "Kanban 15 Etapas & GPT" }, { id: "tecnico", label: "Transferências" }],
-        dono: [{ id: "dono", label: "Executivo, Contábil & Caixa" }, { id: "gestor", label: "Auditoria Kanban" }, { id: "tecnico", label: "Equipe & URAs" }],
-        cliente: [{ id: "cliente", label: "Consultar OS" }]
-      };
-
-      const defaultState = {
-        role: "dono",
-        tab: "dono",
-        caixaInicial: 1500,
-        campanhaNota: "Revisar criativos #FFC700 + microsolda/Blue Laser e acompanhar conversão diária.",
+      const seed = {
+        company: "Grupo Octa — Unidade Senhor Smart BH",
+        tab: "cliente",
+        caixaInicial: 2500,
         osList: [
           {
-            codigo: "OS-101", cliente: "Cliente Teste", aparelho: "iPhone 14 — Tela + Bateria",
-            responsavel: "Lucca", local: "Senhor Smart BH", etapa: "Em bancada", valor: 680,
-            midiaLiberada: true,
-            historico: ["Entrada na Unidade Senhor Smart BH", "Designado para Lucca"]
+            num: "OS-201", cliente: "Cliente Exemplo", modelo: "iPhone 15 Pro", defeito: "Tela / FaceID",
+            data: "2026-12-29", etapa: "Em reparo no dia", resp: "Lucca", loc: "Senhor Smart BH",
+            prazo: "2026-12-30", orc: 980, garantia: "2 anos", diag: "Troca de módulo",
+            proc: "Teste inicial OK", notaPub: "Em bancada principal", notaPriv: "Fornecedor X — margem interna",
+            mediaPub: false, mediaAutor: "Lucca", mediaData: "2026-12-29 10:15",
+            hist: [{ de: "Recepção", para: "Senhor Smart BH", resp: "Lucca", em: "2026-12-29 09:00" }]
           },
           {
-            codigo: "OS-102", cliente: "Loja Parceira", aparelho: "MacBook — Placa (Diagnóstico)",
-            responsavel: "URA Igor", local: "URA Igor", etapa: "Em trânsito", valor: 1250,
-            midiaLiberada: false,
-            historico: ["Transferido para URA Igor"]
+            num: "OS-202", cliente: "Parceiro BH", modelo: "Notebook Dell", defeito: "Curto na placa",
+            data: "2026-12-28", etapa: "Aguardando peça", resp: "URA Igor", loc: "URA Igor",
+            prazo: "2027-01-02", orc: 620, garantia: "90 dias", diag: "Microsolda",
+            proc: "Aguardando componente", notaPub: "Encaminhado para especialista externo", notaPriv: "Retorno interno",
+            mediaPub: false, mediaAutor: "Igor", mediaData: "2026-12-28 16:40",
+            hist: [{ de: "Senhor Smart BH", para: "URA Igor", resp: "Lucca", em: "2026-12-28 15:20" }]
           }
         ],
-        leads: [{ origem: "ChatGPT Ads BH", total: 24, conv: 7 }],
-        fin: [
-          { tipo: "receber", desc: "OS-101 Saldo", valor: 680 },
-          { tipo: "pagar", desc: "Fornecedor Peças", valor: 420 }
+        leadsDia: [
+          { nome: "Lead #1", status: "Fechado", motivo: "Parcelamento 12x sem juros + garantia 2 anos" },
+          { nome: "Lead #2", status: "Não fechado", motivo: "Aguardando orçamento de terceiros" }
+        ],
+        campanhas: [
+          { nome: "Google Ads — Reparo Telas BH", gasto: 600, receita: 2450, rec: "Escalar orçamento nas horas de pico" }
+        ],
+        users: [
+          { nome: "Marcos", role: "Administrador Geral (Acesso total)", active: true },
+          { nome: "Lucca", role: "Gerente do Laboratório", active: true },
+          { nome: "Guilherme", role: "Operação Técnica Avançada", active: true },
+          { nome: "Gabriel", role: "Técnico", active: true },
+          { nome: "Marcos Araújo", role: "Gestão / Suporte", active: true },
+          { nome: "Nicolas", role: "Atendimento & Gestão Comercial", active: true },
+          { nome: "URA Ademar", role: "Prestador Externo (Apenas OS atribuídas)", active: true },
+          { nome: "URA Luiz", role: "Prestador Externo (Apenas OS atribuídas)", active: true },
+          { nome: "URA Igor", role: "Prestador Externo (Apenas OS atribuídas)", active: true },
+          { nome: "URA Ninja", role: "Prestador Externo (Apenas OS atribuídas)", active: true }
+        ],
+        gestfixLogs: [
+          { em: "2026-12-29 10:00", os: "OS-201", status: "OK", detalhe: "Importada sem duplicidade" }
         ],
         contab: [
-          { texto: "E-mail urgente: guia/nota fiscal competência — revisar com Marcos (GPT)", status: "Pendente" }
-        ]
+          { tipo: "E-mail urgente (GPT)", texto: "Verificar guia de apuração e NF pendente no caixa.", status: "Pendente" }
+        ],
+        receber: [
+          { data: "2026-12-30", os: "OS-201", local: "Senhor Smart BH", forma: "PIX", valor: 980 }
+        ],
+        pagar: [
+          { data: "2026-12-31", desc: "Peças / Insumos", valor: 1100 }
+        ],
+        alerts: ["OS-201 em reparo no dia", "OS-202 aguardando peça na URA Igor"]
       };
 
-      let state = loadState();
-      function loadState() {
-        try {
-          return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
-        } catch { return structuredClone(defaultState); }
+      let db = loadDb();
+      let unlocked = loadSession();
+      let pendingTab = null;
+      let pinBuffer = "";
+
+      function loadDb() {
+        try { return { ...seed, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; }
+        catch { return structuredClone(seed); }
+      }
+      function loadSession() {
+        try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "{}"); }
+        catch { return {}; }
       }
       function save() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORE_KEY, JSON.stringify(db));
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(unlocked));
         render();
       }
       function brl(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+      function nowStr() { return new Date().toISOString().replace("T", " ").slice(0, 16); }
+
+      function topRole() {
+        if (unlocked.dono) return "dono";
+        if (unlocked.gestor) return "gestor";
+        if (unlocked.tecnico) return "tecnico";
+        return "cliente";
+      }
+      function canAccess(req) { return RANK[topRole()] >= RANK[req]; }
+
+      function openPin(tab) {
+        pendingTab = tab;
+        pinBuffer = "";
+        document.getElementById("pinTitle").textContent = "Acesso: " + (TAB_ROLE[tab] || "restrito").toUpperCase();
+        document.getElementById("pinErr").textContent = "";
+        updateDots();
+        document.getElementById("pinModal").classList.remove("hidden");
+      }
+      function closePin() { pendingTab = null; pinBuffer = ""; document.getElementById("pinModal").classList.add("hidden"); }
+      function updateDots() {
+        document.querySelectorAll("#pinDots .dot").forEach((d, i) => d.classList.toggle("on", i < pinBuffer.length));
+      }
+      function handleKey(k) {
+        if (k === "cancel") return closePin();
+        if (k === "clear") { pinBuffer = ""; document.getElementById("pinErr").textContent = ""; return updateDots(); }
+        if (pinBuffer.length >= 4) return;
+        pinBuffer += k;
+        updateDots();
+        if (pinBuffer.length === 4) {
+          const hit = Object.entries(PINS).find(([, p]) => p === pinBuffer);
+          const req = TAB_ROLE[pendingTab] || "tecnico";
+          if (hit && RANK[hit[0]] >= RANK[req]) {
+            unlocked[hit[0]] = true;
+            db.tab = pendingTab;
+            closePin();
+            save();
+          } else {
+            document.getElementById("pinErr").textContent = "PIN inválido para este nível";
+            pinBuffer = "";
+            setTimeout(updateDots, 150);
+          }
+        }
+      }
 
       function filteredOs() {
-        const f = document.getElementById("unitFilter").value;
-        return f === "ALL" ? state.osList : state.osList.filter(o => o.local === f);
+        const loc = document.getElementById("filterLoc").value;
+        const tech = document.getElementById("filterTech").value;
+        const q = document.getElementById("filterQuery").value.trim().toLowerCase();
+        return db.osList.filter(o =>
+          (loc === "ALL" || o.loc === loc) &&
+          (tech === "ALL" || o.resp === tech) &&
+          (!q || `${o.num} ${o.cliente} ${o.modelo} ${o.etapa}`.toLowerCase().includes(q))
+        );
       }
 
-      function setRole(role) {
-        state.role = role;
-        state.tab = ROLE_TABS[role][0].id;
-        save();
+      function renderNav() {
+        const cur = topRole();
+        document.querySelectorAll("#roleBar button[data-role]").forEach(b => b.classList.toggle("active", b.dataset.role === cur));
+        if (!canAccess(TAB_ROLE[db.tab])) db.tab = "cliente";
+        document.querySelectorAll("#tabBar button[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === db.tab));
+        Object.keys(TAB_ROLE).forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", db.tab !== t));
+        document.getElementById("companySelect").value = db.company;
       }
 
-      function renderChrome() {
-        document.querySelectorAll("#roleBar button").forEach(b => b.classList.toggle("active", b.dataset.role === state.role));
-        const tabBar = document.getElementById("tabBar");
-        const tabs = ROLE_TABS[state.role];
-        if (!tabs.some(t => t.id === state.tab)) state.tab = tabs[0].id;
-        tabBar.innerHTML = tabs.map(t => `<button data-tab="${t.id}" class="${t.id === state.tab ? "active" : ""}">${t.label}</button>`).join("");
-        tabBar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; save(); }));
-        ["tecnico", "gestor", "dono", "cliente"].forEach(id => {
-          document.getElementById("tab-" + id).classList.toggle("hidden", state.tab !== id);
-        });
-      }
-
-      function renderTecnico() {
+      function renderBancada() {
         const list = filteredOs();
-        document.getElementById("tkBancada").textContent = list.filter(o => o.local === "Senhor Smart BH").length;
-        document.getElementById("tkUra").textContent = list.filter(o => o.local.startsWith("URA")).length;
-        document.getElementById("tkMidia").textContent = list.filter(o => o.midiaLiberada).length;
+        document.getElementById("tblBancada").innerHTML = list.map((o, i) => {
+          const h = o.hist.map(x => `${x.em}: ${x.de} → ${x.para} (${x.resp})`).join("<br>");
+          return `
+            <tr>
+              <td><strong>${o.num}</strong><br>${o.cliente}<br><span class="muted">${o.data}</span></td>
+              <td><strong>${o.modelo}</strong><br><span class="muted">${o.defeito}</span></td>
+              <td><strong>${o.loc}</strong> · ${o.resp}<br><span class="muted">Prazo: ${o.prazo}</span><br><div class="muted">${h}</div></td>
+              <td>
+                <select onchange="setStage(${i},this.value)">
+                  ${STAGES.map(s => `<option ${s === o.etapa ? "selected" : ""}>${s}</option>`).join("")}
+                </select>
+              </td>
+              <td>
+                <input value="${o.diag}" onchange="db.osList[${i}].diag=this.value;save()" placeholder="Diagnóstico" style="margin-bottom:4px;width:100%" />
+                <input value="${o.notaPub}" onchange="db.osList[${i}].notaPub=this.value;save()" placeholder="Nota pública" style="margin-bottom:4px;width:100%" />
+                <button onclick="toggleMedia(${i})">
+                  <span class="pill ${o.mediaPub ? "pub" : "priv"}">${o.mediaPub ? "Mídia Pública" : "Mídia Interna/Privada"}</span>
+                </button>
+              </td>
+              <td>
+                <select onchange="transferOs(${i},this.value)">
+                  ${["Senhor Smart BH","URA Ademar","URA Luiz","URA Igor","URA Ninja"].map(l => `<option ${l===o.loc?"selected":""}>${l}</option>`).join("")}
+                </select>
+                <button class="cyan" style="margin-top:4px" onclick="sendWa(${i})">WhatsApp</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+        document.getElementById("alertsBox").innerHTML = db.alerts.slice(-8).map(a => `<div>• ${a}</div>`).join("");
+      }
 
-        document.getElementById("tblTecnico").innerHTML = list.map((o, i) => `
+      function renderKanban() {
+        const list = filteredOs();
+        const fech = db.leadsDia.filter(l => l.status === "Fechado").length;
+        const taxa = db.leadsDia.length ? ((fech / db.leadsDia.length) * 100).toFixed(1) : "0.0";
+        document.getElementById("leadMetrics").textContent = `Leads do dia: ${db.leadsDia.length} · Fechados: ${fech} · Conversão: ${taxa}%`;
+
+        const leadsCol = `
+          <div class="col leads">
+            <div class="col-hd"><span>Leads do dia (GPT)</span><span>${db.leadsDia.length}</span></div>
+            ${db.leadsDia.map(l => `<div class="item"><strong>${l.nome}</strong> · <span class="pill">${l.status}</span><div class="muted">${l.motivo}</div></div>`).join("")}
+          </div>
+        `;
+        const cols = STAGES.map(st => {
+          const cards = list.filter(o => o.etapa === st);
+          return `
+            <div class="col">
+              <div class="col-hd"><span>${st}</span><span>${cards.length}</span></div>
+              ${cards.map(o => `<div class="item"><strong>${o.num}</strong> — ${o.modelo}<div class="muted">${o.resp} · ${o.loc}</div></div>`).join("")}
+            </div>
+          `;
+        }).join("");
+        document.getElementById("kanbanCols").innerHTML = leadsCol + cols;
+      }
+
+      function renderCampanhas() {
+        document.getElementById("tblCamp").innerHTML = db.campanhas.map(c => {
+          const roas = c.gasto ? (c.receita / c.gasto).toFixed(2) + "x" : "—";
+          return `<tr><td>${c.nome}</td><td>${brl(c.gasto)}</td><td>${brl(c.receita)}</td><td>${roas}</td><td>${c.rec}</td></tr>`;
+        }).join("");
+      }
+
+      function renderExecutivo() {
+        const uraCount = db.osList.filter(o => o.loc.startsWith("URA")).length;
+        const finCount = db.osList.filter(o => o.etapa === "Finalizadas").length;
+        const payCount = db.osList.filter(o => o.etapa === "Aguardando pagamento").length;
+        const retCount = db.osList.filter(o => o.etapa === "Aguardando cliente retirar" || o.etapa === "Pronto para motoboy buscar").length;
+        const cards = [
+          ["OS Ativas", db.osList.length - finCount],
+          ["Em URAs", uraCount],
+          ["Prontas p/ Retirada", retCount],
+          ["Aguard. Pagamento", payCount],
+          ["Finalizadas", finCount],
+          ["Tempo Médio", "2.4 dias"]
+        ];
+        document.getElementById("execKpis").innerHTML = cards.map(([k, v]) => `<div class="card"><h2>${k}</h2><div class="kpi">${v}</div></div>`).join("");
+        document.getElementById("tblUsers").innerHTML = db.users.map((u, i) => `
           <tr>
-            <td><strong>${o.codigo}</strong><br><span class="badge">${o.cliente}</span></td>
-            <td>${o.aparelho}<div class="hist">${o.historico.slice(-2).join(" · ")}</div></td>
-            <td>${o.responsavel} · <strong>${o.local}</strong></td>
-            <td>
-              <select onchange="changeStage(${i}, this.value)">
-                ${STAGES.map(s => `<option ${s === o.etapa ? "selected" : ""}>${s}</option>`).join("")}
-              </select>
-            </td>
-            <td><button onclick="toggleMidia(${i})">${o.midiaLiberada ? "Visível p/ cliente" : "Oculta"}</button></td>
-            <td>
-              <select onchange="transferOs(${i}, this.value)">
-                ${["Senhor Smart BH","URA Ademar","URA Luiz","URA Igor","URA Ninja"].map(l => `<option ${l===o.local?"selected":""}>${l}</option>`).join("")}
-              </select>
-              <button class="orange" onclick="waAlert(${i})" style="margin-top:4px">WhatsApp</button>
-            </td>
+            <td>${u.nome}</td><td>${u.role}</td>
+            <td><span class="pill ${u.active ? "pub" : "priv"}">${u.active ? "Ativo" : "Inativo"}</span></td>
+            <td><button onclick="db.users[${i}].active=!db.users[${i}].active;save()">Alternar</button></td>
           </tr>
         `).join("");
       }
 
-      function renderGestor() {
-        const list = filteredOs();
-        document.getElementById("kanbanBoard").innerHTML = STAGES.map(stage => {
-          const items = list.filter(o => o.etapa === stage);
-          return `
-            <div class="col">
-              <div class="col-title"><span>${stage}</span><span>${items.length}</span></div>
-              ${items.map(o => `
-                <div class="os-item">
-                  <strong>${o.codigo}</strong> — ${o.aparelho}<br>
-                  <span class="badge">${o.responsavel}</span> <span class="badge">${o.local}</span>
-                </div>
-              `).join("")}
-            </div>
-          `;
-        }).join("");
-
-        document.getElementById("tblLeads").innerHTML = state.leads.map(l => {
-          const taxa = l.total ? ((l.conv / l.total) * 100).toFixed(1) + "%" : "0%";
-          return `<tr><td>${l.origem}</td><td>${l.total}</td><td>${l.conv}</td><td>${taxa}</td></tr>`;
-        }).join("");
-        document.getElementById("gptCampanha").value = state.campanhaNota || "";
+      function renderGestfix() {
+        document.getElementById("tblGestfix").innerHTML = db.gestfixLogs.map(g =>
+          `<tr><td>${g.em}</td><td>${g.os}</td><td>${g.status}</td><td>${g.detalhe}</td></tr>`
+        ).join("");
       }
 
-      function renderDono() {
-        const receber = state.fin.filter(f => f.tipo === "receber").reduce((a, b) => a + b.valor, 0);
-        const pagar = state.fin.filter(f => f.tipo === "pagar").reduce((a, b) => a + b.valor, 0);
-        const saldo = Number(state.caixaInicial || 0) + receber - pagar;
+      function renderContabilidade() {
+        document.getElementById("tblContab").innerHTML = db.contab.map((c, i) => `
+          <tr>
+            <td><span class="pill">${c.tipo}</span></td><td>${c.texto}</td>
+            <td><button onclick="db.contab[${i}].status=db.contab[${i}].status==='Pendente'?'Resolvido':'Pendente';save()">${c.status}</button></td>
+          </tr>
+        `).join("");
+      }
 
-        document.getElementById("dnInicial").textContent = brl(state.caixaInicial);
-        document.getElementById("dnReceber").textContent = brl(receber);
-        document.getElementById("dnPagar").textContent = brl(pagar);
-        const elSaldo = document.getElementById("dnSaldo");
-        elSaldo.textContent = brl(saldo);
-        elSaldo.className = "kpi " + (saldo >= 0 ? "bal-ok" : "bal-bad");
-
-        document.getElementById("tblFin").innerHTML = state.fin.map(f =>
-          `<tr><td>${f.tipo === "receber" ? "Receber" : "Pagar"}</td><td>${f.desc}</td><td class="${f.tipo === "receber" ? "bal-ok" : "bal-bad"}">${brl(f.valor)}</td></tr>`
-        ).join("");
-
-        document.getElementById("tblContab").innerHTML = state.contab.map((c, idx) =>
-          `<tr><td>${c.texto}</td><td><button onclick="toggleContab(${idx})">${c.status}</button></td></tr>`
-        ).join("");
+      function renderFinanceiro() {
+        const rec = db.receber.reduce((a, b) => a + Number(b.valor || 0), 0);
+        const pag = db.pagar.reduce((a, b) => a + Number(b.valor || 0), 0);
+        const bal = Number(db.caixaInicial || 0) + rec - pag;
+        document.getElementById("finInicial").textContent = brl(db.caixaInicial);
+        document.getElementById("finReceber").textContent = brl(rec);
+        document.getElementById("finPagar").textContent = brl(pag);
+        const el = document.getElementById("finBalanco");
+        el.textContent = brl(bal);
+        el.className = "kpi " + (bal >= 0 ? "ok" : "bad");
+        document.getElementById("tblRec").innerHTML = db.receber.map(r => `<tr><td>${r.data}</td><td>${r.os} · ${r.local}</td><td>${r.forma}</td><td class="ok">${brl(r.valor)}</td></tr>`).join("");
+        document.getElementById("tblPag").innerHTML = db.pagar.map(p => `<tr><td>${p.data}</td><td>${p.desc}</td><td class="bad">${brl(p.valor)}</td></tr>`).join("");
       }
 
       function render() {
-        renderChrome();
-        renderTecnico();
-        renderGestor();
-        renderDono();
+        renderNav(); renderBancada(); renderKanban(); renderCampanhas();
+        renderExecutivo(); renderGestfix(); renderContabilidade(); renderFinanceiro();
       }
 
-      window.changeStage = (i, stage) => { state.osList[i].etapa = stage; state.osList[i].historico.push("Etapa: " + stage); save(); };
-      window.toggleMidia = (i) => { state.osList[i].midiaLiberada = !state.osList[i].midiaLiberada; save(); };
-      window.transferOs = (i, local) => { state.osList[i].local = local; state.osList[i].historico.push("Transferido para " + local); save(); };
-      window.waAlert = (i) => {
-        const o = state.osList[i];
-        const msg = encodeURIComponent(`Grupo Octa — Unidade Senhor Smart BH: atualização da ${o.codigo} (${o.aparelho}) em "${o.etapa}" (${o.local}).`);
-        window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
-      };
-      window.toggleContab = (i) => {
-        state.contab[i].status = state.contab[i].status === "Pendente" ? "Concluído" : "Pendente";
+      window.setStage = (i, st) => { db.osList[i].etapa = st; db.alerts.push(`${db.osList[i].num} → ${st}`); save(); };
+      window.toggleMedia = (i) => { db.osList[i].mediaPub = !db.osList[i].mediaPub; db.osList[i].mediaAutor = topRole(); db.osList[i].mediaData = nowStr(); save(); };
+      window.transferOs = (i, loc) => {
+        const o = db.osList[i];
+        o.hist.push({ de: o.loc, para: loc, resp: o.resp, em: nowStr() });
+        o.loc = loc;
+        db.alerts.push(`Transferência ${o.num} para ${loc}`);
         save();
       };
+      window.sendWa = (i) => {
+        const o = db.osList[i];
+        const msg = encodeURIComponent(`Grupo Octa — Unidade Senhor Smart BH: ${o.num} (${o.modelo}) em "${o.etapa}" (${o.loc}).`);
+        window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+      };
 
-      document.querySelectorAll("#roleBar button").forEach(b => b.addEventListener("click", () => setRole(b.dataset.role)));
-      document.getElementById("unitFilter").addEventListener("change", render);
+      document.getElementById("companySelect").addEventListener("change", e => { db.company = e.target.value; save(); });
+      document.querySelectorAll("#roleBar button[data-role]").forEach(b => b.addEventListener("click", () => {
+        const r = b.dataset.role;
+        if (r === "cliente" || canAccess(r)) {
+          db.tab = Object.entries(TAB_ROLE).find(([, req]) => req === r)?.[0] || "cliente";
+          return save();
+        }
+        openPin(Object.entries(TAB_ROLE).find(([, req]) => req === r)?.[0] || "bancada");
+      }));
+      document.querySelectorAll("#tabBar button[data-tab]").forEach(b => b.addEventListener("click", () => {
+        const t = b.dataset.tab;
+        if (canAccess(TAB_ROLE[t])) { db.tab = t; return save(); }
+        openPin(t);
+      }));
+      document.getElementById("btnLock").addEventListener("click", () => { unlocked = {}; db.tab = "cliente"; save(); });
+      document.querySelectorAll("#keypad button").forEach(b => b.addEventListener("click", () => handleKey(b.dataset.k)));
+      ["filterLoc", "filterTech", "filterQuery"].forEach(id => document.getElementById(id).addEventListener("input", render));
 
-      document.getElementById("btnCreateOs").addEventListener("click", () => {
-        const codigo = document.getElementById("osCodigo").value.trim() || "OS-" + (100 + state.osList.length + 1);
-        const cliente = document.getElementById("osCliente").value.trim() || "Cliente";
-        const aparelho = document.getElementById("osAparelho").value.trim() || "Serviço";
-        const responsavel = document.getElementById("osResponsavel").value;
-        const local = document.getElementById("osLocal").value;
-        const valor = parseFloat(document.getElementById("osValor").value) || 0;
-        state.osList.unshift({
-          codigo, cliente, aparelho, responsavel, local, valor,
-          etapa: "Cliente novo", midiaLiberada: false,
-          historico: ["Criada em " + local]
-        });
-        ["osCodigo", "osCliente", "osAparelho", "osValor"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("btnAddOs").addEventListener("click", () => {
+        const num = document.getElementById("osNum").value.trim() || "OS-" + (200 + db.osList.length + 1);
+        if (db.osList.some(x => x.num === num)) {
+          db.gestfixLogs.unshift({ em: nowStr(), os: num, status: "DUPLICADA", detalhe: "Bloqueada duplicidade" });
+          return save();
+        }
+        const o = {
+          num,
+          cliente: document.getElementById("osCliente").value.trim() || "Cliente",
+          modelo: document.getElementById("osModelo").value.trim() || "Equipamento",
+          defeito: document.getElementById("osDefeito").value.trim() || "Avaliação",
+          data: new Date().toISOString().slice(0, 10),
+          etapa: "Cliente novo",
+          resp: document.getElementById("osResp").value,
+          loc: document.getElementById("osLoc").value,
+          prazo: document.getElementById("osPrazo").value || "2027-01-05",
+          orc: parseFloat(document.getElementById("osOrc").value) || 0,
+          garantia: "2 anos", diag: "Aguardando", proc: "", notaPub: "", notaPriv: "",
+          mediaPub: false, mediaAutor: "", mediaData: "",
+          hist: [{ de: "GestFix", para: document.getElementById("osLoc").value, resp: document.getElementById("osResp").value, em: nowStr() }]
+        };
+        db.osList.unshift(o);
+        db.gestfixLogs.unshift({ em: nowStr(), os: num, status: "OK", detalhe: "Criada e sincronizada" });
+        db.alerts.unshift(`Nova OS ${num} (${o.loc})`);
+        ["osNum","osCliente","osModelo","osDefeito","osOrc"].forEach(id => document.getElementById(id).value = "");
         save();
       });
 
       document.getElementById("btnAddLead").addEventListener("click", () => {
-        const origem = document.getElementById("leadOrigem").value.trim() || "ChatGPT";
-        const total = parseInt(document.getElementById("leadTotal").value, 10) || 0;
-        const conv = parseInt(document.getElementById("leadConv").value, 10) || 0;
-        state.leads.unshift({ origem, total, conv });
-        document.getElementById("leadOrigem").value = "";
-        document.getElementById("leadTotal").value = "";
-        document.getElementById("leadConv").value = "";
+        db.leadsDia.unshift({
+          nome: document.getElementById("leadNome").value.trim() || "Lead",
+          status: document.getElementById("leadStatus").value,
+          motivo: document.getElementById("leadMotivo").value.trim() || "Sem motivo informado"
+        });
+        document.getElementById("leadNome").value = ""; document.getElementById("leadMotivo").value = "";
         save();
       });
 
-      document.getElementById("btnSaveCamp").addEventListener("click", () => {
-        state.campanhaNota = document.getElementById("gptCampanha").value;
+      document.getElementById("btnAddCamp").addEventListener("click", () => {
+        db.campanhas.unshift({
+          nome: document.getElementById("campNome").value.trim() || "Campanha",
+          gasto: parseFloat(document.getElementById("campGasto").value) || 0,
+          receita: parseFloat(document.getElementById("campReceita").value) || 0,
+          rec: document.getElementById("campRec").value.trim() || "Manter monitoramento"
+        });
+        ["campNome","campGasto","campReceita","campRec"].forEach(id => document.getElementById(id).value = "");
         save();
       });
 
-      document.getElementById("btnSetCaixa").addEventListener("click", () => {
-        const v = parseFloat(document.getElementById("caixaInicialInput").value);
-        if (!Number.isNaN(v)) { state.caixaInicial = v; save(); }
+      document.getElementById("btnAddUser").addEventListener("click", () => {
+        const nome = document.getElementById("newUserName").value.trim();
+        if (!nome) return;
+        db.users.push({ nome, role: document.getElementById("newUserRole").value.trim() || "Configurável", active: true });
+        document.getElementById("newUserName").value = ""; document.getElementById("newUserRole").value = "";
+        save();
       });
 
-      document.getElementById("btnAddFin").addEventListener("click", () => {
-        const tipo = document.getElementById("finTipo").value;
-        const desc = document.getElementById("finDesc").value.trim() || "Lançamento";
-        const valor = parseFloat(document.getElementById("finValor").value);
-        if (Number.isNaN(valor)) return;
-        state.fin.unshift({ tipo, desc, valor });
-        document.getElementById("finDesc").value = "";
-        document.getElementById("finValor").value = "";
+      document.getElementById("btnSyncOs").addEventListener("click", () => {
+        const os = document.getElementById("gfNum").value.trim() || "OS-201";
+        const exists = db.osList.some(x => x.num === os);
+        if (!exists) {
+          db.osList.unshift({
+            num: os, cliente: document.getElementById("gfCliente").value.trim() || "GestFix",
+            modelo: document.getElementById("gfModelo").value.trim() || "Equipamento",
+            defeito: "Importado GestFix", data: new Date().toISOString().slice(0,10),
+            etapa: "Cliente novo", resp: "Lucca", loc: "Senhor Smart BH", prazo: "2027-01-05",
+            orc: 0, garantia: "2 anos", diag: "", proc: "", notaPub: "", notaPriv: "",
+            mediaPub: false, mediaAutor: "", mediaData: "", hist: []
+          });
+        }
+        db.gestfixLogs.unshift({ em: nowStr(), os, status: exists ? "DEDUP" : "OK", detalhe: exists ? "Já existente (sem duplicidade)" : "Importado" });
+        save();
+      });
+
+      document.getElementById("btnSimFail").addEventListener("click", () => {
+        db.gestfixLogs.unshift({ em: nowStr(), os: "SYNC", status: "FALHA", detalhe: "Timeout registrado para retentativa" });
         save();
       });
 
       document.getElementById("btnAddContab").addEventListener("click", () => {
-        const texto = document.getElementById("contabCmd").value.trim();
+        const texto = document.getElementById("contabTexto").value.trim();
         if (!texto) return;
-        state.contab.unshift({ texto, status: "Pendente" });
-        document.getElementById("contabCmd").value = "";
+        db.contab.unshift({ tipo: document.getElementById("contabTipo").value, texto, status: "Pendente" });
+        document.getElementById("contabTexto").value = "";
         save();
       });
 
-      document.getElementById("btnBuscarOs").addEventListener("click", () => {
-        const cod = document.getElementById("buscaOs").value.trim().toLowerCase();
-        const found = state.osList.find(o => o.codigo.toLowerCase() === cod);
-        const box = document.getElementById("clienteResultado");
-        if (!found) {
-          box.innerHTML = `<p class="bal-bad">OS não encontrada. Teste com <strong>OS-101</strong>.</p>`;
-          return;
-        }
+      document.getElementById("btnSaveCaixa").addEventListener("click", () => {
+        const v = parseFloat(document.getElementById("inpCaixaInicial").value);
+        if (!Number.isNaN(v)) { db.caixaInicial = v; save(); }
+      });
+      document.getElementById("btnAddRec").addEventListener("click", () => {
+        db.receber.unshift({
+          valor: parseFloat(document.getElementById("recValor").value) || 0,
+          forma: document.getElementById("recForma").value.trim() || "PIX",
+          os: document.getElementById("recOs").value.trim() || "OS",
+          local: document.getElementById("recLocal").value.trim() || "Senhor Smart BH",
+          data: document.getElementById("recData").value || new Date().toISOString().slice(0,10)
+        });
+        ["recValor","recForma","recOs","recLocal"].forEach(id => document.getElementById(id).value = "");
+        save();
+      });
+      document.getElementById("btnAddPag").addEventListener("click", () => {
+        db.pagar.unshift({
+          desc: document.getElementById("pagDesc").value.trim() || "Despesa",
+          valor: parseFloat(document.getElementById("pagValor").value) || 0,
+          data: document.getElementById("pagData").value || new Date().toISOString().slice(0,10)
+        });
+        ["pagDesc","pagValor"].forEach(id => document.getElementById(id).value = "");
+        save();
+      });
+
+      document.getElementById("btnCliSearch").addEventListener("click", () => {
+        const q = document.getElementById("cliOsInput").value.trim().toLowerCase();
+        const o = db.osList.find(x => x.num.toLowerCase() === q);
+        const box = document.getElementById("cliResult");
+        if (!o) { box.innerHTML = `<div class="bad">OS não encontrada. Teste com OS-201.</div>`; return; }
         box.innerHTML = `
           <div class="card" style="margin-top:10px">
-            <strong>${found.codigo}</strong> — ${found.aparelho}<br>
-            Etapa atual: <span class="badge">${found.etapa}</span> · Unidade: <strong>${found.local}</strong><br>
-            Mídia: <strong>${found.midiaLiberada ? "Liberada para visualização" : "Aguardando liberação técnica"}</strong>
-            <div class="hist">Histórico: ${found.historico.join(" → ")}</div>
+            <strong>${o.num}</strong> — ${o.modelo} · <span class="pill">${o.etapa}</span><br>
+            Defeito: ${o.defeito} · Recebimento: ${o.data} · Previsão: ${o.prazo}<br>
+            Diagnóstico: ${o.diag || "—"} · Procedimentos: ${o.proc || "—"}<br>
+            Orçamento: ${brl(o.orc)} · Garantia: ${o.garantia} · Unidade: ${o.loc}<br>
+            Nota pública: ${o.notaPub || "—"}<br>
+            Mídia: <span class="pill ${o.mediaPub ? "pub" : "priv"}">${o.mediaPub ? "Autorizada" : "Interna (não exibida)"}</span>
           </div>
         `;
       });
 
-      document.getElementById("btnExport").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
+      document.getElementById("btnExportJson").addEventListener("click", () => {
         const a = document.createElement("a");
-        a.href = url;
-        a.download = "grupo-octa-backup.json";
-        a.click();
-        URL.revokeObjectURL(url);
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
+        a.download = "grupo-octa-backup.json"; a.click();
       });
-
+      document.getElementById("btnExportCsv").addEventListener("click", () => {
+        const rows = [["OS","Cliente","Modelo","Etapa","Responsavel","Local","Orcamento"], ...db.osList.map(o => [o.num,o.cliente,o.modelo,o.etapa,o.resp,o.loc,o.orc])];
+        const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+        a.download = "grupo-octa-os.csv"; a.click();
+      });
       document.getElementById("btnReset").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY);
-        state = structuredClone(defaultState);
+        localStorage.removeItem(STORE_KEY);
+        db = structuredClone(seed);
         save();
       });
 
